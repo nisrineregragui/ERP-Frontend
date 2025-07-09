@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Modifier la date</h2>
+
+<mat-dialog-content>
+  <mat-calendar 
+    [(selected)]="selectedDate"
+    [dateFilter]="filterDates">
+  </mat-calendar>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Annuler</button>
+  <button mat-button color="primary" (click)="save()">Enregistrer</button>
+</mat-dialog-actions>

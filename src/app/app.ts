@@ -9,11 +9,17 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatList, MatListModule } from '@angular/material/list';
 import { MatCardModule } from '@angular/material/card';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepicker } from '@angular/material/datepicker';
+import { EditDateDialogComponent } from './edit-date-dialog/edit-date-dialog';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule],
+  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
 
 
   templateUrl: './app.html',

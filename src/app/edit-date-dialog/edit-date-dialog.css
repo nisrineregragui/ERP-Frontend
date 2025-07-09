@@ -1,0 +1,5 @@
+.mat-calendar-body-disabled {
+  color: #ccc !important;   
+  pointer-events: none;       
+  opacity: 0.4;             
+}
