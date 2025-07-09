@@ -8,11 +8,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatList, MatListModule } from '@angular/material/list';
+import { MatCardModule } from '@angular/material/card';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule],
+  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule],
 
 
   templateUrl: './app.html',

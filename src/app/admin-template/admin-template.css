@@ -1,3 +1,36 @@
 .spacer{
     flex: auto;
 }
+.custom-drawer {
+  width: 100rem;       
+  max-width: 200px;   
+  min-width: 80px;  
+  box-sizing: border-box;
+}
+::ng-deep .mat-drawer-inner-container{
+   background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #e0e7ff 100%);
+}
+
+.mat-nav-list{
+    
+    margin-top: 7rem;
+}
+::ng-deep .mdc-button .mdc-button__label{
+     margin-left:1rem
+}
+.sidebar-btn:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button:not(:disabled):hover .mat-mdc-button-persistent-ripple::before {
+  background-color: transparent !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+::ng-deep .custom-drawer .mdc-list-item:hover::before {
+  background-color: transparent !important;
+}
