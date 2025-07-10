@@ -19,28 +19,36 @@ import { EditDateDialogComponent } from '../edit-date-dialog/edit-date-dialog';
 
 export class GestionCongeComponent {
   displayedColumns: string[] = ['Date', 'Duration', 'Reason', 'Actions'];
-        
+  
   MockData = [
     { id: 1, Date: '2023-01-01', Duration: 2, Reason: 'Ashoura' },
     { id: 2, Date: '2024-01-02', Duration: 1, Reason: 'Eid' },
     { id: 3, Date: '2025-01-03', Duration: 3, Reason: 'xxx' },
+    { id: 4, Date: '2025-03-03', Duration: 3, Reason: 'xxx' },
+    { id: 5, Date: '2025-04-03', Duration: 3, Reason: 'xxx' },
+    { id: 5, Date: '2025-05-03', Duration: 3, Reason: 'xxx' },
+    
   ];
-        
+  
   selectedYear: string = '';
   selectedYearDate: Date | null = null;
-         
+  
+
+
   SearchByYear() {
-    if (!this.selectedYear) {
-      return this.MockData;
-    }
-    return this.MockData.filter(item => {
-      const year = new Date(item.Date).getFullYear().toString();
-      return year === this.selectedYear;
-    });
-  }
-          
+  const currentYear = new Date().getFullYear().toString();
+
+  const yearToFilter = this.selectedYear || currentYear;
+
+  return this.MockData.filter(item => {
+    const year = new Date(item.Date).getFullYear().toString();
+    return year === yearToFilter;
+  });
+}
+
+  
   tabValue: 'vacances' | 'offdays' = 'offdays';
-           
+  
   selectTab(tab: 'vacances' | 'offdays') {
     this.tabValue = tab;
   }
@@ -50,6 +58,9 @@ export class GestionCongeComponent {
     const year = normalizedYear.getFullYear();
     this.selectedYear = year.toString();
     this.selectedYearDate = new Date(year, 0, 1);
+    
+    
+    
     datepicker.close();
   }
   
@@ -62,26 +73,26 @@ export class GestionCongeComponent {
     }
   }
   
-
+  
   clearYear() {
     this.selectedYear = '';
     this.selectedYearDate = null;
   }
-
   
-constructor(private dialog: MatDialog) {}
-
-openEditDialog(item: any): void {
-  const dialogRef = this.dialog.open(EditDateDialogComponent, {
-    width: '300px',
-    data: { date: item.Date }
-  });
-
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) {
-      item.Date = result;
-      //save to bcknd
-    }
-  });
-}
+  
+  constructor(private dialog: MatDialog) {}
+  
+  openEditDialog(item: any): void {
+    const dialogRef = this.dialog.open(EditDateDialogComponent, {
+      width: '300px',
+      data: { date: item.Date }
+    });
+    
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        item.Date = result;
+        //save to bcknd
+      }
+    });
+  }
 }

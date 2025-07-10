@@ -2,7 +2,7 @@
 /* Main container */
 .main-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #e0e7ff 100%);
+  /* background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #e0e7ff 100%); */
   padding: 1.5rem;
 }
 
@@ -181,10 +181,10 @@
   align-items: center;
   gap: 1rem;
   background: white;
-  border-radius: 0.75rem;
+  /* border-radius: 0.75rem; */
   padding: 1rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-  border: 1px solid #f3f4f6;
+  /* box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6; */
 }
 
 .filter-container svg {
@@ -411,3 +411,8 @@
     min-width: 600px;
   }
 }
+
+/* mat-form-field styyle
+ng:: -deep .mat-form-field{
+background-color: pink;
+} */
