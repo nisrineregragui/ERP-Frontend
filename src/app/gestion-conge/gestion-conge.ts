@@ -19,7 +19,8 @@ interface ProcessedDayOff {
   Date: Date
   Reason: string
   Duration: number
-  libelle: string 
+  libelle: string
+  dayName: string 
 }
 
 @Component({
@@ -57,41 +58,40 @@ export class GestionCongeComponent {
   ngOnInit() {
     this.loadAllDays()
   }
-  
   loadAllDays() {
-    this.loading = true
-    this.error = null
-    
-    this.apiService.getOffDays().subscribe({
-      next: (apiData) => {
-        console.log("API Response:", apiData) //to debugg
-        
-        this.daysOff = apiData.map((item) => {
-          // get Selected Date or Current Date otherwise
-          const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
-          
-          //date year/1 default/1 default
-          const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
-          
-          return {
-            Date: date,
-            Reason: item.libelle,
-            Duration: 1, // to make it dynamic later
-            libelle: item.libelle, 
-          }
-        })
-        
-        console.log("Processed Data:", this.daysOff) // to debugg
-        this.loading = false
-      },
-      error: (error) => {
-        console.error("Error liasing days:", error)
-        this.error = "Failed to load data !!'check if the backend is running'"
-        this.loading = false
-      },
-    })
-  }
+  this.loading = true
+  this.error = null
   
+  this.apiService.getOffDays().subscribe({
+    next: (apiData) => {
+      console.log("API Response:", apiData)
+      
+      this.daysOff = apiData.map((item) => {
+        const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
+        const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
+        
+        
+        const dayName = date.toLocaleDateString('En', { weekday: 'long' })
+        
+        return {
+          Date: date,
+          Reason: item.libelle,
+          Duration: 1,
+          libelle: item.libelle,
+          dayName: dayName // Add day name
+        }
+      })
+      
+      console.log("Processed Data:", this.daysOff)
+      this.loading = false
+    },
+    error: (error) => {
+      console.error("Error loading days:", error)
+      this.error = "Failed to load data !!'check if the backend is running'"
+      this.loading = false
+    },
+  })
+}
   SearchByYear(): ProcessedDayOff[] {
     if (!this.selectedYear) {
       return this.daysOff
