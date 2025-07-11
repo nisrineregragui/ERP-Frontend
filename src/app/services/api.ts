@@ -41,19 +41,18 @@ export class ApiService {
   }
 
   
-  updateDay(libelle: string, dayNumber: number): Observable<JourOff> {
-    return this.http.put<JourOff>(
-      `${this.baseUrl}/${libelle}`, 
-      dayNumber,  // Sends the number directly as request body
-      {
-        headers: new HttpHeaders({
-          'Content-Type': 'application/json'
-        })
-      }
-    ).pipe(
-      catchError(this.handleError)
-    );
-  }
+ updateDay(libelle: string, newDate: Date) {
+  const day = newDate.getDate();
+
+  console.log("libelle:", libelle);
+  console.log("Date:", newDate);
+  console.log("day:", day);
+
+  return this.http.put<JourOff>(`${this.baseUrl}/${libelle}`, day, {
+  headers: { 'Content-Type': 'application/json' }
+});
+
+}
 
   private handleError(error: HttpErrorResponse) {
     let errorMessage = 'An unknown error occurred!';

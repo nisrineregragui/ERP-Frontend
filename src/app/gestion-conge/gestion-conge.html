@@ -137,7 +137,7 @@
                 Durée
               </div>
             </th>
-            <th>Raison</th>
+            <th>Libelle</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -157,7 +157,10 @@
               </div>
               <div class="date-container">
                 <span class="day-name">{{ item.dayName }}</span>
-                <span class="cell-text">{{ item.Date | date: 'MMM dd, y' }}</span>
+                <span class="cell-text date-pill">{{ item.Date | date: ' dd MMMM y':'':'en' }}</span>
+
+
+
               </div>
             </div>
           </td>

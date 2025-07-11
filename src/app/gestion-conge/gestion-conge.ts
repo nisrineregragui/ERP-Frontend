@@ -56,8 +56,11 @@ export class GestionCongeComponent {
   ) {}
   
   ngOnInit() {
-    this.loadAllDays()
-  }
+ 
+  this.selectedYear = new Date().getFullYear().toString();
+  this.selectedYearDate = new Date(this.selectedYear);
+  this.loadAllDays();
+}
   loadAllDays() {
   this.loading = true
   this.error = null
@@ -92,16 +95,15 @@ export class GestionCongeComponent {
     },
   })
 }
-  SearchByYear(): ProcessedDayOff[] {
-    if (!this.selectedYear) {
-      return this.daysOff
-    }
-    
-    return this.daysOff.filter((item) => {
-      const itemYear = item.Date.getFullYear().toString()
-      return itemYear === this.selectedYear
-    })
-  }
+ SearchByYear(): ProcessedDayOff[] {
+
+  const filterYear = this.selectedYear || new Date().getFullYear().toString();
+  
+  return this.daysOff.filter((item) => {
+    const itemYear = item.Date.getFullYear().toString();
+    return itemYear === filterYear;
+  });
+}
   /* Fontend logic  */
   tabValue: "vacances" | "offdays" = "offdays"
   
@@ -140,24 +142,26 @@ export class GestionCongeComponent {
   }
   
   openEditDialog(item: ProcessedDayOff): void {
-    const dialogRef = this.dialog.open(EditDateDialogComponent, {
-      width: "300px",
-      data: { date: item.Date },
-    })
-    
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        // Send update to API
-        this.apiService.updateDay(item.libelle, result.dayNumber).subscribe({
-          next: () => {
-            this.loadAllDays() // refresh daaata
-          },
-          error: (error) => {
-            console.error("Error updating day:", error)
-            this.error = "Failed to update day"
-          },
-        })
-      }
-    })
-  }
-}
+  const dialogRef = this.dialog.open(EditDateDialogComponent, {
+    width: '300px',
+    data: { currentDate: item.Date }
+  });
+
+  dialogRef.afterClosed().subscribe((selectedDate: Date) => {
+    if (selectedDate) {
+      this.loading = true;
+      
+      this.apiService.updateDay(item.libelle, selectedDate).subscribe({
+        next: () => {
+          this.loadAllDays(); 
+          
+        },
+        error: (err) => {
+          console.error('Failed to update date:', err);
+          this.error = 'Échec de la mise à jour de la date';
+          this.loading = false;
+        }
+      });
+    }
+  });
+}}
