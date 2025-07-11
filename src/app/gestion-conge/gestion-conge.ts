@@ -40,6 +40,13 @@ interface ProcessedDayOff {
   styleUrl: "./gestion-conge.css",
 })
 export class GestionCongeComponent {
+  minYear = new Date().getFullYear()-1;
+  filterYears = (date: Date | null): boolean => {
+    const year = (date || new Date()).getFullYear();
+    return year >= this.minYear;
+  };
+  
+  
   displayedColumns: string[] = ["Date", "Duration", "Reason", "Actions"]
   
   daysOff: ProcessedDayOff[] = []
@@ -56,54 +63,54 @@ export class GestionCongeComponent {
   ) {}
   
   ngOnInit() {
- 
-  this.selectedYear = new Date().getFullYear().toString();
-  this.selectedYearDate = new Date(this.selectedYear);
-  this.loadAllDays();
-}
+    
+    this.selectedYear = new Date().getFullYear().toString();
+    this.selectedYearDate = new Date(this.selectedYear);
+    this.loadAllDays();
+  }
   loadAllDays() {
-  this.loading = true
-  this.error = null
-  
-  this.apiService.getOffDays().subscribe({
-    next: (apiData) => {
-      console.log("API Response:", apiData)
-      
-      this.daysOff = apiData.map((item) => {
-        const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
-        const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
+    this.loading = true
+    this.error = null
+    
+    this.apiService.getOffDays().subscribe({
+      next: (apiData) => {
+        console.log("API Response:", apiData)
         
+        this.daysOff = apiData.map((item) => {
+          const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
+          const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
+          
+          
+          const dayName = date.toLocaleDateString('En', { weekday: 'long' })
+          
+          return {
+            Date: date,
+            Reason: item.libelle,
+            Duration: 1,
+            libelle: item.libelle,
+            dayName: dayName // Add day name
+          }
+        })
         
-        const dayName = date.toLocaleDateString('En', { weekday: 'long' })
-        
-        return {
-          Date: date,
-          Reason: item.libelle,
-          Duration: 1,
-          libelle: item.libelle,
-          dayName: dayName // Add day name
-        }
-      })
-      
-      console.log("Processed Data:", this.daysOff)
-      this.loading = false
-    },
-    error: (error) => {
-      console.error("Error loading days:", error)
-      this.error = "Failed to load data !!'check if the backend is running'"
-      this.loading = false
-    },
-  })
-}
- SearchByYear(): ProcessedDayOff[] {
-
-  const filterYear = this.selectedYear || new Date().getFullYear().toString();
-  
-  return this.daysOff.filter((item) => {
-    const itemYear = item.Date.getFullYear().toString();
-    return itemYear === filterYear;
-  });
-}
+        console.log("Processed Data:", this.daysOff)
+        this.loading = false
+      },
+      error: (error) => {
+        console.error("Error loading days:", error)
+        this.error = "Failed to load data !!'check if the backend is running'"
+        this.loading = false
+      },
+    })
+  }
+  SearchByYear(): ProcessedDayOff[] {
+    
+    const filterYear = this.selectedYear || new Date().getFullYear().toString();
+    
+    return this.daysOff.filter((item) => {
+      const itemYear = item.Date.getFullYear().toString();
+      return itemYear === filterYear;
+    });
+  }
   /* Fontend logic  */
   tabValue: "vacances" | "offdays" = "offdays"
   
@@ -142,26 +149,27 @@ export class GestionCongeComponent {
   }
   
   openEditDialog(item: ProcessedDayOff): void {
-  const dialogRef = this.dialog.open(EditDateDialogComponent, {
-    width: '300px',
-    data: { currentDate: item.Date }
-  });
-
-  dialogRef.afterClosed().subscribe((selectedDate: Date) => {
-    if (selectedDate) {
-      this.loading = true;
-      
-      this.apiService.updateDay(item.libelle, selectedDate).subscribe({
-        next: () => {
-          this.loadAllDays(); 
-          
-        },
-        error: (err) => {
-          console.error('Failed to update date:', err);
-          this.error = 'Échec de la mise à jour de la date';
-          this.loading = false;
-        }
-      });
-    }
-  });
-}}
+    const dialogRef = this.dialog.open(EditDateDialogComponent, {
+      width: '300px',
+      data: { currentDate: item.Date }
+    });
+    
+    dialogRef.afterClosed().subscribe((selectedDate: Date) => {
+      if (selectedDate) {
+        this.loading = true;
+        
+        this.apiService.updateDay(item.libelle, selectedDate).subscribe({
+          next: () => {
+            this.loadAllDays(); 
+            
+          },
+          error: (err) => {
+            console.error('Failed to update date:', err);
+            this.error = 'Échec de la mise à jour de la date';
+            this.loading = false;
+          }
+        });
+      }
+    });
+  }}
+  

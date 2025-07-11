@@ -88,20 +88,19 @@
           <span class="filter-label">Filtrer par année:</span>
           
           <!-- Year Picker with Calendar -->
-          <mat-form-field appearance="outline" class="year-picker-field">
-            <mat-label>Sélectionner l'année</mat-label>
-            <input 
-            matInput 
+          <mat-form-field appearance="outline">
+            <mat-label>Année</mat-label>
+            <input
+            matInput
             [matDatepicker]="yearPicker"
+            [matDatepickerFilter]="filterYears"
             [value]="selectedYearDate"
             (dateChange)="onYearSelected($event)"
-            placeholder="Choisir une année"
-            readonly>
-            <mat-datepicker-toggle matIconSuffix [for]="yearPicker">
-              <mat-icon matDatepickerToggleIcon>calendar_today</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-datepicker #yearPicker startView="multi-year" (yearSelected)="chosenYearHandler($event, yearPicker)"></mat-datepicker>
+            />
+            <mat-datepicker-toggle matSuffix [for]="yearPicker"></mat-datepicker-toggle>
+            <mat-datepicker #yearPicker startView="multi-year" (yearSelected)="chosenYearHandler($event, yearPicker)" panelClass="year-only-picker"></mat-datepicker>
           </mat-form-field>
+          
           
           <!-- Clear Year Button -->
           <button 
@@ -158,9 +157,9 @@
               <div class="date-container">
                 <span class="day-name">{{ item.dayName }}</span>
                 <span class="cell-text date-pill">{{ item.Date | date: ' dd MMMM y':'':'en' }}</span>
-
-
-
+                
+                
+                
               </div>
             </div>
           </td>
