@@ -41,6 +41,7 @@ interface ProcessedDayOff {
 })
 export class GestionCongeComponent {
   minYear = new Date().getFullYear()-1;
+  
   filterYears = (date: Date | null): boolean => {
     const year = (date || new Date()).getFullYear();
     return year >= this.minYear;
@@ -76,19 +77,19 @@ export class GestionCongeComponent {
       next: (apiData) => {
         console.log("API Response:", apiData)
         
-        this.daysOff = apiData.map((item) => {
+          this.daysOff = apiData.map((item) => {
           const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
           const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
           
           
-          const dayName = date.toLocaleDateString('En', { weekday: 'long' })
+          const dayName = date.toLocaleDateString('Fr', { weekday: 'long' });
           
           return {
             Date: date,
             Reason: item.libelle,
             Duration: 1,
             libelle: item.libelle,
-            dayName: dayName // Add day name
+            dayName: dayName.charAt(0).toUpperCase() + dayName.slice(1).toLowerCase() // Add day name
           }
         })
         

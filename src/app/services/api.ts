@@ -21,7 +21,7 @@ export interface JourOffDate {
 })
 export class ApiService {
   private baseUrl = 'http://localhost:8080/JourOff';
-
+ 
   constructor(private http: HttpClient) { }
 
   // Get all off days 
@@ -33,20 +33,13 @@ export class ApiService {
   }
 
 
-  getDaysByYear(year: number): Observable<JourOffDate[]> {
-    return this.http.get<JourOffDate[]>(`${this.baseUrl}?annee=${year}`)
-      .pipe(
-        catchError(this.handleError)
-      );
-  }
-
   
  updateDay(libelle: string, newDate: Date) {
   const day = newDate.getDate();
 
-  console.log("libelle:", libelle);
+  console.log("Libelle:", libelle);
   console.log("Date:", newDate);
-  console.log("day:", day);
+  console.log("Day:", day);
 
   return this.http.put<JourOff>(`${this.baseUrl}/${libelle}`, day, {
   headers: { 'Content-Type': 'application/json' }
