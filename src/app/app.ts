@@ -17,11 +17,12 @@ import { MatDatepicker } from '@angular/material/datepicker';
 import { EditDateDialogComponent } from './edit-date-dialog/edit-date-dialog';
 import localeFr from '@angular/common/locales/fr';
 import { registerLocaleData } from '@angular/common';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
+  imports: [RouterOutlet, GestionCongeComponent, NgxDatatableModule, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
 
 
   templateUrl: './app.html',
