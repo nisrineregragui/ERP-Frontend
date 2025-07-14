@@ -490,3 +490,17 @@ background-color: pink;
     opacity: 1;
   }
 }
+.loading-state {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.error-state {
+  padding: 20px;
+  text-align: center;
+  color: #d32f2f;
+  background-color: #ffebee;
+  border-radius: 4px;
+  margin: 20px;
+}

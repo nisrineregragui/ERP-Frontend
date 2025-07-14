@@ -1,0 +1,35 @@
+import { Component, LOCALE_ID } from '@angular/core';
+import { RouterModule, RouterOutlet } from '@angular/router';
+import { GestionCongeComponent } from './gestion-conge/gestion-conge';
+import { A } from '@angular/cdk/keycodes';
+import { AdminTemplateComponent } from './admin-template/admin-template';
+import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatList, MatListModule } from '@angular/material/list';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepicker } from '@angular/material/datepicker';
+import { EditDateDialogComponent } from './edit-date-dialog/edit-date-dialog';
+import localeFr from '@angular/common/locales/fr';
+import { registerLocaleData } from '@angular/common';
+
+registerLocaleData(localeFr);
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, GestionCongeComponent, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
+
+
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+  providers: [
+    { provide: LOCALE_ID, useValue: 'fr-FR' } //xx
+  ]
+})
+export class App {
+  protected title = 'MiniERP';
+}

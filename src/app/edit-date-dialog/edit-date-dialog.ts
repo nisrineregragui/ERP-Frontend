@@ -1,39 +1,41 @@
-import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatCalendar, MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-edit-date-dialog',
- imports: [
-    CommonModule,
-    FormsModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatInputModule,
+  standalone: true,
+  imports: [
     MatDatepickerModule,
     MatNativeDateModule,
     MatButtonModule,
-    MatIconModule,
-    MatCalendar
+    MatDialogModule
   ],
   templateUrl: './edit-date-dialog.html',
   styleUrl: './edit-date-dialog.css'
 })
 export class EditDateDialogComponent {
   selectedDate: Date;
+  today = new Date();
 
   constructor(
     public dialogRef: MatDialogRef<EditDateDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: { currentDate: Date }
   ) {
-    this.selectedDate = new Date(data.date);
+    this.selectedDate = new Date(data.currentDate);
+  }
+
+  // Only allow future dates
+  filterDates = (date: Date | null): boolean => {
+    if (!date) return false;
+    return date >= this.getStartOfDay(this.today);
+  };
+
+  private getStartOfDay(date: Date): Date {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
   }
 
   save(): void {
@@ -43,17 +45,4 @@ export class EditDateDialogComponent {
   cancel(): void {
     this.dialogRef.close();
   }
-
-  today = new Date();
-
-filterDates = (date: Date | null): boolean => {
-  if (!date) return false;
-  
-  return date >= this.getStartOfDay(this.today);
-};
-
-getStartOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
 }

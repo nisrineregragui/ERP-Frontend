@@ -1,98 +1,176 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MatFormField, MatFormFieldModule, MatLabel } from '@angular/material/form-field';
-import { MatCalendar, MatDatepicker, MatDatepickerInputEvent, MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatDialog } from '@angular/material/dialog';
-import { EditDateDialogComponent } from '../edit-date-dialog/edit-date-dialog';
+import { Component } from "@angular/core"
+import { CommonModule } from "@angular/common"
+import { FormsModule } from "@angular/forms"
+import { MatFormFieldModule, MatLabel } from "@angular/material/form-field"
+import {
+  MatCalendar,
+  type MatDatepicker,
+  type MatDatepickerInputEvent,
+  MatDatepickerModule,
+} from "@angular/material/datepicker"
+import { MatNativeDateModule } from "@angular/material/core"
+import { MatIconModule } from "@angular/material/icon"
+import { MatInputModule } from "@angular/material/input"
+import  { MatDialog } from "@angular/material/dialog"
+import { EditDateDialogComponent } from "../edit-date-dialog/edit-date-dialog"
+import  { ApiService } from "../services/api"
 
-
-@Component({
-  selector: 'app-gestion-conge',
-  imports: [CommonModule,FormsModule,MatFormFieldModule,MatLabel,MatDatepickerModule,MatInputModule,MatNativeDateModule, MatIconModule,MatCalendar], 
-  templateUrl: './gestion-conge.html',
-  styleUrl: './gestion-conge.css'
-})
-
-export class GestionCongeComponent {
-  displayedColumns: string[] = ['Date', 'Duration', 'Reason', 'Actions'];
-  
-  MockData = [
-    { id: 1, Date: '2023-01-01', Duration: 2, Reason: 'Ashoura' },
-    { id: 2, Date: '2024-01-02', Duration: 1, Reason: 'Eid' },
-    { id: 3, Date: '2025-01-03', Duration: 3, Reason: 'xxx' },
-    { id: 4, Date: '2025-03-03', Duration: 3, Reason: 'xxx' },
-    { id: 5, Date: '2025-04-03', Duration: 3, Reason: 'xxx' },
-    { id: 5, Date: '2025-05-03', Duration: 3, Reason: 'xxx' },
-    
-  ];
-  
-  selectedYear: string = '';
-  selectedYearDate: Date | null = null;
-  
-
-
-  SearchByYear() {
-  const currentYear = new Date().getFullYear().toString();
-
-  const yearToFilter = this.selectedYear || currentYear;
-
-  return this.MockData.filter(item => {
-    const year = new Date(item.Date).getFullYear().toString();
-    return year === yearToFilter;
-  });
+interface ProcessedDayOff {
+  Date: Date
+  Reason: string
+  Duration: number
+  libelle: string
+  dayName: string 
 }
 
+@Component({
+  selector: "app-gestion-conge",
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatLabel,
+    MatDatepickerModule,
+    MatInputModule,
+    MatNativeDateModule,
+    MatIconModule,
+    MatCalendar,
+  ],
+  templateUrl: "./gestion-conge.html",
+  styleUrl: "./gestion-conge.css",
+})
+export class GestionCongeComponent {
+  minYear = new Date().getFullYear()-1;
   
-  tabValue: 'vacances' | 'offdays' = 'offdays';
+  filterYears = (date: Date | null): boolean => {
+    const year = (date || new Date()).getFullYear();
+    return year >= this.minYear;
+  };
   
-  selectTab(tab: 'vacances' | 'offdays') {
-    this.tabValue = tab;
+  
+  displayedColumns: string[] = ["Date", "Duration", "Reason", "Actions"]
+  
+  daysOff: ProcessedDayOff[] = []
+  
+  selectedYear = ""
+  selectedYearDate: Date | null = null
+  
+  loading = false
+  error: string | null = null
+  
+  constructor(
+    private dialog: MatDialog,
+    private apiService: ApiService,
+  ) {}
+  
+  ngOnInit() {
+    
+    this.selectedYear = new Date().getFullYear().toString();
+    this.selectedYearDate = new Date(this.selectedYear);
+    this.loadAllDays();
   }
+  loadAllDays() {
+    this.loading = true
+    this.error = null
+    
+    this.apiService.getOffDays().subscribe({
+      next: (apiData) => {
+        console.log("API Response:", apiData)
+        
+          this.daysOff = apiData.map((item) => {
+          const year = this.selectedYear ? Number.parseInt(this.selectedYear) : new Date().getFullYear()
+          const date = new Date(year, (item.mois || 1) - 1, item.jour || 1)
+          
+          
+          const dayName = date.toLocaleDateString('Fr', { weekday: 'long' });
+          
+          return {
+            Date: date,
+            Reason: item.libelle,
+            Duration: 1,
+            libelle: item.libelle,
+            dayName: dayName.charAt(0).toUpperCase() + dayName.slice(1).toLowerCase() // Add day name
+          }
+        })
+        
+        console.log("Processed Data:", this.daysOff)
+        this.loading = false
+      },
+      error: (error) => {
+        console.error("Error loading days:", error)
+        this.error = "Failed to load data !!'check if the backend is running'"
+        this.loading = false
+      },
+    })
+  }
+  SearchByYear(): ProcessedDayOff[] {
+    
+    const filterYear = this.selectedYear || new Date().getFullYear().toString();
+    
+    return this.daysOff.filter((item) => {
+      const itemYear = item.Date.getFullYear().toString();
+      return itemYear === filterYear;
+    });
+  }
+  /* Fontend logic  */
+  tabValue: "vacances" | "offdays" = "offdays"
   
+  selectTab(tab: "vacances" | "offdays") {
+    this.tabValue = tab
+  }
   
   chosenYearHandler(normalizedYear: Date, datepicker: MatDatepicker<Date>) {
-    const year = normalizedYear.getFullYear();
-    this.selectedYear = year.toString();
-    this.selectedYearDate = new Date(year, 0, 1);
+    const year = normalizedYear.getFullYear()
+    this.selectedYear = year.toString()
+    this.selectedYearDate = new Date(year, 0, 1)
     
+    // TO reload data with NEWYEAR
+    this.loadAllDays()
     
-    
-    datepicker.close();
+    datepicker.close()
   }
-  
   
   onYearSelected(event: MatDatepickerInputEvent<Date>) {
     if (event.value) {
-      const year = event.value.getFullYear();
-      this.selectedYear = year.toString();
-      this.selectedYearDate = new Date(year, 0, 1);
+      const year = event.value.getFullYear()
+      this.selectedYear = year.toString()
+      this.selectedYearDate = new Date(year, 0, 1)
+      
+      // TO reload data with NEWYEAR
+      this.loadAllDays()
     }
   }
   
-  
   clearYear() {
-    this.selectedYear = '';
-    this.selectedYearDate = null;
+    this.selectedYear = ""
+    this.selectedYearDate = null
+    
+    //Reload data
+    this.loadAllDays()
   }
   
-  
-  constructor(private dialog: MatDialog) {}
-  
-  openEditDialog(item: any): void {
+  openEditDialog(item: ProcessedDayOff): void {
     const dialogRef = this.dialog.open(EditDateDialogComponent, {
       width: '300px',
-      data: { date: item.Date }
+      data: { currentDate: item.Date }
     });
     
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        item.Date = result;
-        //save to bcknd
+    dialogRef.afterClosed().subscribe((selectedDate: Date) => {
+      if (selectedDate) {
+        this.loading = true;
+        
+        this.apiService.updateDay(item.libelle, selectedDate).subscribe({
+          next: () => {
+            this.loadAllDays(); 
+            
+          },
+          error: (err) => {
+            console.error('Failed to update date:', err);
+            this.error = 'Échec de la mise à jour de la date';
+            this.loading = false;
+          }
+        });
       }
     });
-  }
-}
+  }}
+  
