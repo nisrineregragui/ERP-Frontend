@@ -1,0 +1,53 @@
+<div class="login-container">
+    <div class="login-form">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Please login to your account</p>
+        
+        <form >
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                type="email" 
+                id="email" 
+                formControlName="email" 
+                placeholder="Enter your email"
+                
+                >
+                <div  class="invalid-feedback">
+                    <div >Email is required</div>
+                    <div>Email must be a valid email address</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                type="password" 
+                id="password" 
+                formControlName="password" 
+                placeholder="Enter your password"
+                
+                >
+                <div class="invalid-feedback">
+                    <div>Password is required</div>
+                    <div >
+                        Password must be at least 6 characters
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <button type="submit" class="login-button">
+                <span >Login</span>
+                
+            </button>
+            
+            
+        </form>
+    </div>
+    
+    <div class="login-image">
+        <img src="https://bel-india.in/wp-content/uploads/2023/01/erp-1-768x446.png" alt="Login visual">
+    </div>
+</div>

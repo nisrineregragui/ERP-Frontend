@@ -13,5 +13,7 @@ import { RouterModule } from '@angular/router';
   styleUrl: './admin-template.css'
 })
 export class AdminTemplateComponent {
+  test=false;
+  
 
 }
