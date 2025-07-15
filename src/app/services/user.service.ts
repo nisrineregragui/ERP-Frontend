@@ -19,4 +19,12 @@ export class UserService {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
   
+  editUser(id: number, user: User): Observable<User> {
+    return this.http.put<User>(`${this.apiUrl}/${id}`, user);
+  }
+
+  ajoutUser(user: User): Observable<User> {
+    return this.http.post<User>(this.apiUrl, user);
+  }
+  
 }
