@@ -3,6 +3,8 @@
     padding: 0;
     box-sizing: border-box;
     
+    
+    
 }
 
 
@@ -13,7 +15,6 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background-color: rgb(222, 219, 219);
     
 }
 
@@ -234,6 +235,7 @@ body {
     
     body {
         padding: 10px;
+        
     }
 }
 
@@ -287,4 +289,54 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+}
+
+/* Style pour le popup d'erreur */
+.error-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px 24px;
+  border-radius: 4px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 4.5s forwards;
+  border-left: 4px solid #c62828;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.error-popup::before {
+  content: '!';
+  background-color: #c62828;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+@keyframes slideIn {
+  from {
+    top: -50px;
+    opacity: 0;
+  }
+  to {
+    top: 20px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
