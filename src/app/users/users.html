@@ -1,5 +1,57 @@
 <div class="container mt-4">
-  <h3 class="mb-3">Liste des employés</h3>
+  <h3 class="mb-3">Gestion des utilisateurs</h3>
+
+  <form [formGroup]="formUser" (ngSubmit)="onSubmit()" class="mb-4 border p-3 rounded bg-light">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label>Nom</label>
+        <input type="text" class="form-control" formControlName="nom" />
+      </div>
+      <div class="col-md-4">
+        <label>Prénom</label>
+        <input type="text" class="form-control" formControlName="prénom" />
+      </div>
+      <div class="col-md-4">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="email" />
+      </div>
+      <div class="col-md-4">
+        <label>Mot de passe</label>
+        <input type="password" class="form-control" formControlName="motDePass" />
+      </div>
+      <div class="col-md-4">
+        <label>Date d'embauche</label>
+        <input type="date" class="form-control" formControlName="dateDembauche" />
+      </div>
+      <div class="col-md-4">
+        <label>Date de naissance</label>
+        <input type="date" class="form-control" formControlName="dateDeNaissance" />
+      </div>
+      <div class="col-md-4">
+        <label>Rôle</label>
+        <select class="form-control" formControlName="role">
+          <option *ngFor="let r of roles" [value]="r.id">{{ r.typeRole }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label>Poste</label>
+        <select class="form-control" formControlName="poste">
+          <option *ngFor="let p of postes" [value]="p.id">{{ p.poste }}</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label>CIN</label>
+        <input type="text" class="form-control" formControlName="cin" />
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" class="btn btn-primary me-2">
+        {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
+      <button *ngIf="isEdit" type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+    </div>
+  </form>
 
   <ngx-datatable
     class="bootstrap striped"
@@ -11,17 +63,23 @@
     [reorderable]="true"
     [scrollbarH]="true"
     [limit]="10"
-    >
-
+  >
     <ngx-datatable-column name="Nom" prop="nom"></ngx-datatable-column>
     <ngx-datatable-column name="Prénom" prop="prénom"></ngx-datatable-column>
     <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
     <ngx-datatable-column name="Poste" prop="poste.poste"></ngx-datatable-column>
     <ngx-datatable-column name="Rôle" prop="role.typeRole"></ngx-datatable-column>
     <ngx-datatable-column name="CIN" prop="cin"></ngx-datatable-column>
-    <ngx-datatable-column name="Embauche" prop="dateDembauche"></ngx-datatable-column>
-    <ngx-datatable-column name="Naissance" prop="dateDeNaissance"></ngx-datatable-column>
-
+    <ngx-datatable-column name="Embauche">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{ row.dateDembauche | date: 'dd/MM/yyyy' }}
+      </ng-template>
+    </ngx-datatable-column>
+    <ngx-datatable-column name="Naissance">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{ row.dateDeNaissance | date: 'dd/MM/yyyy' }}
+      </ng-template>
+    </ngx-datatable-column>
     <ngx-datatable-column name="Actions">
       <ng-template let-row="row" ngx-datatable-cell-template>
         <button class="btn btn-sm btn-warning me-1" (click)="onEdit(row)">✏️</button>
