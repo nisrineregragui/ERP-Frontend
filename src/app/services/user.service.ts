@@ -15,10 +15,11 @@ export class UserService {
   getUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl);
   }
+
   deleteUser(id: number) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
-  
+
   editUser(id: number, user: User): Observable<User> {
     return this.http.put<User>(`${this.apiUrl}/${id}`, user);
   }
@@ -26,5 +27,10 @@ export class UserService {
   ajoutUser(user: User): Observable<User> {
     return this.http.post<User>(this.apiUrl, user);
   }
-  
+
+  changePassword(userId: number, newPassword: string) {
+    return this.http.post(`${this.apiUrl}/${userId}/changePassword`, newPassword, {
+      responseType: 'text'
+    });
+  }
 }
