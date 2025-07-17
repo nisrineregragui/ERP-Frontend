@@ -1,0 +1,462 @@
+
+/* Main layout */
+.spacer {
+  flex: auto;
+}
+
+/* toolbar */
+mat-toolbar {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e2e8f0;
+  z-index: 1000;
+  position: relative;
+}
+
+mat-toolbar button {
+  margin: 0 0.5rem;
+  font-weight: 500;
+  color: #64748b !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+mat-toolbar button:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+mat-toolbar button[color="accent"] {
+  background: #3b82f6 !important;
+  color: white !important;
+  font-weight: 600;
+  padding: 0 1.5rem;
+}
+
+mat-toolbar button[color="accent"]:hover {
+  background: #2563eb !important;
+}
+
+mat-toolbar button[mat-icon-button] {
+  color: #64748b !important;
+}
+
+mat-toolbar button[mat-icon-button]:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* Drawer container - Updated for sharp edges */
+.nav-toolbar-custom {
+  height: calc(100vh - 64px);
+  background-color: #f8fafc;
+}
+
+.custom-drawer {
+  width: 240px !important;
+  max-width: 240px !important;
+  min-width: 240px !important;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  border-radius: 0 !important;
+}
+::ng-deep .mat-drawer-inner-container {
+  background: #ffffff !important;
+  border-radius: 0;
+  overflow-x: hidden;
+}
+
+.title {
+  margin: 2rem 0 2rem 2rem;
+  font-size: 1.5rem !important;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+.title-first {
+  color: #3b82f6;
+  font-weight: 800;
+  font-size: 1.6rem !important;
+}
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+}
+
+.mat-nav-list {
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+::ng-deep .custom-drawer .mat-mdc-list-item {
+  margin-bottom: 0.25rem;
+  border-radius: 0 !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-list-item .mdc-list-item__content {
+  padding: 0 !important;
+}
+
+.sidebar-btn {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  padding: 1rem 1.5rem !important;
+  border-radius: 0 !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  text-transform: none !important;
+  letter-spacing: 0.3px !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 0.9rem !important;
+  min-height: auto !important;
+  height: auto !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+}
+
+.sidebar-btn mat-icon {
+  margin-right: 1rem !important;
+  color: #94a3b8 !important;
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+.sidebar-btn:hover {
+  color: #1e293b !important;
+  background: transparent !important;
+  transform: translateX(4px) !important;
+}
+
+.sidebar-btn:hover mat-icon {
+  color: #3b82f6 !important;
+  transform: scale(1.1) !important;
+}
+
+.sidebar-btn.active,
+.sidebar-btn[aria-current="page"] {
+  color: #3b82f6 !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+}
+
+.sidebar-btn.active::before,
+.sidebar-btn[aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 24px;
+  background: #3b82f6;
+  border-radius: 0 !important;
+}
+
+.sidebar-btn.active mat-icon,
+.sidebar-btn[aria-current="page"] mat-icon {
+  color: #3b82f6 !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button:not(:disabled):hover .mat-mdc-button-persistent-ripple::before {
+  background-color: transparent !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button:hover {
+  background-color: transparent !important;
+}
+
+::ng-deep .custom-drawer .mdc-list-item:hover::before {
+  background-color: transparent !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button .mat-mdc-button-persistent-ripple {
+  display: none !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button .mat-mdc-button-touch-target {
+  display: none !important;
+}
+
+::ng-deep .custom-drawer .mat-mdc-button .mat-mdc-focus-indicator {
+  display: none !important;
+}
+
+::ng-deep .mdc-button .mdc-button__label {
+  margin-left: 0 !important;
+}
+
+/* main content */
+mat-drawer-content {
+  background-color: #f8fafc;
+  padding: 2rem;
+}
+
+mat-drawer-content > div {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 120px) !important;
+  padding: 2rem;
+  border: 1px solid #f1f5f9;
+}
+
+.mat-nav-list::before {
+  content: '';
+  position: absolute;
+  top: -1rem;
+  left: 2rem;
+  right: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+@media (max-width: 768px) {
+  .custom-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  mat-toolbar button:not([mat-icon-button]):not([color="accent"]) {
+    display: none;
+  }
+  
+  .title {
+    font-size: 1.25rem !important;
+    margin: 1.5rem 0 1.5rem 1.5rem;
+  }
+  
+  .title-first {
+    font-size: 1.4rem !important;
+  }
+}
+
+/* scrollbar */
+::ng-deep .mat-drawer-inner-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+::ng-deep .mat-drawer-inner-container::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::ng-deep .mat-drawer-inner-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+::ng-deep .mat-drawer-inner-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+::ng-deep .mat-drawer {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+::ng-deep .custom-drawer button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar-btn.active,
+.sidebar-btn[aria-current="page"] {
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1) !important;
+}
+
+mat-toolbar {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+.sidebar-btn mat-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar-btn {
+  margin-bottom: 0.25rem !important;
+}
+
+.sidebar-btn {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Year picker field styling */
+.year-picker-field {
+  min-width: 200px;
+  margin-left: 1rem;
+}
+
+.year-picker-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* Filter container updates */
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-container svg {
+  width: 20px;
+  height: 20px;
+  color: #64748b;
+}
+
+.filter-label {
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* Clear year button */
+.clear-year-button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-year-button:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+.clear-year-button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .year-picker-field {
+    min-width: 100%;
+    margin-left: 0;
+  }
+}
+
+
+::ng-deep .mat-datepicker-content {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+}
+
+::ng-deep .mat-calendar-header {
+  background: #3b82f6;
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+::ng-deep .mat-calendar-arrow {
+  fill: white;
+}
+
+::ng-deep .mat-calendar-next-button,
+::ng-deep .mat-calendar-previous-button {
+  color: white;
+}
+
+::ng-deep .mat-calendar-period-button {
+  color: white;
+  font-weight: 600;
+}
+
+::ng-deep .mat-calendar-body-selected {
+  background-color: #3b82f6;
+  color: white;
+}
+
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: #3b82f6;
+}
+
+/* User role display */
+.user-role-display {
+  display: flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.role-icon {
+  font-size: 1.2rem;
+  margin-right: 0.75rem;
+  opacity: 0.9;
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.role-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.user-role-display:hover .role-icon {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+::ng-deep .custom-drawer .mat-mdc-button:not(:disabled):hover .mat-mdc-button-persistent-ripple::before {
+  background-color: transparent !important;
+}
+
+
+::ng-deep .mat-mdc-button-touch-target:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+::ng-deep .mat-icon:hover {
+  background-color:transparent !important;
+}
+
+
+
+
+
+
+

@@ -1,1 +1,48 @@
 <p>admin-layout works!</p>
+<mat-toolbar>
+    <button mat-icon-button (click)="drawer.toggle()" class=x>
+        <mat-icon>menu</mat-icon>
+    </button>
+    
+    <div class="user-role-display">
+        <span class="role-icon">{{role === 'RH' ? '👔' : '👤'}}</span>
+        <div class="role-info">
+            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Employé' }}</span>
+
+            <span class="user-name">{{name}}</span>
+        </div>
+    </div>
+    
+    <span class="spacer"></span>
+    <button mat-button>HOME</button>
+    <button mat-button>Profile</button>
+    <button mat-button>Settings</button>
+    <button mat-button color="accent" routerLink="/login" (click)="logout()">Logout</button>
+</mat-toolbar>
+<mat-drawer-container class="nav-toolbar-custom">
+    <mat-drawer #drawer mode="side" position="start" opened="true" class="custom-drawer">
+        <div class="title">
+            <span class="title-first">ERP</span>
+        </div>
+        <mat-nav-list class="mat-nav-list">
+            <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple class="sidebar-btn">
+                    <mat-icon>dashboard</mat-icon>
+                    Dashboard
+                </button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
+                    <mat-icon>event</mat-icon>
+                    Gestion Congé
+                </button>
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-drawer>
+    
+    <mat-drawer-content>
+        <div style="min-height:600px">
+            <router-outlet></router-outlet>
+        </div>
+    </mat-drawer-content>
+</mat-drawer-container>  
