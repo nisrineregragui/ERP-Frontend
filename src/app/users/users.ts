@@ -88,9 +88,7 @@ export class Users implements OnInit {
       role: this.roles.find(r => r.id === +formData.role)!,
       poste: this.postes.find(p => p.id === +formData.poste)!,
       firstLogIn: true,
-      id: this.editUserId ?? 0
     };
-
     if (this.isEdit && this.editUserId !== null) {
       this.userService.editUser(this.editUserId, userPayload).subscribe(() => {
         this.loadUsers();
@@ -113,12 +111,19 @@ export class Users implements OnInit {
       prénom: user.prénom,
       email: user.email,
       motDePass: user.motDePass,
-      dateDembauche: user.dateDembauche,
-      dateDeNaissance: user.dateDeNaissance,
+      dateDembauche: this.formatDateForInput(user.dateDembauche),
+      dateDeNaissance: this.formatDateForInput(user.dateDeNaissance),
       role: user.role.id,
       poste: user.poste.id,
       cin: user.cin
     });
+  }
+
+  private formatDateForInput(date: string | Date): string {
+    const d = new Date(date);
+    const month = (d.getMonth() + 1).toString().padStart(2, '0');
+    const day = d.getDate().toString().padStart(2, '0');
+    return `${d.getFullYear()}-${month}-${day}`;
   }
 
   cancelEdit(): void {
@@ -134,4 +139,5 @@ export class Users implements OnInit {
       });
     }
   }
+  
 }

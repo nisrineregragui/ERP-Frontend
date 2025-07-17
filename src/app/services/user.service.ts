@@ -23,8 +23,9 @@ export class UserService {
     return this.http.put<User>(`${this.apiUrl}/${id}`, user);
   }
 
-  ajoutUser(user: User): Observable<User> {
-    return this.http.post<User>(this.apiUrl, user);
+  ajoutUser(user: User): Observable<any> {
+    return this.http.post(`${this.apiUrl}`, user); 
   }
+  
   
 }
