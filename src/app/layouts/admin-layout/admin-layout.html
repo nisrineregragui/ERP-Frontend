@@ -1,4 +1,4 @@
-<p>admin-layout works!</p>
+
 <mat-toolbar>
     <button mat-icon-button (click)="drawer.toggle()" class=x>
         <mat-icon>menu</mat-icon>
@@ -35,6 +35,12 @@
                 <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
                     <mat-icon>event</mat-icon>
                     Gestion Congé
+                </button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button disableRipple routerLink="/listeEmp" class="sidebar-btn">
+                    <mat-icon>event</mat-icon>
+                    Gestion Utilisateur
                 </button>
             </mat-list-item>
         </mat-nav-list>
