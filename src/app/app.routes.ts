@@ -5,6 +5,7 @@ import { GestionCongeComponent } from './gestion-conge/gestion-conge';
 import { LoginComponent } from './login/login';
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout';
 import { Users } from './users/users';
+import { Error404Component } from './error404/error404';
 import { ChangePasswordComponent } from './change-password/change-password';
 
 export const routes: Routes = [
@@ -26,6 +27,10 @@ export const routes: Routes = [
       
     ]
   },
+  
+  { path: 'error404', component: Error404Component },
+  { path: '**', redirectTo: 'error404' }
+
 
 
 ];    
