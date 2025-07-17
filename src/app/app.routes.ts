@@ -17,13 +17,16 @@ export const routes: Routes = [
     path: 'login', 
     component: LoginComponent 
   },
+  { 
+    path: 'changepsw', 
+    component: ChangePasswordComponent
+  },
   {
     path: '',
     component: AdminLayoutComponent,
     children: [
       { path: 'gestion-conge', component: GestionCongeComponent },
       {path : "listeEmp", component : Users},
-      {path : "changepsw", component :ChangePasswordComponent },
       
     ]
   },

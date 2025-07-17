@@ -50,7 +50,14 @@ export class LoginComponent {
           next: (user) => {
             this.isLoading = false;
             localStorage.setItem('user', JSON.stringify(user));
+            const firstLogIn=user.firstLogIn;
+            console.log("ahhzdghsdghghizfezrzzhuzr",firstLogIn);
+            if(firstLogIn == true){
+              this.router.navigate(['/changepsw']);
+            }
+            else{
             this.router.navigate(['/gestion-conge']);
+            }
           },
           error: () => {
             this.isLoading = false;

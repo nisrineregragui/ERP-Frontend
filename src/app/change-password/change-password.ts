@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { UserService } from '../services/user.service'; // Ajuste le chemin si nécessaire
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.html',
@@ -28,7 +28,7 @@ export class ChangePasswordComponent {
   }
 
   
-    constructor(private userService: UserService
+    constructor(private userService: UserService,private router :Router
   ) {}
 
   onChangePassword(): void {
@@ -45,6 +45,8 @@ export class ChangePasswordComponent {
       next: (response) => {
         this.message = 'Mot de passe modifié avec succès !';
         this.messageType = 'success';
+        this.router.navigate(['/login']);
+
       },
       error: (err) => {
         console.error(err);
