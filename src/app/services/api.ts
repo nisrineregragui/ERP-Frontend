@@ -9,6 +9,7 @@ export interface JourOff {
   date?: string;
   jour?: number;  
   mois?: number;  
+  type?:string;
 }
 
 export interface JourOffDate {
@@ -21,43 +22,34 @@ export interface JourOffDate {
 })
 export class ApiService {
   private baseUrl = 'http://localhost:8080/JourOff';
- 
+  
   constructor(private http: HttpClient) { }
-
+  
   // Get all off days 
   getOffDays(): Observable<JourOff[]> {
     return this.http.get<JourOff[]>(`${this.baseUrl}/all`)
-      .pipe(
-        catchError(this.handleError)
-      );
+    
   }
-
-
+  // Get all days in a certain Year
+  getOffDaysByYear(year: number): Observable<JourOff[]> {
+    return this.http.get<JourOff[]>(`${this.baseUrl}?annee=${year}`)
+   
+  }
   
- updateDay(libelle: string, newDate: Date) {
-  const day = newDate.getDate();
-
-  console.log("Libelle:", libelle);
-  console.log("Date:", newDate);
-  console.log("Day:", day);
-
-  return this.http.put<JourOff>(`${this.baseUrl}/${libelle}`, day, {
-  headers: { 'Content-Type': 'application/json' }
-});
-
-}
-
-  private handleError(error: HttpErrorResponse) {
-    let errorMessage = 'An unknown error occurred!';
-    if (error.error instanceof ErrorEvent) {
-      errorMessage = `Client error: ${error.error.message}`;
-    } else {
-      errorMessage = `Server error (${error.status}): ${error.message}`;
-      if (error.error?.message) {
-        errorMessage += ` - ${error.error.message}`;
-      }
+  
+  updateDate(libelle: string, jour: number, mois: number): Observable<JourOff> {
+  return this.http.put<JourOff>(
+    `${this.baseUrl}/${libelle}`,
+    {},
+    {
+      params: {
+        jour: jour.toString(),
+        mois: mois.toString()
+      },
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json'
+      })
     }
-    console.error('API Error:', error);
-    return throwError(() => new Error(errorMessage));
-  }
+  );
+}
 }
