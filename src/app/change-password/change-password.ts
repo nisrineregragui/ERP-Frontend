@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { UserService } from '../services/user.service'; // Ajuste le chemin si nécessaire
+import { UserService } from '../services/user.service';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-change-password',
@@ -23,8 +23,11 @@ export class ChangePasswordComponent {
   userId : number = 0;
 
   ngOnInit() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    this.userId = user.id;
+    if (typeof window !== 'undefined') {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      this.userId = user.id;
+    }
+    
   }
 
   

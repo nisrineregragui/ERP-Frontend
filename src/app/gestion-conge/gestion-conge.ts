@@ -70,11 +70,15 @@ export class GestionCongeComponent {
     private apiService: ApiService
   ) {}
   
+
   ngOnInit() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    this.role = user.role?.typeRole;
-    this.name= user.prénom;
-    console.log('Rôle de l’utilisateur:', this.role);
+    if (typeof window !== 'undefined') {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      this.role = user.role?.typeRole;
+      this.name= user.prénom;
+      console.log('Rôle de l’utilisateur:', this.role);
+    }
+    
     
     
     

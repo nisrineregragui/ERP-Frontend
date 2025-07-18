@@ -20,9 +20,11 @@ export class AdminLayoutComponent {
   name: string | null=null;
   
   ngOnInit() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    this.role = user.role?.typeRole;
-    this.name= user.prénom;
+    if (typeof window !== 'undefined') {
+       const user = JSON.parse(localStorage.getItem('user') || '{}');
+       this.role = user.role?.typeRole;
+       this.name= user.prénom;
+    }
     }
     
 

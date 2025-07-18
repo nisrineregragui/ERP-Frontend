@@ -17,6 +17,8 @@ import { MatDatepicker } from '@angular/material/datepicker';
 import { EditDateDialogComponent } from './edit-date-dialog/edit-date-dialog';
 import localeFr from '@angular/common/locales/fr';
 import { registerLocaleData } from '@angular/common';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { HttpClientModule } from '@angular/common/http';
 
 registerLocaleData(localeFr);
 @Component({
