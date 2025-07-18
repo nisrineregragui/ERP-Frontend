@@ -7,6 +7,7 @@ import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout';
 import { Users } from './users/users';
 import { Error404Component } from './error404/error404';
 import { ChangePasswordComponent } from './change-password/change-password';
+import { ProjetComponent } from './projet/projet';
 
 export const routes: Routes = [
   { 
@@ -27,6 +28,7 @@ export const routes: Routes = [
     children: [
       { path: 'gestion-conge', component: GestionCongeComponent },
       {path : "listeEmp", component : Users},
+      {path : "projets", component :ProjetComponent},
       
     ]
   },
