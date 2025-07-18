@@ -504,3 +504,139 @@ background-color: pink;
   border-radius: 4px;
   margin: 20px;
 }
+
+::ng-deep .mat-calendar-header {
+ display: none;
+}
+
+
+
+/* Header styling */
+::ng-deep .mat-calendar-header {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+  padding: 16px;
+}
+
+::ng-deep.mat-calendar-controls .mat-button {
+  color: white;
+}
+
+::ng-deep.mat-calendar-arrow {
+  fill: white;
+}
+
+.mat-calendar-next-button::after,
+.mat-calendar-previous-button::after {
+  border-color: white !important;
+}
+
+/* Month/year label */
+::ng-deep.mat-calendar-period-button {
+  color: white;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+::ng-deep.mat-calendar-period-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Table styling */
+::ng-deep.mat-calendar-table {
+  padding: 8px;
+}
+
+/* Header row (days of week) */
+::ng-deep.mat-calendar-table-header th {
+  color: #6e8efb;
+  font-weight: 500;
+  padding: 8px 0;
+}
+
+/* Cell styling */
+::ng-deep.mat-calendar-body-cell {
+  padding: 2px;
+}
+
+::ng-deep.mat-calendar-body-cell-content {
+  border: 2px solid transparent;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  margin: 0 auto;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+::ng-deep.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content {
+  background-color: rgba(110, 142, 251, 0.1);
+  border-color: rgba(110, 142, 251, 0.3);
+}
+
+
+::ng-deep.mat-calendar-body-selected {
+  background-color: #0b2062 !important;
+  color: white !important;
+  font-weight: 500 !important;
+}
+
+
+::ng-deep.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: #060b37 !important;
+  color: #0a0236 !important;
+}
+
+
+::ng-deep.mat-calendar-body-disabled > .mat-calendar-body-cell-content {
+  color: rgba(0, 0, 0, 0.38) !important;
+}
+::ng-deep.mat-calendar-body-label {
+  color: #060f46 !important;
+  font-size: 0.9em !important;
+  padding-bottom: 8px !important;
+}
+
+
+::ng-deep .mat-calendar-body-cell-content.mat-calendar-body-label {
+  color: #060f46 !important;
+  font-weight: 500 !important;
+}
+
+:ng-deep .mat-calendar {
+  height: fit-content !important;
+}
+:ng-deep .mat-calendar-table.mat-calendar-body-table {
+  margin-bottom: 0 !important;
+}
+
+:ng-deep .mat-calendar-content.mat-calendar-body-content {
+  padding-bottom: 0 !important;
+}
+
+:ng-deep .mat-calendar-body-viewport {
+  min-height: auto !important;
+  overflow: hidden !important;
+}
+
+:ng-deep .mat-calendar-body {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+:ng-deep .mat-calendar-content {
+  padding-bottom: 0 !important;
+}
+
+:ng-deep .mat-calendar-body-cell {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .mat-calendar-body-row:last-child {
+  margin-bottom: 0 !important;
+}
+::ng-deep .mat-datepicker-content .mat-calendar{
+  height: 250px !important;
+  
+}

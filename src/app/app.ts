@@ -2,7 +2,7 @@ import { Component, LOCALE_ID } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { GestionCongeComponent } from './gestion-conge/gestion-conge';
 import { A } from '@angular/cdk/keycodes';
-import { AdminTemplateComponent } from './admin-template/admin-template';
+
 import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
@@ -23,7 +23,7 @@ import { HttpClientModule } from '@angular/common/http';
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GestionCongeComponent, HttpClientModule, NgxDatatableModule, AdminTemplateComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
+  imports: [RouterOutlet, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent],
 
 
   templateUrl: './app.html',
