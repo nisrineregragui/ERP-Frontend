@@ -10,7 +10,7 @@
         </div>
         <div>
           <h1 class="header-title">Gestion des Congés</h1>
-          <p class="header-subtitle">Bienvenue dans la section de gestion des congés, Vous pouvez gérer vos vacances et jours de repos ici.</p>
+          <p class="header-subtitle">Bienvenue {{name}} dans la section de gestion des congés, Vous pouvez gérer vos congé et jours de repos ici.</p>
         </div>
       </div>
     </div>
@@ -40,7 +40,7 @@
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
           </svg>
-          Vacances
+          Congé
         </button>
         <button
         class="tab-button"
@@ -50,7 +50,7 @@
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        Off Days
+        Jours fériés
       </button>
     </div>
     
@@ -76,7 +76,7 @@
       
       <!-- Loading Display -->
       <div *ngIf="loading" class="loading-message">
-        <p>Chargement des données...</p>
+        <p> Chargement des données...</p>
       </div>
       
       <!-- Filter Section with Year Picker -->
@@ -137,12 +137,13 @@
               </div>
             </th>
             <th>Libelle</th>
-            <th>Actions</th>
+            <th *ngIf="role === 'RH'">Actions</th>
+
           </tr>
         </thead>
         <tbody>
           <tr
-          *ngFor="let item of SearchByYear(); let i = index"
+          *ngFor="let item of daysOff; let i = index"
           class="table-row"
           [class.even]="i % 2 === 0"
           [class.odd]="i % 2 !== 0"
@@ -164,15 +165,17 @@
             </div>
           </td>
           <td class="table-cell">
-            <span class="duration-badge">{{ item.Duration }}</span>
+            <span class="duration-badge" *ngIf="item.type === 'W'">{{ item.Duration }}</span>
+            <span class="duration-badge" *ngIf="item.type === 'D'">3</span>
+
           </td>
           <td class="table-cell reason-text">{{ item.Reason }}</td>
-          <td class="table-cell center">
-            <button type="button" class="edit-button" (click)="openEditDialog(item)">
+          <td class="table-cell center"  *ngIf="item.type === 'D' && role ==='RH' " >
+            <button type="button" class="edit-button"  (click)="openEditDialog(item)">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
               </svg>
-              Edit
+              
             </button>
           </td>
         </tr>
@@ -194,3 +197,4 @@
 </div>
 </div>
 </div>
+
