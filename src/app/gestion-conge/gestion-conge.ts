@@ -1,3 +1,4 @@
+
 import { Component } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
@@ -14,6 +15,8 @@ import { MatInputModule } from "@angular/material/input"
 import  { MatDialog } from "@angular/material/dialog"
 import { EditDateDialogComponent } from "../edit-date-dialog/edit-date-dialog"
 import  { ApiService } from "../services/api"
+import { Conge, CongeService } from "../services/conge"
+import { DecisionDialogComponent } from "../decision-dialog/decision-dialog"
 
 
 
@@ -37,7 +40,6 @@ interface ProcessedDayOff {
     MatInputModule,
     MatNativeDateModule,
     MatIconModule,
-    MatCalendar,
   ],
   templateUrl: "./gestion-conge.html",
   styleUrl: "./gestion-conge.css",
@@ -67,18 +69,19 @@ export class GestionCongeComponent {
   
   constructor(
     private dialog: MatDialog,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private congeService :CongeService
   ) {}
   
-
   ngOnInit() {
-    if (typeof window !== 'undefined') {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      this.role = user.role?.typeRole;
-      this.name= user.prénom;
-      console.log('Rôle de l’utilisateur:', this.role);
-    }
-    
+  
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.role = user.role?.typeRole;
+    this.name= user.prénom;
+    console.log('Rôle de l’utilisateur:', this.role);
+    this.loadConges();
+    this.resetFilters();
+   
     
     
     
@@ -131,10 +134,11 @@ export class GestionCongeComponent {
     });
   }
   /* Fontend logic  */
-  tabValue: "vacances" | "offdays" = "offdays"
+  tabValue: "vacances" | "offdays" = "vacances"
   
   selectTab(tab: "vacances" | "offdays") {
-    this.tabValue = tab
+    this.tabValue = tab;
+    this.filterDemandes();
   }
   chosenYearHandler(normalizedYear: Date, datepicker: MatDatepicker<Date>) {
     const year = normalizedYear.getFullYear();
@@ -185,8 +189,113 @@ export class GestionCongeComponent {
   }
  
 
- 
+  /* ***************************CONGEEEEEEEEE LOGIQUE POUR RH********************************* */
+
+
+loadingVacances = false;
+errorVacances = '';
+demandes = []
+  
+filteredDemandes: any[] = [];
+selectedStatus = 'all';
+searchQuery = '';
+currentPage = 1;
+itemsPerPage = 10;
+conges: Conge[] = [];
+  loading_conge = false;
+  error_conge: string | null = null;
+  name_emp:string  |null=null;
+
+  loadConges(): void {
+    this.loading_conge = true;
+    this.error_conge = null;
+    
+    this.congeService.getAllConges().subscribe({
+      next: (data) => {
+         console.log("nisrne",data);
+        this.conges = data;
+        this.filteredDemandes = [...this.conges];
+        if (data.length > 0) {
+        this.name_emp = data[0].user.nom;
+      }
+        
+        this.loading_conge = false;
+      },
+      error: (err) => {
+        this.error_conge = 'Failed to load leave requests';
+        this.loading_conge = false;
+        console.error('Error loading conges:', err);
+      }
+    });
+  }
+
+filterDemandes() {
+  this.filteredDemandes = this.conges.filter(demande => {
+    const matchesStatus = this.selectedStatus === 'all' || demande.status === this.selectedStatus;
+    const matchesSearch = this.searchQuery === '' || 
+      demande.user.nom.toLowerCase().includes(this.searchQuery.toLowerCase());
+    return matchesStatus && matchesSearch;
+  });
+  this.currentPage = 1;
 }
 
-  
-  
+resetFilters() {
+  this.selectedStatus = 'all';
+  this.searchQuery = '';
+  this.filterDemandes();
+}
+
+getStatusText(status: string): string {
+  switch(status) {
+    case 'pending': return 'En attente';
+    case 'approved': return 'Approuvé';
+    case 'rejected': return 'Rejeté';
+    default: return status;
+  }
+}
+
+approveDemande(id: number): void {
+  this.openDecisionDialog(id, 'Approuvé');
+}
+
+rejectDemande(id: number): void {
+  this.openDecisionDialog(id, 'Refusé');
+}
+
+private openDecisionDialog(id: number, defaultStatus: string): void {
+  const dialogRef = this.dialog.open(DecisionDialogComponent, {
+    width: '545px',
+    data: { 
+      id: id,
+      defaultStatus: defaultStatus 
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(updated => {
+    if (updated) {
+      this.loadConges();
+    }
+  });
+}
+
+// Calculate total pages
+get totalPages(): number {
+  return Math.ceil(this.filteredDemandes.length / this.itemsPerPage);
+}
+
+
+previousPage(): void {
+  if (this.currentPage > 1) {
+    this.currentPage--;
+  }
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages) {
+    this.currentPage++;
+  }
+}
+}
+
+ 
+
