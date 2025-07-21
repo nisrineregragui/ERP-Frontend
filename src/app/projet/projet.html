@@ -1,0 +1,60 @@
+
+<div class="header-section">
+  <div class="header-flex">
+    <div class="header-icon">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4">
+        </path>
+      </svg>
+    </div>
+    <div>
+      <h1 class="header-title">Gestion des Projets</h1>
+      <p class="header-subtitle">Bienvenue {{ name }} dans la section de gestion des projets, vous pouvez consulter tous vos projets ici.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mat-elevation-z8">
+  
+  <table mat-table [dataSource]="dataSource">
+    
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Project</th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+    
+    
+    <ng-container matColumnDef="dateDebut">
+      <th mat-header-cell *matHeaderCellDef> Date Debut</th>
+      <td mat-cell *matCellDef="let element"> {{element.dateDebut}} </td>
+    </ng-container>
+    
+    
+    <ng-container matColumnDef="dateFin">
+      <th mat-header-cell *matHeaderCellDef>Date Fin</th>
+      <td mat-cell *matCellDef="let element"> {{element.dateFin}} </td>
+    </ng-container>
+    
+    
+    <ng-container matColumnDef="statut">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let element">
+        <span class="status-badge" 
+        [class.status-en-cours]="element.statut === 'En cours'"
+        [class.status-termine]="element.statut === 'Terminé'"
+        [class.status-en-attente]="element.statut === 'En attente'">
+        {{element.statut}}
+      </span>
+    </td>
+  </ng-container>
+  
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSizeOptions]="[5, 10, 30]"
+showFirstLastButtons
+aria-label="Select page of periodic elements">
+</mat-paginator>
+</div>
