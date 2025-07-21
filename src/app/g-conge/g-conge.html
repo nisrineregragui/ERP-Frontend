@@ -1,0 +1,14 @@
+<ngx-datatable
+  class="bootstrap"
+  [rows]="conge ? [conge] : []"
+  [columns]="columns"
+  [columnMode]="'force'"
+  [headerHeight]="50"
+  [footerHeight]="0"
+  [rowHeight]="'auto'"
+  *ngIf="conge; else loading">
+</ngx-datatable>
+
+<ng-template #loading>
+  <p>Chargement en cours...</p>
+</ng-template>

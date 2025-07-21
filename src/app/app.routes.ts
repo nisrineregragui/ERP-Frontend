@@ -7,6 +7,7 @@ import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout';
 import { Users } from './users/users';
 import { Error404Component } from './error404/error404';
 import { ChangePasswordComponent } from './change-password/change-password';
+import { GConge } from './g-conge/g-conge';
 
 export const routes: Routes = [
   { 
@@ -20,6 +21,10 @@ export const routes: Routes = [
   { 
     path: 'changepsw', 
     component: ChangePasswordComponent
+  },
+  {
+    path: 'conge',
+    component: GConge
   },
   {
     path: '',
