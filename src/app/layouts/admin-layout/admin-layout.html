@@ -26,10 +26,10 @@
         </div>
         <mat-nav-list class="mat-nav-list">
             <mat-list-item *ngIf="role === 'RH'">
-                <button mat-button disableRipple class="sidebar-btn">
-                    <mat-icon>dashboard</mat-icon>
-                    Dashboard
-                </button>
+                <button mat-button disableRipple class="sidebar-btn" routerLink="/dashboard-admin-conge">
+    <mat-icon>bar_chart</mat-icon>
+    Analyse des congés
+</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
