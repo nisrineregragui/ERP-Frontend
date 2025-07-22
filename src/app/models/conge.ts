@@ -2,7 +2,7 @@ import { User } from './user';
 
 export interface Conge {
   id: number;
-  dateD: string; 
+  dateD: string;
   dateF: string;
   raisonE: string;
   raisonRH: string;
@@ -10,4 +10,5 @@ export interface Conge {
   dureeT: number;
   dureeConsome: number;
   user: User;
+  nomUtilisateur?: string; 
 }

@@ -1,0 +1,29 @@
+<h2>Confirm Decision</h2>
+    
+    <div class="status-display">
+      <strong>Action:</strong> 
+      <span [class.approved]="data.defaultStatus === 'Approuvé'"
+            [class.rejected]="data.defaultStatus === 'Refusé'">
+        {{ data.defaultStatus === 'Approuvé' ? 'Approval' : 'Rejection' }}
+      </span>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>HR Comment</mat-label>
+      <textarea matInput [(ngModel)]="comment" required></textarea>
+    </mat-form-field>
+
+    <div class="dialog-actions">
+      <button mat-button (click)="onCancel()">Cancel</button>
+      <button mat-raised-button 
+              [color]="data.defaultStatus === 'Approuvé' ? 'primary' : 'warn'"
+              (click)="onSubmit()"
+              [disabled]="!comment">
+        Confirm {{ data.defaultStatus === 'Approuvé' ? 'Approval' : 'Rejection' }}
+      </button>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+

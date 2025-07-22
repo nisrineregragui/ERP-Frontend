@@ -14,7 +14,8 @@ export class CongeService {
   getConges(): Observable<Conge[]> {
     return this.http.get<Conge[]>(this.apiUrl);
   }
-  getCongeById(id: number): Observable<Conge> {
-    return this.http.get<Conge>(`${this.apiUrl}/${id}`);
+  getCongeById(id: number): Observable<Conge[]> {
+    return this.http.get<Conge[]>(`${this.apiUrl}/${id}`);
   }
+  
 }

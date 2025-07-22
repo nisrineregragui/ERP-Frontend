@@ -3,15 +3,17 @@ import { Conge } from '../models/conge';
 import { ActivatedRoute } from '@angular/router';
 import { CongeService } from '../services/conge.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { CommonModule } from '@angular/common';
+
 @Component({
   selector: 'app-g-conge',
   standalone: true,
-  imports: [NgxDatatableModule],
+  imports: [CommonModule, NgxDatatableModule],
   templateUrl: './g-conge.html',
-  styleUrl: './g-conge.css'
+  styleUrls: ['./g-conge.css'] 
 })
 export class GConge implements OnInit {
-  conge: Conge | null = null;
+  conges: any[] = [];
   role: string = '';
   name: string = '';
 
@@ -24,7 +26,7 @@ export class GConge implements OnInit {
     { name: 'Statut', prop: 'status' },
     { name: 'Durée Totale', prop: 'dureeT' },
     { name: 'Durée Consommée', prop: 'dureeConsome' },
-    { name: 'Nom Utilisateur', prop: 'user.nom' } 
+    { name: 'Nom Utilisateur', prop: 'nomUtilisateur' }
   ];
 
   constructor(
@@ -37,20 +39,22 @@ export class GConge implements OnInit {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
       this.role = user.role?.typeRole || '';
       this.name = user.prénom || '';
+      this.loadCongById(user.id);
     }
+  }
 
-    
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (id) {
-      this.congeService.getCongeById(id).subscribe({
-        next: (data) => {
-          (data as any).nomUtilisateur = data.user?.nom + ' ' + data.user?.prénom;
-          this.conge = data;
-        },
-        error: (err) => {
-          console.error('Erreur lors du chargement du congé', err);
-        }
-      });
-    }
+  loadCongById(id: number): void {
+    this.congeService.getCongeById(id).subscribe({
+      next: (data) => {
+        this.conges = data.map((conge: any) => ({
+          ...conge,
+          nomUtilisateur: `${conge.user?.nom || ''} ${conge.user?.prénom || ''}`
+        }));
+        console.log('✅ Données transformées :', this.conges);
+      },
+      error: (err) => {
+        console.error('❌ Erreur API:', err);
+      }
+    });
   }
 }

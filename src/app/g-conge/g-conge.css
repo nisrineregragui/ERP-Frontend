@@ -1,0 +1,39 @@
+
+.custom-table .datatable-header {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+  }
+  
+  .custom-table .datatable-body-row {
+    transition: background-color 0.3s ease;
+  }
+  
+  .custom-table .datatable-body-row:hover {
+    background-color: #f1f1f1;
+  }
+  
+  .custom-table .datatable-row-group {
+    font-weight: bold;
+    background-color: #f8f9fa;
+  }
+  
+  .custom-table .datatable-footer {
+    background-color: #f8f8f8;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  .custom-table .datatable-header-cell,
+  .custom-table .datatable-body-cell {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  @media (max-width: 768px) {
+    .custom-table .datatable-body-cell {
+      font-size: 13px;
+      padding: 8px;
+    }
+  }
+  

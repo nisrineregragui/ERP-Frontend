@@ -55,146 +55,279 @@
     </div>
     
     <!-- Vacances Tab Content -->
-    <div *ngIf="tabValue === 'vacances'" class="tab-content">
-      <div class="empty-state">
-        <div class="empty-state-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
-          </svg>
-        </div>
-        <h3 class="empty-state-title">NOT YET</h3>
-        <p class="empty-state-subtitle">xxxxx</p>
+    <div *ngIf="tabValue === 'vacances' && role === 'RH'" class="tab-content">
+      <div *ngIf="errorVacances" class="error-message">
+        <p>{{ errorVacances }}</p>
       </div>
-    </div>
-    
-    <!-- Off Days Tab Content -->
-    <div *ngIf="tabValue === 'offdays'" class="tab-content">
-      <!-- Error Display -->
-      <div *ngIf="error" class="error-message">
-        <p>{{ error }}</p>
+      <div *ngIf="loadingVacances" class="loading-message">
+        <p>Chargement des demandes de congé...</p>
       </div>
       
-      <!-- Loading Display -->
-      <div *ngIf="loading" class="loading-message">
-        <p> Chargement des données...</p>
-      </div>
-      
-      <!-- Filter Section with Year Picker -->
-      <div class="filter-section" *ngIf="!loading">
+      <!-- Filter Section -->
+      <div class="filter-section" *ngIf="!loadingVacances">
         <div class="filter-container">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
           </svg>
-          <span class="filter-label">Filtrer par année:</span>
+          <span class="filter-label">Filtrer par statut:</span>
           
-          <!-- Year Picker with Calendar -->
-          <mat-form-field appearance="outline">
-            <mat-label>Année</mat-label>
-            <input
-            matInput
-            [matDatepicker]="yearPicker"
-            [matDatepickerFilter]="filterYears"
-            [value]="selectedYearDate"
-            (dateChange)="onYearSelected($event)"
-            />
-            <mat-datepicker-toggle matSuffix [for]="yearPicker"></mat-datepicker-toggle>
-            <mat-datepicker #yearPicker startView="multi-year" (yearSelected)="chosenYearHandler($event, yearPicker)" panelClass="year-only-picker"></mat-datepicker>
-          </mat-form-field>
+          <select class="filter-select" [(ngModel)]="selectedStatus" (change)="filterDemandes()">
+            <option value="all">Tous</option>
+            <option value="En attente">En attente</option>
+            <option value="Approuvé">Approuvé</option>
+            <option value="Refusé">Rejeté</option>
+          </select>
           
+          <input 
+          type="text" 
+          class="filter-input" 
+          placeholder="Rechercher par employé..." 
+          [(ngModel)]="searchQuery"
+          (input)="filterDemandes()"
+          >
           
-          <!-- Clear Year Button -->
           <button 
-          *ngIf="selectedYear"
           type="button"
-          class="clear-year-button"
-          (click)="clearYear()"
-          title="Effacer la sélection">
-          <span class="X"></span>
-          <span class="Y"></span>
-          <div class="close">Clear</div>
+          class="reset-button"
+          (click)="resetFilters()"
+          >
+          Réinitialiser
         </button>
       </div>
     </div>
     
-    <div class="table-container" *ngIf="!loading">
+    <div class="table-container" *ngIf="!loadingVacances">
       <table class="data-table">
         <thead class="table-header">
           <tr>
+            <th>Employé</th>
             <th>
               <div class="header-with-icon">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
                 </svg>
-                Date
+                Date début
               </div>
             </th>
             <th>
               <div class="header-with-icon">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
                 </svg>
-                Durée
+                Date fin
               </div>
             </th>
-            <th>Libelle</th>
+            <th>Commentaire</th>
+            <th>Justification RH</th>
+            <th>Statut</th>
             <th *ngIf="role === 'RH'">Actions</th>
-
           </tr>
         </thead>
         <tbody>
-          <tr
-          *ngFor="let item of daysOff; let i = index"
+          <tr *ngFor="let demande of filteredDemandes | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
           class="table-row"
           [class.even]="i % 2 === 0"
-          [class.odd]="i % 2 !== 0"
-          >
-          <td class="table-cell first">
-            <div class="cell-with-icon">
-              <div class="cell-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <div class="date-container">
-                <span class="day-name">{{ item.dayName }}</span>
-                <span class="cell-text date-pill">{{ item.Date | date: ' dd MMMM y':'':'fr' }}</span>
-                
-                
-                
-              </div>
+          [class.odd]="i % 2 !== 0">
+          
+          <td class="table-cell">
+            <div class="employee-info">
+              <span class="employee-name">{{ demande.user.nom }}</span>
             </div>
           </td>
           <td class="table-cell">
-            <span class="duration-badge" *ngIf="item.type === 'W'">{{ item.Duration }}</span>
-            <span class="duration-badge" *ngIf="item.type === 'D'">3</span>
-
+            <span class="date-pill">{{ demande.dateD | date: 'dd/MM/yyyy' }}</span>
           </td>
-          <td class="table-cell reason-text">{{ item.Reason }}</td>
-          <td class="table-cell center"  *ngIf="item.type === 'D' && role ==='RH' " >
-            <button type="button" class="edit-button"  (click)="openEditDialog(item)">
+          <td class="table-cell">
+            <span class="date-pill">{{ demande.dateF | date: 'dd/MM/yyyy' }}</span>
+          </td>
+          <td class="table-cell reason-text">{{ demande.raisonE }}</td>
+          <td class="table-cell reason-text">{{ demande.raisonRH }}</td>
+          <td class="table-cell">
+            <span class="status-badge" [ngClass]="{
+              'pending': demande.status === 'En attente',
+              'approved': demande.status === 'Approuvé',
+              'rejected': demande.status === 'Refusé'
+            }">
+            {{ getStatusText(demande.status) }}
+          </span>
+        </td>
+        <td class="table-cell center" *ngIf="role === 'RH'">
+          <div class="action-buttons" *ngIf="demande.status === 'En attente'">
+            <button type="button" class="approve-button" (click)="approveDemande(demande.id)">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              
             </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            <button type="button" class="reject-button" (click)="rejectDemande(demande.id)">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="filteredDemandes.length === 0 && !loadingVacances" class="table-empty-state">
+  <div class="table-empty-icon">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+    </svg>
+  </div>
+  <p class="table-empty-text">Aucune demande de congé trouvée</p>
+</div>
+
+<!-- Pagination controls -->
+<div class="pagination-container" *ngIf="filteredDemandes.length > itemsPerPage">
+  <button class="pagination-button" 
+          [disabled]="currentPage === 1"
+          (click)="previousPage()">
+    Previous
+  </button>
+  
+  <span class="pagination-info">
+    Page {{ currentPage }} of {{ totalPages }}
+  </span>
+  
+  <button class="pagination-button" 
+          [disabled]="currentPage === totalPages"
+          (click)="nextPage()">
+    Next
+  </button>
+</div>
+
+</div>
+
+<!-- Off Days Tab Content -->
+<div *ngIf="tabValue === 'offdays'" class="tab-content">
+  <!-- Error Display -->
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
   </div>
   
-  <!-- Empty State -->
-  <div *ngIf="SearchByYear().length === 0 && !loading" class="table-empty-state">
-    <div class="table-empty-icon">
+  <!-- Loading Display -->
+  <div *ngIf="loading" class="loading-message">
+    <p> Chargement des données...</p>
+  </div>
+  
+  <!-- Filter Section with Year Picker -->
+  <div class="filter-section" *ngIf="!loading">
+    <div class="filter-container">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
       </svg>
-    </div>
-    <p class="table-empty-text">Aucun jour de congé trouvé pour l'année {{ selectedYear || 'sélectionnée' }}</p>
+      <span class="filter-label">Filtrer par année:</span>
+      
+      <!-- Year Picker with Calendar -->
+      <mat-form-field appearance="outline">
+        <mat-label>Année</mat-label>
+        <input
+        matInput
+        [matDatepicker]="yearPicker"
+        [matDatepickerFilter]="filterYears"
+        [value]="selectedYearDate"
+        (dateChange)="onYearSelected($event)"
+        />
+        <mat-datepicker-toggle matSuffix [for]="yearPicker"></mat-datepicker-toggle>
+        <mat-datepicker #yearPicker startView="multi-year" (yearSelected)="chosenYearHandler($event, yearPicker)" panelClass="year-only-picker"></mat-datepicker>
+      </mat-form-field>
+      
+      
+      <!-- Clear Year Button -->
+      <button 
+      *ngIf="selectedYear"
+      type="button"
+      class="clear-year-button"
+      (click)="clearYear()"
+      title="Effacer la sélection">
+      <span class="X"></span>
+      <span class="Y"></span>
+      <div class="close">Clear</div>
+    </button>
   </div>
 </div>
-</div>
-</div>
-</div>
+
+<div class="table-container" *ngIf="!loading">
+  <table class="data-table">
+    <thead class="table-header">
+      <tr>
+        <th>
+          <div class="header-with-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+            </svg>
+            Date
+          </div>
+        </th>
+        <th>
+          <div class="header-with-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Durée
+          </div>
+        </th>
+        <th>Libelle</th>
+        <th *ngIf="role === 'RH'">Actions</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+      *ngFor="let item of daysOff; let i = index"
+      class="table-row"
+      [class.even]="i % 2 === 0"
+      [class.odd]="i % 2 !== 0"
+      >
+      <td class="table-cell first">
+        <div class="cell-with-icon">
+          <div class="cell-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div class="date-container">
+            <span class="day-name">{{ item.dayName }}</span>
+            <span class="cell-text date-pill">{{ item.Date | date: ' dd MMMM y':'':'fr' }}</span>
+            
+            
+            
+          </div>
+        </div>
+      </td>
+      <td class="table-cell">
+        <span class="duration-badge" *ngIf="item.type === 'W'">{{ item.Duration }}</span>
+        <span class="duration-badge" *ngIf="item.type === 'D'">3</span>
+        
+      </td>
+      <td class="table-cell reason-text">{{ item.Reason }}</td>
+      <td class="table-cell center"  *ngIf="item.type === 'D' && role ==='RH' " >
+        <button type="button" class="edit-button"  (click)="openEditDialog(item)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+          
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
 </div>
 
+<!-- Empty State -->
+<div *ngIf="SearchByYear().length === 0 && !loading" class="table-empty-state">
+  <div class="table-empty-icon">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+    </svg>
+  </div>
+  <p class="table-empty-text">Aucun jour de congé trouvé pour l'année {{ selectedYear || 'sélectionnée' }}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
