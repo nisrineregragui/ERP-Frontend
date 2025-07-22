@@ -7,6 +7,7 @@ import { Users } from './users/users';
 import { Error404Component } from './error404/error404';
 import { ChangePasswordComponent } from './change-password/change-password';
 import { ProjetComponent } from './projet/projet';
+import { GConge } from './g-conge/g-conge';
 
 export const routes: Routes = [
   { 
@@ -28,14 +29,13 @@ export const routes: Routes = [
       { path: 'gestion-conge', component: GestionCongeComponent },
       {path : "listeEmp", component : Users},
       {path : "projets", component :ProjetComponent},
-      
+      { path: 'conge', component: GConge},
       
     ]
   },
   
   { path: 'error404', component: Error404Component },
   { path: '**', redirectTo: 'error404' }
-
 
 
 ];    

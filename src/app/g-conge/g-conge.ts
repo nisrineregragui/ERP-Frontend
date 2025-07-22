@@ -37,10 +37,18 @@ export class GConge implements OnInit {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
       this.role = user.role?.typeRole || '';
       this.name = user.prénom || '';
+      
+      const id = Number(this.route.snapshot.paramMap.get('id'));
+      if (id) {
+        this.loadCongById(id); 
+      } else {
+        console.warn('ID introuvable dans l’URL');
+      }
     }
-
-    
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+  }
+  
+  
+  loadCongById(id :number) :void{
     if (id) {
       this.congeService.getCongeById(id).subscribe({
         next: (data) => {
@@ -53,4 +61,5 @@ export class GConge implements OnInit {
       });
     }
   }
+
 }
