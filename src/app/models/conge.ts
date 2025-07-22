@@ -1,7 +1,6 @@
 import { User } from './user';
 
 export interface Conge {
-  id: number;
   dateD: string;
   dateF: string;
   raisonE: string;

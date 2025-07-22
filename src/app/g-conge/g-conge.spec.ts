@@ -10,7 +10,7 @@ describe('GConge', () => {
     await TestBed.configureTestingModule({
       imports: [GConge]
     })
-    .compileComponents();
+    .cozmpileComponents();
 
     fixture = TestBed.createComponent(GConge);
     component = fixture.componentInstance;

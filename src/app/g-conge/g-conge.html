@@ -1,16 +1,80 @@
-<ngx-datatable
-  class="bootstrap custom-table"
-  [rows]="conges"
-  [columns]="columns"
-  [columnMode]="'force'"
-  [headerHeight]="50"
-  [footerHeight]="50"
-  [rowHeight]="'auto'"
-  [limit]="10"
-  [scrollbarH]="true"
-  *ngIf="conges.length; else loading">
-</ngx-datatable>
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
 
-<ng-template #loading>
-  <p class="text-center mt-4 text-muted">Chargement en cours...</p>
-</ng-template>
+<body>
+  <div class="container mt-4">
+    <h3 class="mb-3">Gestion des Congés</h3>
+
+    <!-- Formulaire d'ajout de congé -->
+    <form [formGroup]="formConge" (ngSubmit)="ajouterConge()" class="mb-4 border p-3 rounded bg-light">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="dateD">Date Début</label>
+          <input type="date" class="form-control" formControlName="dateD" />
+        </div>
+        <div class="col-md-4">
+          <label for="dateF">Date Fin</label>
+          <input type="date" class="form-control" formControlName="dateF" />
+        </div>
+        <div class="col-md-8">
+          <label for="raisonE">Raison</label>
+          <textarea class="form-control" formControlName="raisonE" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button type="submit" class="btn btn-primary">
+          Ajouter Congé
+        </button>
+      </div>
+    </form>
+
+    <!-- Tableau ngx-datatable -->
+    <ngx-datatable
+      class="bootstrap"
+      [rows]="conges"
+      [columnMode]="'force'"
+      [headerHeight]="50"
+      [footerHeight]="50"
+      [rowHeight]="'auto'"
+      [limit]="5"
+      [reorderable]="true"
+      [scrollbarH]="true"
+      [externalPaging]="false"
+      [count]="conges.length"
+    >
+      <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+      <ngx-datatable-column name="Date Début">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.dateD | date: 'dd/MM/yyyy' }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Date Fin">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.dateF | date: 'dd/MM/yyyy' }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Raison" prop="raisonE"></ngx-datatable-column>
+      <ngx-datatable-column name="Raison RH" prop="raisonRH"></ngx-datatable-column>
+      <ngx-datatable-column name="Statut" prop="status"></ngx-datatable-column>
+      <ngx-datatable-column name="Durée Totale" prop="dureeT"></ngx-datatable-column>
+      <ngx-datatable-column name="Durée Consommée" prop="dureeConsome"></ngx-datatable-column>
+      <ngx-datatable-column name="Employé">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.nomUtilisateur }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Actions">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <button class="btn btn-sm btn-outline-danger" (click)="supprimerConge(row.id)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</body>

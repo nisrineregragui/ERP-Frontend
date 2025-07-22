@@ -4,18 +4,20 @@ import { ActivatedRoute } from '@angular/router';
 import { CongeService } from '../services/conge.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-g-conge',
   standalone: true,
-  imports: [CommonModule, NgxDatatableModule],
+  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule],
   templateUrl: './g-conge.html',
-  styleUrls: ['./g-conge.css'] 
+  styleUrls: ['./g-conge.css']
 })
 export class GConge implements OnInit {
-  conges: any[] = [];
+  conges: Conge[] = [];
   role: string = '';
   name: string = '';
+  formConge!: FormGroup;
 
   columns = [
     { name: 'ID', prop: 'id' },
@@ -31,29 +33,83 @@ export class GConge implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private congeService: CongeService
+    private congeService: CongeService,
+    private fb: FormBuilder
   ) {}
 
   ngOnInit(): void {
-    if (typeof window !== 'undefined') {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      this.role = user.role?.typeRole || '';
-      this.name = user.prénom || '';
-      this.loadCongById(user.id);
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.role = user.role?.typeRole || '';
+    this.name = user.prénom || '';
+
+    this.formConge = this.fb.group({
+      dateD: ['', Validators.required],
+      dateF: ['', Validators.required],
+      raisonE: ['', Validators.required]
+    });
+
+    if (user.id) {
+      this.loadCongesByUserId(user.id);
     }
   }
 
-  loadCongById(id: number): void {
+  loadCongesByUserId(id: number): void {
     this.congeService.getCongeById(id).subscribe({
       next: (data) => {
-        this.conges = data.map((conge: any) => ({
+        this.conges = (data as Conge[]).map((conge: any) => ({
           ...conge,
           nomUtilisateur: `${conge.user?.nom || ''} ${conge.user?.prénom || ''}`
         }));
-        console.log('✅ Données transformées :', this.conges);
+        console.log('✅ Données récupérées :', this.conges);
       },
       error: (err) => {
-        console.error('❌ Erreur API:', err);
+        console.error('❌ Erreur lors du chargement des congés :', err);
+      }
+    });
+  }
+
+  ajouterConge(): void {
+    if (this.formConge.invalid) return;
+
+    const formValue = this.formConge.value;
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    const nouveauConge: Conge = {
+  
+      dateD: formValue.dateD,
+      dateF: formValue.dateF,
+      raisonE: formValue.raisonE,
+      status: 'En attente',
+      raisonRH: '',
+      dureeT: 0,
+      dureeConsome: 0,
+      user: {
+        id : user.id,
+        ...user
+      }
+    };
+
+    this.congeService.addConge(nouveauConge).subscribe({
+      next: (createdConge) => {
+        console.log('✅ Congé ajouté :', createdConge);
+        if (user.id) this.loadCongesByUserId(user.id);
+        this.formConge.reset();
+      },
+      error: (err) => {
+        console.error('❌ Erreur ajout congé :', err);
+      }
+    });
+  }
+
+  supprimerConge(congeId: number): void {
+    this.congeService.deleteConge(congeId).subscribe({
+      next: () => {
+        console.log('🗑️ Congé supprimé');
+        const userId = JSON.parse(localStorage.getItem('user') || '{}')?.id;
+        if (userId) this.loadCongesByUserId(userId);
+      },
+      error: (err) => {
+        console.error('❌ Erreur suppression congé :', err);
       }
     });
   }
