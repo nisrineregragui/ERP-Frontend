@@ -632,4 +632,22 @@ body {
   height: 12px;
   border-radius: 2px;
 }
+  
 
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled),
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled):hover {
+    background-color: transparent !important;
+}
+
+
+::ng-deep .mat-mdc-select-panel{
+    padding:0px 0 !important;
+    background-color:whitesmoke !important;
+
+}
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  margin: 20px 0;
+}

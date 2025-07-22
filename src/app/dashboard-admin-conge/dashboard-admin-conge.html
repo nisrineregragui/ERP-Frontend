@@ -1,13 +1,22 @@
-
 <div class="dashboard-container">
     <!-- header -->
     <div class="dashboard-header">
-        <h1 class="dashboard-title">Tableau de bord des congés - Année {{ currentYear }}</h1>
+        <h1 class="dashboard-title">Tableau de bord des congés - Année {{ selectedYear }}</h1>
         <div class="breadcrumb">
             <i class="material-icons">home</i>
             <span>Dashboard</span>
         </div>
     </div>
+    <!--filtre years-->
+    <mat-form-field>
+        <mat-label>Année</mat-label>
+        <mat-select [(value)]="selectedYear" (selectionChange)="onYearChange($event)">
+            <mat-option *ngFor="let year of years" [value]="year">
+                {{ year }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+    <!-- fin -->
     <div class="stats-grid">
         <div class="stat-card total-requests">
             <div class="stat-content">
@@ -49,7 +58,7 @@
             </div>
         </div>
         
-        <div class="stat-card current">
+        <div class="stat-card current" *ngIf="selectedYear === currentYear">
             <div class="stat-content">
                 <div class="stat-info">
                     <h3 class="stat-title">Congés en cours</h3>
@@ -74,94 +83,111 @@
     <div class="chart-content">
         <mat-card class="chart-card">
             <mat-card-header>
-                <mat-card-title>Congés approuvés par mois</mat-card-title>
+                <h3 class="chart-title">Congés approuvés par mois</h3>
             </mat-card-header>
             <mat-card-content>
-                <div *ngIf="parMois" class="monthly-chart">
-                    <div *ngFor="let month of getSortedMonths()" class="chart-row">
-                        <div class="month-label">{{ formatMonth(month) }}</div>
-                        <div class="bar-container">
-                            <div class="bar" [style.width.%]="getBarWidth(parMois[month])"></div>
+                <ng-container *ngIf="parMois && getSortedMonths().length > 0; else noChartData">
+                    <div class="monthly-chart">
+                        <div *ngFor="let month of getSortedMonths()" class="chart-row">
+                            <div class="month-label">{{ formatMonth(month) }}</div>
+                            <div class="bar-container">
+                                <div class="bar" [style.width.%]="getBarWidth(parMois[month])"></div>
+                            </div>
+                            <div class="value-label">{{ parMois[month] }}</div>
                         </div>
-                        <div class="value-label">{{ parMois[month] }}</div>
                     </div>
-                </div>
+                </ng-container>
                 
-                <div *ngIf="!parMois" class="no-data">
-                    Aucune donnée disponible
-                </div>
+                <ng-template #noChartData>
+                    <div class="no-data">Aucune donnée disponible</div>
+                </ng-template>
             </mat-card-content>
         </mat-card>
     </div>
     
-    <!-- Deuxieme graphe-->
+    
+    <!-- Deuxième graphe -->
     <div class="chart-card">
         <div class="chart-header">
-            <h3 class="chart-title">Répartition des congés par employé ({{currentYear}})</h3>
-        </div>
-        <div class="chart-content">
-            <div class="pie-chart">
-                <div class="pie-chart-container">
-                    <svg viewBox="0 0 200 200" class="pie-svg">
-                        <circle *ngFor="let segment of employeePieSegments" 
-                        cx="100" cy="100" r="80" fill="none"
-                        [attr.stroke]="segment.color" stroke-width="20"
-                        [attr.stroke-dasharray]="segment.dashArray"
-                        [attr.stroke-dashoffset]="segment.dashOffset"
-                        transform="rotate(-90 100 100)">
-                    </circle>
-                </svg>
-            </div>
-            <div class="pie-legend">
-                <div *ngFor="let item of employeePieData" class="legend-item">
-                    <div class="legend-color" [style.background-color]="item.color"></div>
-                    <span>{{item.name}} ({{item.value}} jours)</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="remaining-leaves-card">
-    <div class="card-header">
-        <h3 class="card-title">Jours de congé restants pour les employés ayant pris un congé cette année : </h3>
-    </div>
-    <div class="card-content">
-        <div class="employees-table">
-            <div class="table-header">
-                <div class="header-cell">Employé</div>
-                <div class="header-cell">Jours restants</div>
-            </div>
-            <div class="table-row" *ngFor="let entry of congeRestantParEmploye | keyvalue">
-                <div class="table-cell">
-                    <div class="employee-info">
-                        <span class="employee-name">{{ entry.key }}</span>
-                    </div>
-                </div>
-                <div class="table-cell">
-                    <div class="progress-container">
-                        <div class="progress-info">
-                            <span class="progress-text">{{ checkValue(entry.value) }}/18</span>
-                            <span class="progress-percentage">{{ pourcentage(checkValue(entry.value)) }} %</span>
-                        </div>
-                        <div class="progress-bar-container">
-                            <div 
-                            class="progress-bar" 
-                            [ngClass]="getProgressClass(checkValue(entry.value))" 
-                            style="width: {{ pourcentage(checkValue(entry.value)) }}%;">
-                        </div>
-                        
-                        
-                    </div>
-                </div>
-            </div>
-            
+            <h3 class="chart-title">Répartition des congés par employé ({{ selectedYear }})</h3>
         </div>
         
+        <div class="chart-content">
+            <ng-container *ngIf="employeePieData && employeePieData.length > 0; else noEmployeePie">
+                <div class="pie-chart">
+                    <div class="pie-chart-container">
+                        <svg viewBox="0 0 200 200" class="pie-svg">
+                            <circle *ngFor="let segment of employeePieSegments"
+                            cx="100" cy="100" r="80" fill="none"
+                            [attr.stroke]="segment.color" stroke-width="20"
+                            [attr.stroke-dasharray]="segment.dashArray"
+                            [attr.stroke-dashoffset]="segment.dashOffset"
+                            transform="rotate(-90 100 100)">
+                        </circle>
+                    </svg>
+                </div>
+                <div class="pie-legend">
+                    <div *ngFor="let item of employeePieData" class="legend-item">
+                        <div class="legend-color" [style.background-color]="item.color"></div>
+                        <span>{{ item.name }} ({{ item.value }} Congés)</span>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        
+        <ng-template #noEmployeePie>
+            <div class="no-data">Aucune donnée disponible</div>
+        </ng-template>
     </div>
 </div>
+<!--tableau-->
+<div class="remaining-leaves-card">
+  <div class="card-header">
+    <h3 class="card-title">
+      Jours de congé restants pour les employés ayant pris un congé cette année {{ selectedYear }} :
+    </h3>
+  </div>
+  <div class="card-content">
+    <ng-container *ngIf="congeRestantParEmploye && (congeRestantParEmploye | keyvalue).length > 0; else noLeaves">
+      <div class="employees-table">
+        <div class="table-header">
+          <div class="header-cell">Employé</div>
+          <div class="header-cell">Jours restants</div>
+        </div>
+
+        <div class="table-row" *ngFor="let entry of congeRestantParEmploye | keyvalue">
+          <div class="table-cell">
+            <div class="employee-info">
+              <span class="employee-name">{{ entry.key }}</span>
+            </div>
+          </div>
+          <div class="table-cell">
+            <div class="progress-container">
+              <div class="progress-info">
+                <span class="progress-text">{{ checkValue(entry.value) }}/18</span>
+                <span class="progress-percentage">{{ pourcentage(checkValue(entry.value)) }} %</span>
+              </div>
+              <div class="progress-bar-container">
+                <div
+                  class="progress-bar"
+                  [ngClass]="getProgressClass(checkValue(entry.value))"
+                  [style.width.%]="pourcentage(checkValue(entry.value))">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #noLeaves>
+      <div class="no-data">Aucune donnée disponible pour cette année.</div>
+    </ng-template>
+  </div>
 </div>
-</div>
+
+
+
 
 
 
