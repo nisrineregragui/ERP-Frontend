@@ -28,17 +28,17 @@ interface ProcessedDayOff {
 
 @Component({
   selector: "app-gestion-conge",
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatFormFieldModule,
-    MatLabel,
-    MatDatepickerModule,
-    MatInputModule,
-    MatNativeDateModule,
-    MatIconModule,
-    MatCalendar,
-  ],
+ imports: [
+  CommonModule,
+  FormsModule,
+  MatFormFieldModule,
+  MatLabel,
+  MatDatepickerModule,
+  MatInputModule,
+  MatNativeDateModule,
+  MatIconModule,
+],
+
   templateUrl: "./gestion-conge.html",
   styleUrl: "./gestion-conge.css",
 })
@@ -188,5 +188,3 @@ export class GestionCongeComponent {
  
 }
 
-  
-  
