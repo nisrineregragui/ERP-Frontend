@@ -1,10 +1,7 @@
-
-
-
-
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
 export interface CongeStats {
   total: number;
   enAttente: number;
@@ -13,9 +10,9 @@ export interface CongeStats {
   totalJoursConsommes: number;
   parMois: {[key:string]:number };
   parEmployeCurrentYear: { [key: string]: number };
-  enCours : number;
-  employesConcerneAnnee : number;
-  congeRestantParEmploye : { [key: string]: number };
+  enCours: number;
+  employesConcerneAnnee: number;
+  congeRestantParEmploye: { [key: string]: number };
 }
 
 @Injectable({
@@ -23,12 +20,12 @@ export interface CongeStats {
 })
 export class AdminDashboardCongeService {
   
-  baseURL='http://localhost:8080/conge/stats';
+  baseURL = 'http://localhost:8080/conge/stats/';
 
-  constructor(private http : HttpClient){}
+  constructor(private http: HttpClient) {}
   
-  getCongeStats(): Observable<CongeStats> {
-    return this.http.get<CongeStats>(this.baseURL);
+  getCongeStats(year?: number): Observable<CongeStats> {
+    const url = year ? `${this.baseURL}?year=${year}` : this.baseURL;
+    return this.http.get<CongeStats>(url);
   }
-   
 }

@@ -20,11 +20,12 @@ import { registerLocaleData } from '@angular/common';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { HttpClientModule } from '@angular/common/http';
 import { GConge } from './g-conge/g-conge';
+import { ChargeComponent } from './charge/charge';
 
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent, GConge],
+  imports: [RouterOutlet,ChargeComponent, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent, GConge],
 
 
   templateUrl: './app.html',
