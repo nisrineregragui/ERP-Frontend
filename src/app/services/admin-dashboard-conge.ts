@@ -16,7 +16,7 @@ export interface CongeStats {
   enCours: number;
   employesConcerneAnnee: number;
   congeRestantParEmploye: { [key: string]: number };
-  employesEnCongesEnCours:{[key:number]:CongeEnCoursDTO[]}
+  employesEnCongesEnCours:{[key:string]:CongeEnCoursDTO[]}
 }
 
 @Injectable({
