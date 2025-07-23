@@ -184,20 +184,20 @@
 <!-- Pagination controls -->
 <div class="pagination-container" *ngIf="filteredDemandes.length > itemsPerPage">
   <button class="pagination-button" 
-          [disabled]="currentPage === 1"
-          (click)="previousPage()">
-    Previous
-  </button>
-  
-  <span class="pagination-info">
-    Page {{ currentPage }} of {{ totalPages }}
-  </span>
-  
-  <button class="pagination-button" 
-          [disabled]="currentPage === totalPages"
-          (click)="nextPage()">
-    Next
-  </button>
+  [disabled]="currentPage === 1"
+  (click)="previousPage()">
+  Previous
+</button>
+
+<span class="pagination-info">
+  Page {{ currentPage }} of {{ totalPages }}
+</span>
+
+<button class="pagination-button" 
+[disabled]="currentPage === totalPages"
+(click)="nextPage()">
+Next
+</button>
 </div>
 
 </div>
