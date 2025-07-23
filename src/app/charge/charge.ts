@@ -6,10 +6,9 @@ import { Charge, TypeCharge } from '../models/charge';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 
-
-
 @Component({
   selector: 'app-charge',
+  standalone: true,
   imports: [ReactiveFormsModule, NgxDatatableModule],
   templateUrl: './charge.html',
   styleUrl: './charge.css'
@@ -21,6 +20,7 @@ export class ChargeComponent implements OnInit {
   formCharge!: FormGroup;
   isEdit = false;
   editId: number | null = null;
+  selectedFile: File | null = null;
 
   constructor(
     private chargeService: ChargeService,
@@ -37,9 +37,14 @@ export class ChargeComponent implements OnInit {
   initForm(): void {
     this.formCharge = this.fb.group({
       montant: [null, Validators.required],
-      piecesJointe: ['', Validators.required],
       typeCharge: [null, Validators.required]
     });
+  }
+
+  onFileChange(event: any): void {
+    if (event.target.files && event.target.files.length > 0) {
+      this.selectedFile = event.target.files[0];
+    }
   }
 
   loadCharges(): void {
@@ -58,39 +63,44 @@ export class ChargeComponent implements OnInit {
 
   onSubmit(): void {
     if (!this.formCharge.valid) return;
-
-    const payload: Charge = {
-      ...this.formCharge.value,
-      typeCharge: this.typeCharges.find(t => t.id === +this.formCharge.value.typeCharge)!
-    };
-
+  
+    const formData = new FormData();
+    formData.append('montant', this.formCharge.get('montant')?.value);
+    formData.append('typeCharge', this.formCharge.get('typeCharge')?.value);
+    if (this.selectedFile) {
+      formData.append('piecesJointe', this.selectedFile);
+    }
+  
     if (this.isEdit && this.editId != null) {
-      this.chargeService.update(this.editId, payload).subscribe(() => {
+      this.chargeService.update(this.editId, formData).subscribe(() => {
         this.loadCharges();
         this.cancelEdit();
       });
     } else {
-      this.chargeService.create(payload).subscribe(() => {
+      this.chargeService.create(formData).subscribe(() => {
         this.loadCharges();
         this.formCharge.reset();
+        this.selectedFile = null;
       });
     }
   }
+  
 
   onEdit(charge: Charge): void {
     this.isEdit = true;
     this.editId = charge.id!;
     this.formCharge.patchValue({
       montant: charge.montant,
-      piecesJointe: charge.piecesJointe,
       typeCharge: charge.typeCharge.id
     });
+    this.selectedFile = null;
   }
 
   cancelEdit(): void {
     this.isEdit = false;
     this.editId = null;
     this.formCharge.reset();
+    this.selectedFile = null;
   }
 
   onDelete(id: number): void {
