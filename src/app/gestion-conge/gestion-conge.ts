@@ -42,6 +42,10 @@ interface ProcessedDayOff {
     MatNativeDateModule,
     MatIconModule,
   ],
+ 
+
+  templateUrl: "./gestion-conge.html",
+  styleUrl: "./gestion-conge.css",
 })
 export class GestionCongeComponent {
   // Variables de base
