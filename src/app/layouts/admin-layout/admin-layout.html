@@ -8,7 +8,7 @@
         <span class="role-icon">{{role === 'RH' ? '👔' : '👤'}}</span>
         <div class="role-info">
             <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Employé' }}</span>
-
+            
             <span class="user-name">{{name}}</span>
         </div>
     </div>
@@ -27,29 +27,49 @@
         <mat-nav-list class="mat-nav-list">
             <mat-list-item *ngIf="role === 'RH'">
                 <button mat-button disableRipple class="sidebar-btn" routerLink="dashboard-admin-conge">
-    <mat-icon>bar_chart</mat-icon>
-    Analyse des congés
-</button>
+                    <mat-icon>bar_chart</mat-icon>
+                    Analyse des congés
+                </button>
             </mat-list-item>
-            <mat-list-item>
+            <mat-list-item *ngIf="role === 'RH'">
                 <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
                     <mat-icon>event</mat-icon>
                     Gestion Congé
                 </button>
             </mat-list-item>
+             <mat-list-item *ngIf="role === 'EMP'">
+                <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
+                    <mat-icon>holiday_village</mat-icon>
+                    JourOff
+                </button>
+            </mat-list-item>
+            <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple class="sidebar-btn" routerLink="/charges">
+                    <mat-icon>account_balance_wallet</mat-icon>
+                    Analyse des charges
+                </button>
+            </mat-list-item>
+            <mat-list-item *ngIf="role === 'EMP'">
+                <button mat-button disableRipple class="sidebar-btn" routerLink="/conge">
+                    <mat-icon>event_note</mat-icon>
+                    Mes congés 
+                </button>
+            </mat-list-item>
+            
+            
             <mat-list-item *ngIf="role === 'RH'">
                 <button mat-button disableRipple routerLink="/listeEmp" class="sidebar-btn">
                     <mat-icon>group</mat-icon>
                     Gestion Utilisateurs
                 </button>
             </mat-list-item>
-             <mat-list-item *ngIf="role === 'EMP'">
+            <mat-list-item *ngIf="role === 'EMP'">
                 <button mat-button disableRipple routerLink="/projets" class="sidebar-btn">
                     <mat-icon>folder</mat-icon>
                     Projets
                 </button>
             </mat-list-item>
-             
+            
         </mat-nav-list>
     </mat-drawer>
     
