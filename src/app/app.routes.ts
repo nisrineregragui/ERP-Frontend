@@ -10,6 +10,7 @@ import { ProjetComponent } from './projet/projet';
 import { GConge } from './g-conge/g-conge';
 import { DashboardAdminCongeComponent } from './dashboard-admin-conge/dashboard-admin-conge';
 import { ChargeComponent } from './charge/charge';
+import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-conge';
 
 export const routes: Routes = [
   { 
@@ -33,8 +34,9 @@ export const routes: Routes = [
       {path : "projets", component :ProjetComponent},
       { path: 'conge', component: GConge},
       {path: 'dashboard-admin-conge', component:DashboardAdminCongeComponent},
-      
-      {path : 'charges', component: ChargeComponent}
+      {path : 'charges', component: ChargeComponent},
+      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent}
+
     ]
   },
   
