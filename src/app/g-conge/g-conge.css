@@ -36,4 +36,41 @@
       padding: 8px;
     }
   }
+  .g-conge-container {
+  padding: 20px;
+}
+
+.badge-success {
+  color: white;
+  background-color: green;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.badge-danger {
+  color: white;
+  background-color: red;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.badge-pending {
+  color: white;
+  background-color: orange;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}
   
