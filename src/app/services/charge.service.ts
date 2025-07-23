@@ -7,7 +7,7 @@ import { Charge } from '../models/charge';
   providedIn: 'root'
 })
 export class ChargeService {
-  private apiUrl = 'http://localhost:8080/charge'; // à adapter selon ton backend
+  private apiUrl = 'http://localhost:8080/charge';
 
   constructor(private http: HttpClient) {}
 
