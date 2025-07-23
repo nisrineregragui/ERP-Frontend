@@ -133,7 +133,7 @@ export class GestionCongeComponent {
     });
   }
   /* Fontend logic  */
-  tabValue: "vacances" | "offdays" = "vacances"
+  tabValue: "vacances" | "offdays" = "offdays"
   
   selectTab(tab: "vacances" | "offdays") {
     this.tabValue = tab;
