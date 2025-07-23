@@ -2,7 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { CongeService } from '../services/conge.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatDividerModule } from '@angular/material/divider';
 
 export interface Conge {
   id: number;
@@ -12,18 +19,24 @@ export interface Conge {
   raisonE: string;
   raisonRH: string;    
 }
+
 @Component({
   selector: 'app-dashboard-emp-conge',
-  imports: [CommonModule,FormsModule],
+  standalone: true,
+  imports: [
+    CommonModule, FormsModule, MatFormField, MatButtonModule, 
+    MatCardModule, MatIconModule, MatSelectModule, MatFormFieldModule, 
+    MatTableModule, MatProgressBarModule, MatDividerModule
+  ],
   templateUrl: './dashboard-emp-conge.html',
   styleUrl: './dashboard-emp-conge.css'
 })
-export class DashboardEmpCongeComponent implements OnInit{
-  constructor(private congeService:CongeService ){}
+export class DashboardEmpCongeComponent implements OnInit {
+  constructor(private congeService: CongeService) {}
   
   id: number | null = null;
   conges: Conge[] = []; 
-  size: number | null=null;
+  size: number | null = null;
   congesApprouves: number = 0;
   congesRefuses: number = 0;
   congesEnAttente: number = 0;
@@ -31,95 +44,143 @@ export class DashboardEmpCongeComponent implements OnInit{
   selectedStatus = 'all';
   currentPage = 1;
   itemsPerPage = 10;
-  
+  years: number[] = [];
+  currentYear = new Date().getFullYear();
+  selectedYear = this.currentYear;
+  employeeName: string = '';
+  remainingDays: number = 18;
+  totalDays: number = 18; 
   
   ngOnInit(): void {
+    this.generateYearOptions();
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.id = user.id;
-    
-    console.log("M TESTING THE USER ID:", this.id);
+    this.employeeName = user.name || 'Employé';
     
     if (this.id !== null) {
       this.congeService.getCongeById(this.id).subscribe({
-        next: (data:any) => {
+        next: (data: any) => {
           this.conges = Array.isArray(data)
-          ? data.map(c => ({
-            id: c.id,
-            dateD: c.dateD,
-            dateF: c.dateF,
-            status: c.status,
-            raisonE: c.raisonE,
-            raisonRH: c.raisonRH
-          }))
-          : [{
-            id: data.id,
-            dateD: data.dateD,
-            dateF: data.dateF,
-            status: data.status,
-            raisonE: data.raisonE,
-            raisonRH: data.raisonRH
-          }];
-
+            ? data.map(c => ({
+                id: c.id,
+                dateD: c.dateD,
+                dateF: c.dateF,
+                status: c.status,
+                raisonE: c.raisonE,
+                raisonRH: c.raisonRH
+              }))
+            : [{
+                id: data.id,
+                dateD: data.dateD,
+                dateF: data.dateF,
+                status: data.status,
+                raisonE: data.raisonE,
+                raisonRH: data.raisonRH
+              }];
+          
           this.loadCongeData();
-          
-          
+          this.calculateRemainingDays();
         },
         error: (err) => {
           console.error('Erreur lors du chargement des congés', err);
         }
       });
     }
+  }
+
+  calculateRemainingDays(): void {
+    let usedDays = 0;
     
-    this.size=this.conges.length;
+    const approvedLeaves = this.conges.filter(c => 
+      c.status === "Approuvé" && 
+      new Date(c.dateD).getFullYear() === this.selectedYear
+    );
     
+    approvedLeaves.forEach(leave => {
+      const startDate = new Date(leave.dateD);
+      const endDate = new Date(leave.dateF);
+      const timeDiff = endDate.getTime() - startDate.getTime();
+      const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+      usedDays += dayDiff;
+    });
+    
+    this.remainingDays = Math.max(0, this.totalDays - usedDays);
+  }
+
+  getProgressPercentage(): number {
+    return (this.remainingDays / this.totalDays) * 100;
+  }
+
+  getProgressColor(): string {
+    const percentage = this.getProgressPercentage();
+    if (percentage > 50) return 'primary';
+    if (percentage > 25) return 'accent';
+    return 'warn';
   }
   
-  loadCongeData(){
-    this.size=this.conges.length;
-    this.congesApprouves = this.conges.filter(c => c.status === "Approuvé").length;
-    this.congesRefuses = this.conges.filter(c => c.status === "Refusé").length;
-    this.congesEnAttente = this.conges.filter(c => c.status === "En attente").length;
-    this.filteredDemandes = [...this.conges];
-    
-    console.log('Congés filtrés :',this.conges);
-    console.log('la taille des congés:',this.size);
-    
+  loadCongeData() {
+    const congesOfYear = this.conges.filter(c => {
+      const year = new Date(c.dateD).getFullYear();
+      return year === this.selectedYear;
+    });
+
+    this.size = congesOfYear.length;
+    this.congesApprouves = congesOfYear.filter(c => c.status === "Approuvé").length;
+    this.congesRefuses = congesOfYear.filter(c => c.status === "Refusé").length;
+    this.congesEnAttente = congesOfYear.filter(c => c.status === "En attente").length;
+    this.filteredDemandes = [...congesOfYear];
   }
   
   filterDemandes() {
     this.filteredDemandes = this.conges.filter(demande => {
       const matchesStatus = this.selectedStatus === 'all' || demande.status === this.selectedStatus;
-      return matchesStatus
+      return matchesStatus;
     });
     this.currentPage = 1;
-    console.log('Filtrage:', this.selectedStatus, this.filteredDemandes);
   }
+
   getStatusText(status: string): string {
-  switch(status) {
-    case 'pending': return 'En attente';
-    case 'approved': return 'Approuvé';
-    case 'rejected': return 'Rejeté';
-    default: return status;
+    switch(status) {
+      case 'pending': return 'En attente';
+      case 'approved': return 'Approuvé';
+      case 'rejected': return 'Rejeté';
+      default: return status;
+    }
+  }
+  
+  get totalPages(): number {
+    return Math.ceil(this.filteredDemandes.length / this.itemsPerPage);
+  }
+  
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+  
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
+  }
+
+  generateYearOptions(): void {
+    const startYear = this.currentYear - 10;
+    const endYear = this.currentYear;
+    
+    for (let year = startYear; year <= endYear; year++) {
+      this.years.push(year);
+    }
+    
+    this.years.sort((a, b) => b - a);
+  }
+
+  onYearChange(event: any): void {
+    const selectedYear = Number(event.value);
+    if (!isNaN(selectedYear)) {
+      this.selectedYear = selectedYear;
+      this.loadCongeData();
+      this.calculateRemainingDays();
+    }
   }
 }
-  
-get totalPages(): number {
-  return Math.ceil(this.filteredDemandes.length / this.itemsPerPage);
-}
-
-
-previousPage(): void {
-  if (this.currentPage > 1) {
-    this.currentPage--;
-  }
-}
-
-nextPage(): void {
-  if (this.currentPage < this.totalPages) {
-    this.currentPage++;
-  }
-}
-  
-  
-}
-

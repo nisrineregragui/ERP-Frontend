@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
-  margin-bottom: 32px;
+  margin-bottom: 5rem;
 }
 
 .stat-card.accepted {
@@ -1073,8 +1073,17 @@ background-color: pink;
   opacity: 0.5;
   cursor: not-allowed;
 }
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled),
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled):hover {
+    background-color: transparent !important;
+}
 
 
+::ng-deep .mat-mdc-select-panel{
+    padding:0px 0 !important;
+    background-color:whitesmoke !important;
+
+}
 
 
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AdminDashboardCongeService, CongeStats } from '../services/admin-dashboard-conge';
+import { AdminDashboardCongeService, CongeEnCoursDTO, CongeStats } from '../services/admin-dashboard-conge';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -30,6 +30,7 @@ import { CommonModule } from '@angular/common';
     currentYear = new Date().getFullYear();
     selectedYear = this.currentYear;
     years: number[] = [];
+    employesEnCongesEnCours:{[key:number]:CongeEnCoursDTO[]} | null=null;
     
     //chart properties
     chartData: any[] = [];
@@ -90,6 +91,8 @@ import { CommonModule } from '@angular/common';
           this.parMois = data.parMois;
           this.parEmployeCurrentYear = data.parEmployeCurrentYear;
           this.prepareEmployeePieChart();
+          this.employesEnCongesEnCours=data.employesEnCongesEnCours;
+          console.log("Employe en cours avec id",this.employesEnCongesEnCours);
         },
         error: (err) => {
           console.error('Error loading Stats API', err);
