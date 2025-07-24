@@ -102,6 +102,7 @@ export class GConge implements OnInit {
   }
 
   supprimerConge(congeId: number): void {
+    console.log(congeId);
     this.congeService.deleteConge(congeId).subscribe({
       next: () => {
         console.log('🗑️ Congé supprimé');
