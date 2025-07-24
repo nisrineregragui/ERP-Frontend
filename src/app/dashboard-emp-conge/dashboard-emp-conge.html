@@ -195,3 +195,53 @@
     </button>
     
 </div>
+<!--calendar-->
+<div class="mini-calendar-section">
+  <h2 class="section-title">Calendrier - {{ currentMonth | date:'MMMM yyyy' }}</h2>
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <button mat-icon-button (click)="previousMonth()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <span class="month-title">{{ currentMonth | date:'MMMM yyyy' }}</span>
+      <button mat-icon-button (click)="nextMonth()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    
+    <div class="calendar-grid">
+      <!-- day headers -->
+      <div class="day-header" *ngFor="let day of ['L', 'M', 'M', 'J', 'V', 'S', 'D']">
+        {{ day }}
+      </div>
+      
+      <!--calendar days-->
+      <div class="day-cell" 
+           *ngFor="let day of calendarDays"
+           [class.current-month]="day.isCurrentMonth"
+           [class.other-month]="!day.isCurrentMonth"
+           [class.weekend]="day.isWeekend"
+           [class.holiday]="day.isHoliday"
+           [class.on-leave]="day.isOnLeave"
+           [matTooltip]="getDayTooltip(day)">
+        <div class="day-number">{{ day.date.getDate() }}</div>
+        <div class="day-indicators">
+          <mat-icon *ngIf="day.isHoliday === 1" class="holiday-icon">beach_access</mat-icon>
+          <mat-icon *ngIf="day.isHoliday === 2" class="holiday-icon">nightlight</mat-icon>
+          <mat-icon *ngIf="day.isOnLeave" class="leave-icon">flight_takeoff</mat-icon>
+        </div>
+      </div>
+    </div>
+    <!-- legend -->
+    <div class="calendar-legend">
+      <div class="legend-item">
+        <div class="legend-color holiday"></div>
+        <span>Jour férié</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color on-leave"></div>
+        <span>En congé</span>
+      </div>
+    </div>
+  </div>
+</div>

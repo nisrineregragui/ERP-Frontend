@@ -12,6 +12,9 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
 import { NGX_ECHARTS_CONFIG, NgxEchartsModule } from 'ngx-echarts';
 import * as echarts from 'echarts';
+import { ApiService} from '../services/api';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 export interface Conge {
   id: number;
@@ -21,6 +24,14 @@ export interface Conge {
   raisonE: string;
   raisonRH: string;    
 }
+export interface JourOff {
+  libelle: string;
+  date?: string;
+  jour?: number;  
+  mois?: number;  
+  type?:string;
+  annee?:string;
+}
 
 @Component({
   selector: 'app-dashboard-emp-conge',
@@ -28,7 +39,7 @@ export interface Conge {
   imports: [
     CommonModule, FormsModule, MatFormField, MatButtonModule, 
     MatCardModule, MatIconModule, MatSelectModule, MatFormFieldModule, 
-    MatTableModule, MatProgressBarModule, MatDividerModule, NgxEchartsModule
+    MatTableModule, MatProgressBarModule, MatDividerModule, NgxEchartsModule,MatToolbarModule,MatTooltipModule
   ],
   providers: [
     {
@@ -40,11 +51,11 @@ export interface Conge {
   styleUrl: './dashboard-emp-conge.css'
 })
 export class DashboardEmpCongeComponent implements OnInit {
-  constructor(private congeService: CongeService) {}
+  constructor(private congeService: CongeService, private apiService: ApiService) {}
   
   id: number | null = null;
   conges: Conge[] = []; 
-  size: number | null = null;
+  size: number =0;
   congesApprouves: number = 0;
   congesRefuses: number = 0;
   congesEnAttente: number = 0;
@@ -58,7 +69,11 @@ export class DashboardEmpCongeComponent implements OnInit {
   employeeName: string = '';
   remainingDays: number = 18;
   totalDays: number = 18; 
-
+  currentMonth: Date = new Date();
+  holidays: JourOff[] = []; 
+  calendarDays: any[] = [];
+  
+  
   // echharts options
   chartOptions: any;
   chartInitOpts = {
@@ -66,12 +81,19 @@ export class DashboardEmpCongeComponent implements OnInit {
     width: 'auto',
     height: '350'
   };
-  
   ngOnInit(): void {
     this.generateYearOptions();
+    
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.id = user.id;
     this.employeeName = user.name || 'Employé';
+    
+    const today = new Date();
+    this.selectedYear = this.currentYear;
+    this.currentMonth = new Date(this.selectedYear, new Date().getMonth(), 1);
+    
+    
+    this.generateCalendar();
     
     if (this.id !== null) {
       this.congeService.getCongeById(this.id).subscribe({
@@ -97,13 +119,19 @@ export class DashboardEmpCongeComponent implements OnInit {
           this.loadCongeData();
           this.calculateRemainingDays();
           this.prepareChartData();
+          this.loadHolidays();
         },
         error: (err) => {
           console.error('Erreur lors du chargement des congés', err);
+          this.loadHolidays();
+          this.prepareChartData();
         }
       });
+    } else {
+      this.loadHolidays();
     }
   }
+  
   
   calculateRemainingDays(): void {
     let usedDays = 0;
@@ -196,12 +224,19 @@ export class DashboardEmpCongeComponent implements OnInit {
     const selectedYear = Number(event.value);
     if (!isNaN(selectedYear)) {
       this.selectedYear = selectedYear;
+      
+      const currentMonthIndex = new Date().getMonth();
+      this.currentMonth = new Date(this.selectedYear, currentMonthIndex, 1);
+      
       this.loadCongeData();
       this.calculateRemainingDays();
       this.prepareChartData();
+      this.generateCalendar();
     }
   }
+  
   prepareChartData(): void {
+     console.log('Preparing chart data with leaves count:', this.conges.length);
     const months = [
       'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
       'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'
@@ -224,7 +259,7 @@ export class DashboardEmpCongeComponent implements OnInit {
       
       monthlyData[month] += dayDiff;
     });
-
+    
     //chart options
     this.chartOptions = {
       tooltip: {
@@ -299,6 +334,139 @@ export class DashboardEmpCongeComponent implements OnInit {
       return 'warn'; 
     }
     return 'primary'; 
+  }
+  
+  /*calendrier*/
+  
+  loadHolidays(): void {
+    this.apiService.getOffDays().subscribe({
+      next: (data) => {
+        this.holidays = data;
+        this.generateCalendar();
+      },
+      error: (err) => console.error('Erreur chargement jours fériés', err)
+    });
+  }
+  
+  isHoliday(date: Date): number {
+    for (let h of this.holidays) {
+      if (h.type === 'W') {
+        //wdc abouyt year
+        if (h.jour === date.getDate() && h.mois === date.getMonth() + 1) {
+          return 1; //national day
+        }
+      } else if (h.type === 'D') {
+        //must exactly match the year
+        const holidayYear = h.annee ? parseInt(h.annee) : undefined;
+        if (
+          h.jour === date.getDate() &&
+          h.mois === date.getMonth() + 1 &&
+          holidayYear === date.getFullYear()
+        ) {
+          return 2; //religious day 
+        }
+      }
+    }
+    return 0;
+  }
+  
+  
+  generateCalendar(): void {
+    const currentYear = this.currentMonth.getFullYear();
+    const currentMonth = this.currentMonth.getMonth();
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const lastDay = new Date(currentYear, currentMonth + 1, 0);
+    //prev month
+    const prevMonthDays = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+    this.calendarDays = [];
+    //prev month days
+    for (let i = prevMonthDays; i > 0; i--) {
+      const day = new Date(currentYear, currentMonth, -i + 1);
+      this.calendarDays.push(this.createCalendarDay(day, false));
+    }
+    //current month days
+    for (let i = 1; i <= lastDay.getDate(); i++) {
+      const day = new Date(currentYear, currentMonth, i);
+      this.calendarDays.push(this.createCalendarDay(day, true));
+    }
+    //next month days
+    const nextMonthDays = 7 - (lastDay.getDay() === 0 ? 7 : lastDay.getDay());
+    for (let i = 1; i <= nextMonthDays; i++) {
+      const day = new Date(currentYear, currentMonth + 1, i);
+      this.calendarDays.push(this.createCalendarDay(day, false));
+    }
+  }
+  
+  createCalendarDay(date: Date, isCurrentMonth: boolean): any {
+    const leaveDates = this.extractLeaveDates();
+    return {
+      date: date,
+      isCurrentMonth: isCurrentMonth,
+      isWeekend: date.getDay() === 0 || date.getDay() === 6,
+      isHoliday: this.isHoliday(date),
+      isOnLeave: this.isOnLeave(date, leaveDates)
+    };
+  }
+  isOnLeave(date: Date, leaveDates: Date[]): boolean {
+    return leaveDates.some(d => 
+      d.toDateString() === date.toDateString()
+    );
+  }
+  
+  previousMonth(): void {
+    this.currentMonth = new Date(
+      this.currentMonth.getFullYear(),
+      this.currentMonth.getMonth() - 1,
+      1
+    );
+    this.generateCalendar(); 
+  }
+  
+  nextMonth(): void {
+    this.currentMonth = new Date(
+      this.currentMonth.getFullYear(),
+      this.currentMonth.getMonth() + 1,
+      1
+    );
+    this.generateCalendar(); 
+  }
+  getDayTooltip(day: any): string {
+    let tooltip = '';
+    if (day.isHoliday) {
+      const holiday = this.holidays.find(h => {
+        const matchesDate = h.jour === day.date.getDate() && 
+        h.mois === day.date.getMonth() + 1;
+        
+        if (h.type === 'W') return matchesDate;
+        if (h.type === 'D') return matchesDate && h.annee === day.date.getFullYear();
+        return false;
+      });
+      
+      tooltip += holiday?.libelle || 'Jour férié';
+      tooltip += ` (${holiday?.type === 'W' ? 'National' : 'Religieux'})`;
+    }
+    
+    if (day.isOnLeave) {
+      if (tooltip) tooltip += '\n';
+      tooltip += 'Jour de congé';
+    }
+    
+    return tooltip || 'Jour normal';
+  }
+  extractLeaveDates(): Date[] {
+    const leaveDates: Date[] = [];
+    const approvedLeaves = this.conges.filter(c => c.status === "Approuvé");
+    
+    approvedLeaves.forEach(leave => {
+      const start = new Date(leave.dateD);
+      const end = new Date(leave.dateF);
+      
+      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        leaveDates.push(new Date(d));
+      }
+    });
+    
+    return leaveDates;
   }
   
   

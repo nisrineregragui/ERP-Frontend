@@ -56,7 +56,11 @@ export class LoginComponent {
               this.router.navigate(['/changepsw']);
             }
             else{
-            this.router.navigate(['/dashboard-emp-conge']);
+              if(user.role?.typeRole==='EMP'){
+            this.router.navigate(['/dashboard-emp-conge']);}
+            else{
+            this.router.navigate(['/dashboard-admin-conge']);}
+
             }
           },
           error: () => {
