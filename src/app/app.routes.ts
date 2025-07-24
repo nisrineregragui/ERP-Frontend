@@ -11,6 +11,7 @@ import { GConge } from './g-conge/g-conge';
 import { DashboardAdminCongeComponent } from './dashboard-admin-conge/dashboard-admin-conge';
 import { ChargeComponent } from './charge/charge';
 import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-conge';
+import { Dashboard } from './dashboard/dashboard';
 
 export const routes: Routes = [
   { 
@@ -35,7 +36,8 @@ export const routes: Routes = [
       { path: 'conge', component: GConge},
       {path: 'dashboard-admin-conge', component:DashboardAdminCongeComponent},
       {path : 'charges', component: ChargeComponent},
-      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent}
+      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent},
+      {path: 'dash', component: Dashboard},
 
     ]
   },

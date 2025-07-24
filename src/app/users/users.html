@@ -61,20 +61,34 @@
       <button *ngIf="isEdit" type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
     </div>
   </form>
+<div class="mb-3 row align-items-center">
+  <label class="col-sm-2 col-form-label fw-bold">🔍 Rechercher :</label>
+  <div class="col-sm-10">
+    <input
+      type="text"
+      class="form-control border-primary"
+      placeholder="Nom, email, rôle, poste..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+</div>
+
 
   <ngx-datatable
   class="bootstrap"
-  [rows]="users"
+  [rows]="filteredUsers"
   [columnMode]="'force'"
   [headerHeight]="50"
-  [footerHeight]="50"
+  [footerHeight]="60"
   [rowHeight]="'auto'"
-  [limit]="3"
+  [limit]="2"
   [reorderable]="true"
   [scrollbarH]="true"
   [externalPaging]="false"
-  [count]="users.length"
+  [count]="filteredUsers.length"
 >
+
   <ngx-datatable-column name="Nom" prop="nom"></ngx-datatable-column>
   <ngx-datatable-column name="Prénom" prop="prénom"></ngx-datatable-column>
   <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
