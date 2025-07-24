@@ -1,7 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-
+export interface CongeEnCoursDTO {
+  dateD: string;
+  dateF: string;
+}
 export interface CongeStats {
   total: number;
   enAttente: number;
@@ -13,6 +16,7 @@ export interface CongeStats {
   enCours: number;
   employesConcerneAnnee: number;
   congeRestantParEmploye: { [key: string]: number };
+  employesEnCongesEnCours:{[key:string]:CongeEnCoursDTO[]}
 }
 
 @Injectable({

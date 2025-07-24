@@ -22,6 +22,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { GConge } from './g-conge/g-conge';
 import { ChargeComponent } from './charge/charge';
 
+
+
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',

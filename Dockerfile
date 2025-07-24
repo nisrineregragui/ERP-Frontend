@@ -1,15 +1,16 @@
-# Build Project
-FROM node:20 as node
+# Stage 1: Build Angular app
+FROM node:20 AS builder
 WORKDIR /app
-COPY . .
+COPY package*.json ./
 RUN npm install
-RUN npm run build
+COPY . .
+RUN npm run build:ssr
 
-# Deploy Project
-FROM nginx:alpine
-
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
-
-COPY --from=node /app/dist/MiniERP /usr/share/nginx/html
-
-EXPOSE 4200
+# Stage 2: Run with Node.js (SSR)
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=builder /app/dist /app/dist
+COPY --from=builder /app/node_modules /app/node_modules
+COPY --from=builder /app/package*.json /app/
+EXPOSE 4000
+CMD ["node", "dist/MiniERP/server/main.js"]

@@ -75,7 +75,6 @@ export class GConge implements OnInit {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
 
     const nouveauConge: Conge = {
-  
       dateD: formValue.dateD,
       dateF: formValue.dateF,
       raisonE: formValue.raisonE,
@@ -84,9 +83,10 @@ export class GConge implements OnInit {
       dureeT: 0,
       dureeConsome: 0,
       user: {
-        id : user.id,
+        id: user.id,
         ...user
-      }
+      },
+      id: undefined
     };
 
     this.congeService.addConge(nouveauConge).subscribe({

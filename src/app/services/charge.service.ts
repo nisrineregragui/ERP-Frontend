@@ -19,13 +19,14 @@ export class ChargeService {
     return this.http.get<Charge>(`${this.apiUrl}/${id}`);
   }
 
-  create(charge: Charge): Observable<Charge> {
-    return this.http.post<Charge>(this.apiUrl, charge);
+  create(formData: FormData): Observable<Charge> {
+    return this.http.post<Charge>(this.apiUrl, formData);
   }
 
-  update(id: number, charge: Charge): Observable<Charge> {
-    return this.http.put<Charge>(`${this.apiUrl}/${id}`, charge);
+  update(id: number, formData: FormData): Observable<any> {
+    return this.http.post(`${this.apiUrl}/${id}`, formData);
   }
+  
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);

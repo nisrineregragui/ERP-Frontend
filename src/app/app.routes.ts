@@ -10,8 +10,12 @@ import { ProjetComponent } from './projet/projet';
 import { GConge } from './g-conge/g-conge';
 import { DashboardAdminCongeComponent } from './dashboard-admin-conge/dashboard-admin-conge';
 import { ChargeComponent } from './charge/charge';
+<<<<<<< HEAD
 import { ProjetRH } from './projet-rh/projet-rh';
 import { ProduitComponant } from './produit/produit';
+=======
+import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-conge';
+>>>>>>> 63a34d9ffdeb1a5fa7ff516005199d9fbf7fbabd
 
 export const routes: Routes = [
   { 
@@ -35,10 +39,15 @@ export const routes: Routes = [
       {path : "projets", component :ProjetComponent},
       {path: 'conge', component: GConge},
       {path: 'dashboard-admin-conge', component:DashboardAdminCongeComponent},
+<<<<<<< HEAD
       
       {path : 'charges', component: ChargeComponent},
       {path : 'projectsR', component: ProjetRH},
       {path : 'produit', component: ProduitComponant},
+=======
+      {path : 'charges', component: ChargeComponent},
+      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent}
+>>>>>>> 63a34d9ffdeb1a5fa7ff516005199d9fbf7fbabd
 
     ]
   },

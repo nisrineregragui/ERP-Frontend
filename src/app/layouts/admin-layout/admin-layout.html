@@ -31,6 +31,12 @@
                     Analyse des congés
                 </button>
             </mat-list-item>
+            <mat-list-item *ngIf="role === 'EMP'">
+                <button mat-button disableRipple class="sidebar-btn" routerLink="dashboard-emp-conge">
+                    <mat-icon>bar_chart</mat-icon>
+                    Analyses de mes congés
+                </button>
+            </mat-list-item>
             <mat-list-item *ngIf="role === 'RH'">
                 <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
                     <mat-icon>event</mat-icon>

@@ -16,6 +16,7 @@ import { EditDateDialogComponent } from "../edit-date-dialog/edit-date-dialog"
 import  { ApiService } from "../services/api"
 import { Conge, CongeService } from "../services/conge"
 import { DecisionDialogComponent } from "../decision-dialog/decision-dialog"
+import { ActivatedRoute } from "@angular/router"
 
 
 
@@ -69,7 +70,8 @@ export class GestionCongeComponent {
   constructor(
     private dialog: MatDialog,
     private apiService: ApiService,
-    private congeService :CongeService
+    private congeService :CongeService,  private route: ActivatedRoute
+
   ) {}
   
   ngOnInit() {
@@ -78,9 +80,15 @@ export class GestionCongeComponent {
     this.role = user.role?.typeRole;
     this.name= user.prénom;
     console.log('Rôle de l’utilisateur:', this.role);
+    
+    this.route.queryParams.subscribe(params => {
+    if (params['status']) {
+      this.selectedStatus = params['status'];
+      this.tabValue = 'vacances'; 
+    }
     this.loadConges();
-    this.resetFilters();
-   
+     this.filterDemandes();
+  });
     
     
     
@@ -214,6 +222,7 @@ conges: Conge[] = [];
          console.log("nisrne",data);
         this.conges = data;
         this.filteredDemandes = [...this.conges];
+        this.filterDemandes();
         if (data.length > 0) {
         this.name_emp = data[0].user.nom;
       }

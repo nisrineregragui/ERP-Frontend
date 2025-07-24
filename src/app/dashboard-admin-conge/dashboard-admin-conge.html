@@ -28,7 +28,7 @@
             </div>
         </div>
         
-        <div class="stat-card accepted">
+        <div class="stat-card accepted" (click)="navigateToApprovedLeaves()">
             <div class="stat-content">
                 <div class="stat-info">
                     <h3 class="stat-title">Acceptés</h3>
@@ -38,7 +38,7 @@
             </div>
         </div>
         
-        <div class="stat-card pending">
+        <div class="stat-card pending" (click)="navigateToPendingLeaves()">
             <div class="stat-content">
                 <div class="stat-info">
                     <h3 class="stat-title">En attente</h3>
@@ -48,7 +48,7 @@
             </div>
         </div>
         
-        <div class="stat-card rejected">
+        <div class="stat-card rejected" (click)="navigateToRefusedLeaves()">
             <div class="stat-content">
                 <div class="stat-info">
                     <h3 class="stat-title">Refusés</h3>
@@ -58,7 +58,7 @@
             </div>
         </div>
         
-        <div class="stat-card current" *ngIf="selectedYear === currentYear">
+        <div class="stat-card current" *ngIf="selectedYear === currentYear" (click)="scrollToCurrentLeaves()">
             <div class="stat-content">
                 <div class="stat-info">
                     <h3 class="stat-title">Congés en cours</h3>
@@ -140,6 +140,57 @@
         </ng-template>
     </div>
 </div>
+<!--tableau -->
+<div id="currentLeavesTable" class="current-leaves-card" *ngIf="selectedYear === currentYear">
+  <div class="card-header">
+    <h3 class="card-title">
+      Employés actuellement en congé ({{ currentYear }})
+    </h3>
+  </div>
+  <div class="card-content">
+    <ng-container *ngIf="employesEnCongesEnCours && (employesEnCongesEnCours | keyvalue).length > 0; else noCurrentLeaves">
+      <div class="employees-table">
+        <div class="table-header">
+          <div class="header-cell">Employé</div>
+          <div class="header-cell">Date Début</div>
+          <div class="header-cell">Date Fin</div>
+          <div class="header-cell">Durée</div>
+        </div>
+
+        <div *ngFor="let employee of employesEnCongesEnCours | keyvalue">
+          <div class="table-row" *ngFor="let leave of employee.value">
+            <div class="table-cell">
+              <div class="employee-info">
+                <span class="employee-name">{{ employee.key }}</span>
+              </div>
+            </div>
+            <div class="table-cell">
+              {{ leave.dateD | date:'dd/MM/yyyy' }}
+            </div>
+            <div class="table-cell">
+              {{ leave.dateF | date:'dd/MM/yyyy' }}
+            </div>
+            <div class="table-cell">
+              {{ calculateDuration(leave.dateD, leave.dateF) }} jours
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #noCurrentLeaves>
+      <div class="no-data">Aucun employé en congé actuellement</div>
+    </ng-template>
+  </div>
+</div>
+
+
+
+
+
+
+
+
 <!--tableau-->
 <div class="remaining-leaves-card">
   <div class="card-header">
@@ -185,10 +236,4 @@
     </ng-template>
   </div>
 </div>
-
-
-
-
-
-
 
