@@ -43,10 +43,8 @@ export const routes: Routes = [
       {path : 'charges', component: ChargeComponent},
       {path : 'projectsR', component: ProjetRH},
       {path : 'produit', component: ProduitComponant},
-      {path : 'charges', component: ChargeComponent},
       {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent},
       {path: 'dash', component: Dashboard},
-      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent}
 
     ]
   },
