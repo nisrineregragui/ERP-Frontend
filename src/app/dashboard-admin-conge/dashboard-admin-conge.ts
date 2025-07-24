@@ -7,6 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-admin',
@@ -30,7 +31,7 @@ import { CommonModule } from '@angular/common';
     currentYear = new Date().getFullYear();
     selectedYear = this.currentYear;
     years: number[] = [];
-    employesEnCongesEnCours:{[key:number]:CongeEnCoursDTO[]} | null=null;
+    employesEnCongesEnCours:{[key:string]:CongeEnCoursDTO[]} | null=null;
     
     //chart properties
     chartData: any[] = [];
@@ -53,7 +54,7 @@ import { CommonModule } from '@angular/common';
     employeePieData: any[] = [];
     employeePieSegments: any[] = [];
     
-    constructor(private adminDashboardCongeService: AdminDashboardCongeService) {}
+    constructor(private adminDashboardCongeService: AdminDashboardCongeService,private router :Router) {}
     
     ngOnInit(): void {
       this.generateYearOptions();
@@ -191,5 +192,40 @@ import { CommonModule } from '@angular/common';
         cumulativeOffset += segmentLength;
         return segment;
       });
-    }  
+    } 
+    
+  calculateDuration(startDate: string, endDate: string): number {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const diffTime = Math.abs(end.getTime() - start.getTime());
+  return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+}
+
+scrollToCurrentLeaves() {
+  const element = document.getElementById('currentLeavesTable');
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+navigateToApprovedLeaves() {
+  console.log("Button khdam");
+  this.router.navigate(['/gestion-conge'], { 
+    queryParams: { status: 'Approuvé' } 
+  });
+}
+
+navigateToRefusedLeaves() {
+  console.log("Button khdam");
+  this.router.navigate(['/gestion-conge'], { 
+    queryParams: { status: 'Refusé' } 
+  });
+}
+
+navigateToPendingLeaves() {
+  console.log("Button khdam");
+  this.router.navigate(['/gestion-conge'], { 
+    queryParams: { status: 'En attente' } 
+  });
+}
   }

@@ -651,3 +651,74 @@ body {
   font-style: italic;
   margin: 20px 0;
 }
+
+.current-leaves-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 24px;
+  padding: 20px;
+}
+
+.current-leaves-card .card-header {
+  margin-bottom: 16px;
+}
+
+.current-leaves-card .card-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.employees-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header {
+  display: flex;
+  background: #f5f5f5;
+  padding: 12px 16px;
+  font-weight: 500;
+}
+
+.header-cell {
+  flex: 1;
+  text-align: left;
+}
+
+.table-row {
+  display: flex;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.table-cell {
+  flex: 1;
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+}
+
+.employee-name {
+  font-weight: 500;
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+}
+
+.stat-card.current {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card.current:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
