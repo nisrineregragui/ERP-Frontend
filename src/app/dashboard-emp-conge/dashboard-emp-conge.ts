@@ -10,6 +10,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDividerModule } from '@angular/material/divider';
+import { NGX_ECHARTS_CONFIG, NgxEchartsModule } from 'ngx-echarts';
+import * as echarts from 'echarts';
 
 export interface Conge {
   id: number;
@@ -26,7 +28,13 @@ export interface Conge {
   imports: [
     CommonModule, FormsModule, MatFormField, MatButtonModule, 
     MatCardModule, MatIconModule, MatSelectModule, MatFormFieldModule, 
-    MatTableModule, MatProgressBarModule, MatDividerModule
+    MatTableModule, MatProgressBarModule, MatDividerModule, NgxEchartsModule
+  ],
+  providers: [
+    {
+      provide: NGX_ECHARTS_CONFIG,
+      useFactory: () => ({ echarts: () => import('echarts') })
+    }
   ],
   templateUrl: './dashboard-emp-conge.html',
   styleUrl: './dashboard-emp-conge.css'
@@ -50,6 +58,14 @@ export class DashboardEmpCongeComponent implements OnInit {
   employeeName: string = '';
   remainingDays: number = 18;
   totalDays: number = 18; 
+
+  // echharts options
+  chartOptions: any;
+  chartInitOpts = {
+    renderer: 'canvas',
+    width: 'auto',
+    height: '350'
+  };
   
   ngOnInit(): void {
     this.generateYearOptions();
@@ -61,25 +77,26 @@ export class DashboardEmpCongeComponent implements OnInit {
       this.congeService.getCongeById(this.id).subscribe({
         next: (data: any) => {
           this.conges = Array.isArray(data)
-            ? data.map(c => ({
-                id: c.id,
-                dateD: c.dateD,
-                dateF: c.dateF,
-                status: c.status,
-                raisonE: c.raisonE,
-                raisonRH: c.raisonRH
-              }))
-            : [{
-                id: data.id,
-                dateD: data.dateD,
-                dateF: data.dateF,
-                status: data.status,
-                raisonE: data.raisonE,
-                raisonRH: data.raisonRH
-              }];
+          ? data.map(c => ({
+            id: c.id,
+            dateD: c.dateD,
+            dateF: c.dateF,
+            status: c.status,
+            raisonE: c.raisonE,
+            raisonRH: c.raisonRH
+          }))
+          : [{
+            id: data.id,
+            dateD: data.dateD,
+            dateF: data.dateF,
+            status: data.status,
+            raisonE: data.raisonE,
+            raisonRH: data.raisonRH
+          }];
           
           this.loadCongeData();
           this.calculateRemainingDays();
+          this.prepareChartData();
         },
         error: (err) => {
           console.error('Erreur lors du chargement des congés', err);
@@ -87,7 +104,7 @@ export class DashboardEmpCongeComponent implements OnInit {
       });
     }
   }
-
+  
   calculateRemainingDays(): void {
     let usedDays = 0;
     
@@ -106,11 +123,11 @@ export class DashboardEmpCongeComponent implements OnInit {
     
     this.remainingDays = Math.max(0, this.totalDays - usedDays);
   }
-
+  
   getProgressPercentage(): number {
     return (this.remainingDays / this.totalDays) * 100;
   }
-
+  
   getProgressColor(): string {
     const percentage = this.getProgressPercentage();
     if (percentage > 50) return 'primary';
@@ -123,7 +140,7 @@ export class DashboardEmpCongeComponent implements OnInit {
       const year = new Date(c.dateD).getFullYear();
       return year === this.selectedYear;
     });
-
+    
     this.size = congesOfYear.length;
     this.congesApprouves = congesOfYear.filter(c => c.status === "Approuvé").length;
     this.congesRefuses = congesOfYear.filter(c => c.status === "Refusé").length;
@@ -138,7 +155,7 @@ export class DashboardEmpCongeComponent implements OnInit {
     });
     this.currentPage = 1;
   }
-
+  
   getStatusText(status: string): string {
     switch(status) {
       case 'pending': return 'En attente';
@@ -163,7 +180,7 @@ export class DashboardEmpCongeComponent implements OnInit {
       this.currentPage++;
     }
   }
-
+  
   generateYearOptions(): void {
     const startYear = this.currentYear - 10;
     const endYear = this.currentYear;
@@ -174,13 +191,115 @@ export class DashboardEmpCongeComponent implements OnInit {
     
     this.years.sort((a, b) => b - a);
   }
-
+  
   onYearChange(event: any): void {
     const selectedYear = Number(event.value);
     if (!isNaN(selectedYear)) {
       this.selectedYear = selectedYear;
       this.loadCongeData();
       this.calculateRemainingDays();
+      this.prepareChartData();
     }
   }
+  prepareChartData(): void {
+    const months = [
+      'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
+      'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'
+    ];
+    
+    const monthlyData = months.map(() => 0);
+    //consuummed days only approuved
+    const approvedLeaves = this.conges.filter(c => 
+      c.status === "Approuvé" && 
+      new Date(c.dateD).getFullYear() === this.selectedYear
+    );
+    
+    approvedLeaves.forEach(leave => {
+      const startDate = new Date(leave.dateD);
+      const endDate = new Date(leave.dateF);
+      const month = startDate.getMonth();
+      
+      const timeDiff = endDate.getTime() - startDate.getTime();
+      const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+      
+      monthlyData[month] += dayDiff;
+    });
+
+    //chart options
+    this.chartOptions = {
+      tooltip: {
+        trigger: 'axis',
+        formatter: (params: any) => {
+          return `${params[0].axisValue}: ${params[0].data} jour${params[0].data !== 1 ? 's' : ''}`;
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: months,
+        axisLabel: {
+          rotate: 45
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'Jours de congé',
+        min: 0,
+        max: 18, //waiting for the api of (consulter solde restant)
+        minInterval: 1,
+        axisLine: {
+          show: true
+        },
+        axisTick: {
+          show: true
+        },
+        splitLine: {
+          show: true
+        }
+      },
+      series: [{
+        name: 'Jours consommés',
+        data: monthlyData,
+        type: 'line',
+        smooth: true,
+        lineStyle: {
+          width: 3,
+          color: '#3f51b5'
+        },
+        itemStyle: {
+          color: '#3f51b5'
+        },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            {
+              offset: 0,
+              color: 'rgba(63, 81, 181, 0.5)'
+            },
+            {
+              offset: 1,
+              color: 'rgba(63, 81, 181, 0.1)'
+            }
+          ])
+        },
+        showSymbol: true,
+        symbol: 'circle',
+        symbolSize: 8,
+        connectNulls: true
+      }],
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true,
+        show: true
+      }
+    };
+  }
+  getRemainingDaysColor(): string {
+    if (this.remainingDays <= 5) {
+      return 'warn'; 
+    }
+    return 'primary'; 
+  }
+  
+  
 }
