@@ -6,16 +6,18 @@ import { PosteService } from '../services/poste.service';
 import { User, Role, Poste } from '../models/user';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { FormsModule } from '@angular/forms'; // Ajouté pour ngModel
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule],
+  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './users.html',
   styleUrls: ['./users.css']
 })
 export class Users implements OnInit {
   users: User[] = [];
+  filteredUsers: User[] = [];
   roles: Role[] = [];
   postes: Poste[] = [];
 
@@ -23,6 +25,8 @@ export class Users implements OnInit {
   isEdit = false;
   editUserId: number | null = null;
   isBrowser = false;
+
+  searchTerm: string = ''; // 🔍 Recherche
 
   constructor(
     private userService: UserService,
@@ -59,7 +63,10 @@ export class Users implements OnInit {
 
   loadUsers(): void {
     this.userService.getUsers().subscribe({
-      next: (data) => this.users = data,
+      next: (data) => {
+        this.users = data;
+        this.filteredUsers = data;
+      },
       error: (err) => console.error('Erreur de chargement des utilisateurs', err)
     });
   }
@@ -139,5 +146,16 @@ export class Users implements OnInit {
       });
     }
   }
-  
+
+  onSearch(): void {
+    const term = this.searchTerm.toLowerCase();
+    this.filteredUsers = this.users.filter(user =>
+      user.nom.toLowerCase().includes(term) ||
+      user.prénom.toLowerCase().includes(term) ||
+      user.email.toLowerCase().includes(term) ||
+      user.cin.toLowerCase().includes(term) ||
+      user.role?.typeRole?.toLowerCase().includes(term) ||
+      user.poste?.poste?.toLowerCase().includes(term)
+    );
+  }
 }

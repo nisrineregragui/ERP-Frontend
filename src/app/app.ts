@@ -21,13 +21,13 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { HttpClientModule } from '@angular/common/http';
 import { GConge } from './g-conge/g-conge';
 import { ChargeComponent } from './charge/charge';
-
-
+import { NgxEchartsModule } from 'ngx-echarts';
+import { Dashboard } from './dashboard/dashboard';
 
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,ChargeComponent, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent, GConge],
+  imports: [RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent, GConge],
 
 
   templateUrl: './app.html',

@@ -70,7 +70,7 @@
       </ngx-datatable-column>
       <ngx-datatable-column name="Actions">
         <ng-template let-row="row" ngx-datatable-cell-template>
-          <button class="btn btn-sm btn-outline-danger" (click)="supprimerConge(row.id)">
+          <button type="submit" class="btn btn-sm btn-outline-danger" (click)="supprimerConge(row.id)">
             <i class="bi bi-trash"></i>
           </button>
         </ng-template>

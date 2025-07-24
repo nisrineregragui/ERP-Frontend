@@ -1,0 +1,25 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Dashboard Utilisateurs</h1>
+  </div>
+
+  <div class="dashboard-stats">
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>Nombre de personnel</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h2>{{ nombrePersonnel }}</h2>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>Répartition des postes</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div echarts [options]="echartsOptions" class="chart"></div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
