@@ -84,10 +84,15 @@ export class DashboardEmpCongeComponent implements OnInit {
   ngOnInit(): void {
     this.generateYearOptions();
     
-    
+    if (typeof localStorage !== 'undefined') {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.id = user.id;
     this.employeeName = user.name || 'Employé';
+  } else {
+    
+    this.id = null;
+    this.employeeName = 'Employé';
+  }
     
     const today = new Date();
     this.selectedYear = this.currentYear;

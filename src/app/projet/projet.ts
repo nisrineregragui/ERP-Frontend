@@ -3,8 +3,9 @@ import { MatIcon } from '@angular/material/icon';
 import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
 import { ProjetsByUserIDService, UserProjet } from '../services/projets-by-user-id';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Inject, PLATFORM_ID } from '@angular/core';
 
 @Component({
   selector: 'app-projet',
@@ -13,7 +14,11 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './projet.css'
 })
 export class ProjetComponent implements OnInit{
-  constructor(private cdr: ChangeDetectorRef, private projetsByUserIDService:ProjetsByUserIDService) {}
+  constructor(
+  private cdr: ChangeDetectorRef,
+  private projetsByUserIDService: ProjetsByUserIDService,
+  @Inject(PLATFORM_ID) private platformId: Object  
+) {}
   name:string | null=null;
   id:  number | null = null;
   
@@ -21,28 +26,35 @@ export class ProjetComponent implements OnInit{
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   
   ngOnInit(): void {
-  const storedUser = localStorage.getItem('user');
-  if (storedUser) {
-    const user = JSON.parse(storedUser);
-    this.name = user.prénom;
-    this.id = user.id ?? null;
+  
+  if (isPlatformBrowser(this.platformId)) {
+    const storedUser = localStorage.getItem('user');
     
-    if (this.id !== null) {
-      this.projetsByUserIDService.getProjetsByUserId(this.id).subscribe({
-        next: (data) => {
-          this.projetsByUserID=data;
-           console.log('Debugg', this.projetsByUserID);
-           this.loadProjetsData();
-           this.sortByDateAffectation();
-        },
-        error: (err) => {
-          console.error('Failed to fetch projects:', err);
-        }
-      });
-    }
-  }
+    if (storedUser) {
+      const user = JSON.parse(storedUser);
+      this.name = user.prénom;
+      this.id = user.id ?? null;
 
+      if (this.id !== null) {
+        this.projetsByUserIDService.getProjetsByUserId(this.id).subscribe({
+          next: (data) => {
+            this.projetsByUserID = data;
+            console.log('Debugg', this.projetsByUserID);
+            this.loadProjetsData();
+            this.sortByDateAffectation();
+          },
+          error: (err) => {
+            console.error('Failed to fetch projects:', err);
+          }
+        });
+      }
+    }
+  } else {
+    this.name = 'Utilisateur';
+    this.id = null;
+    this.projetsByUserID = [];
   }
+}
 
   /* tableau ses projets*/
   filteredDemandes: any[] = [];

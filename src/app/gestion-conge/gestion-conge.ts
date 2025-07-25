@@ -75,11 +75,15 @@ export class GestionCongeComponent {
   ) {}
   
   ngOnInit() {
-  
+  if (typeof localStorage !== 'undefined') {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.role = user.role?.typeRole;
-    this.name= user.prénom;
+    this.name = user.prénom;
     console.log('Rôle de l’utilisateur:', this.role);
+  } else {
+    this.role = null;
+    this.name = 'Utilisateur';
+  }
     
     this.route.queryParams.subscribe(params => {
     if (params['status']) {
