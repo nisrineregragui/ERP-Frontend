@@ -59,7 +59,7 @@ import { Router } from '@angular/router';
     ngOnInit(): void {
       this.generateYearOptions();
       this.loadStats(this.selectedYear);
-
+      
       
       
     }
@@ -126,7 +126,7 @@ import { Router } from '@angular/router';
       console.log("jhhuh",this.selectedYear);
     }
     
-   
+    
     pourcentage(a: number): number {
       return Math.round(a * 100 / 18);
     }
@@ -194,38 +194,43 @@ import { Router } from '@angular/router';
       });
     } 
     
-  calculateDuration(startDate: string, endDate: string): number {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  const diffTime = Math.abs(end.getTime() - start.getTime());
-  return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-}
-
-scrollToCurrentLeaves() {
-  const element = document.getElementById('currentLeavesTable');
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-navigateToApprovedLeaves() {
-  console.log("Button khdam");
-  this.router.navigate(['/gestion-conge'], { 
-    queryParams: { status: 'Approuvé' } 
-  });
-}
-
-navigateToRefusedLeaves() {
-  console.log("Button khdam");
-  this.router.navigate(['/gestion-conge'], { 
-    queryParams: { status: 'Refusé' } 
-  });
-}
-
-navigateToPendingLeaves() {
-  console.log("Button khdam");
-  this.router.navigate(['/gestion-conge'], { 
-    queryParams: { status: 'En attente' } 
-  });
-}
+    calculateDuration(startDate: string, endDate: string): number {
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const diffTime = Math.abs(end.getTime() - start.getTime());
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+    }
+    
+    scrollToCurrentLeaves() {
+      const element = document.getElementById('currentLeavesTable');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    
+    navigateToApprovedLeaves() {
+      console.log("Button khdam");
+      this.router.navigate(['/gestion-conge'], { 
+        queryParams: { status: 'Approuvé' } 
+      });
+    }
+    
+    navigateToRefusedLeaves() {
+      console.log("Button khdam");
+      this.router.navigate(['/gestion-conge'], { 
+        queryParams: { status: 'Refusé' } 
+      });
+    }
+    
+    navigateToPendingLeaves() {
+      console.log("Button khdam");
+      this.router.navigate(['/gestion-conge'], { 
+        queryParams: { status: 'En attente' } 
+      });
+    }
+    
+    navigateToAllLeaves(){
+      console.log("ANA KKHDAAAM");
+      this.router.navigate(['/gestion-conge'],{queryParams:{status: 'all'}});
+    }
   }
