@@ -63,12 +63,13 @@
             <span *ngIf="currentYear  != selectedYear">Aucun congé n'a été enregistré pour l'année sélectionnée</span>
             
         </div>
-        <div echarts 
-        [options]="chartOptions" 
-        [initOpts]="chartInitOpts"
-        class="chart-container"
-        *ngIf="chartOptions">
-    </div>
+        <div *ngIf="chartOptions"
+     echarts 
+     [options]="chartOptions" 
+     [initOpts]="chartInitOpts"
+     class="chart-container">
+</div>
+
 </div>
 <!--progressive bar-->
 <div class="leave-balance-section">

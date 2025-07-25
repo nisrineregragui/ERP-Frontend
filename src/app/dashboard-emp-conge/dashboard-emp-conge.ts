@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CongeService } from '../services/conge.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -51,7 +51,7 @@ export interface JourOff {
   styleUrl: './dashboard-emp-conge.css'
 })
 export class DashboardEmpCongeComponent implements OnInit {
-  constructor(private congeService: CongeService, private apiService: ApiService) {}
+  constructor(private congeService: CongeService, private apiService: ApiService, private cdr : ChangeDetectorRef) {}
   
   id: number | null = null;
   conges: Conge[] = []; 
@@ -83,6 +83,7 @@ export class DashboardEmpCongeComponent implements OnInit {
   };
   ngOnInit(): void {
     this.generateYearOptions();
+    
     
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.id = user.id;
@@ -118,8 +119,12 @@ export class DashboardEmpCongeComponent implements OnInit {
           
           this.loadCongeData();
           this.calculateRemainingDays();
-          this.prepareChartData();
+          // this.prepareChartData();
           this.loadHolidays();
+          setTimeout(() => {
+            this.prepareChartData();
+          }, 0);
+          
         },
         error: (err) => {
           console.error('Erreur lors du chargement des congés', err);
@@ -236,7 +241,7 @@ export class DashboardEmpCongeComponent implements OnInit {
   }
   
   prepareChartData(): void {
-     console.log('Preparing chart data with leaves count:', this.conges.length);
+    console.log('Preparing chart data with leaves count:', this.conges.length);
     const months = [
       'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin',
       'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'
@@ -328,6 +333,7 @@ export class DashboardEmpCongeComponent implements OnInit {
         show: true
       }
     };
+    this.cdr.detectChanges();
   }
   getRemainingDaysColor(): string {
     if (this.remainingDays <= 5) {
