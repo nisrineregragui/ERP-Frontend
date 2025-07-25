@@ -38,6 +38,12 @@
                 </button>
             </mat-list-item>
             <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple class="sidebar-btn" routerLink="dash">
+                    <mat-icon>people_alt</mat-icon>
+                    Dashboard Personnel
+                </button>
+            </mat-list-item>
+            <mat-list-item *ngIf="role === 'RH'">
                 <button mat-button disableRipple routerLink="/gestion-conge" class="sidebar-btn">
                     <mat-icon>event</mat-icon>
                     Gestion Congé
@@ -55,6 +61,12 @@
                     Analyse des charges
                 </button>
             </mat-list-item>
+            <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple class="sidebar-btn" routerLink="/produit">
+                    <mat-icon>paid</mat-icon>
+                   Revenus
+                </button>
+            </mat-list-item>
             <mat-list-item *ngIf="role === 'EMP'">
                 <button mat-button disableRipple class="sidebar-btn" routerLink="/conge">
                     <mat-icon>event_note</mat-icon>
@@ -67,6 +79,12 @@
                 <button mat-button disableRipple routerLink="/listeEmp" class="sidebar-btn">
                     <mat-icon>group</mat-icon>
                     Gestion Utilisateurs
+                </button>
+            </mat-list-item>
+            <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple routerLink="/projectsR" class="sidebar-btn">
+                    <mat-icon>archive</mat-icon>
+                    Projets
                 </button>
             </mat-list-item>
             <mat-list-item *ngIf="role === 'EMP'">

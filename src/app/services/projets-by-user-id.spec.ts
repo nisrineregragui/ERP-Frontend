@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ProjetsByUserID } from './projets-by-user-id';
+import { ProjetsByUserIDService } from './projets-by-user-id';
 
 describe('ProjetsByUserID', () => {
-  let service: ProjetsByUserID;
+  let service: ProjetsByUserIDService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ProjetsByUserID);
+    service = TestBed.inject(ProjetsByUserIDService);
   });
 
   it('should be created', () => {
