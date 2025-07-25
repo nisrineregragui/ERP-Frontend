@@ -87,7 +87,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let demande of filteredDemandes | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
+                <tr *ngFor="let demande of (filteredDemandes ?? [])  | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
                 class="table-row" [class.even]="i % 2 === 0" [class.odd]="i % 2 !== 0">
                 
                 <td class="table-cell">
@@ -107,7 +107,8 @@
             'approved': demande.projet.statut === 'prévu',
             'rejected': demande.projet.statut === 'Terminé'
           }">
-                    {{ getStatusText(demande.projet.statut) }}
+                  {{ getStatusText(demande.projet.statut ?? '') }}
+
                 </span>
             </td>
         </tr>
@@ -116,7 +117,7 @@
 </div>
 
 <!-- Empty State -->
-<div *ngIf="filteredDemandes.length === 0" class="table-empty-state">
+<div *ngIf="filteredDemandes && filteredDemandes.length === 0" class="table-empty-state">
     <div class="table-empty-icon">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
