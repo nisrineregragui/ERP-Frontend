@@ -93,6 +93,9 @@ export class GestionCongeComponent {
     this.loadConges();
      this.filterDemandes();
   });
+  if (this.role === 'RH') {
+    this.tabValue = 'vacances';
+  }
     
     
     
@@ -145,7 +148,9 @@ export class GestionCongeComponent {
     });
   }
   /* Fontend logic  */
-  tabValue: "vacances" | "offdays" = "offdays"
+  tabValue: "vacances" | "offdays" = "offdays";
+
+
   
   selectTab(tab: "vacances" | "offdays") {
     this.tabValue = tab;
@@ -268,10 +273,12 @@ getStatusText(status: string): string {
 
 approveDemande(id: number): void {
   this.openDecisionDialog(id, 'Approuvé');
+  
 }
 
 rejectDemande(id: number): void {
   this.openDecisionDialog(id, 'Refusé');
+
 }
 
 private openDecisionDialog(id: number, defaultStatus: string): void {

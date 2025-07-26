@@ -89,7 +89,6 @@ export class DashboardEmpCongeComponent implements OnInit {
     this.id = user.id;
     this.employeeName = user.name || 'Employé';
   } else {
-    
     this.id = null;
     this.employeeName = 'Employé';
   }

@@ -191,7 +191,7 @@
   height: 1.25rem;
   width: 1.25rem;
   color: #6b7280;
- 
+  
 }
 
 .filter-label {
@@ -322,7 +322,7 @@
 
 .duration-badge {
   padding: 0.25rem 0.75rem;
- 
+  
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -506,7 +506,7 @@ background-color: pink;
 }
 
 ::ng-deep .mat-calendar-header {
- display: none;
+  display: none;
 }
 
 
@@ -803,6 +803,7 @@ background-color: pink;
 .pagination-info {
   font-size: 0.875rem;
   color: #6b7280;
+  margin-top: 0.3rem;
 }
 .table-row.even {
   background-color: #f9f9f9;

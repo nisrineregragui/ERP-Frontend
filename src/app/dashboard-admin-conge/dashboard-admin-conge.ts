@@ -122,8 +122,8 @@ import { Router } from '@angular/router';
       if (!isNaN(selectedYear)) {
         this.loadStats(selectedYear);
       }
-      console.log("jdzhdjh",this.currentYear);
-      console.log("jhhuh",this.selectedYear);
+      console.log("Current Year :",this.currentYear);
+      console.log("Selected Year",this.selectedYear);
     }
     
     
