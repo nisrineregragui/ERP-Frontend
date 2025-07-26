@@ -14,47 +14,133 @@
     </div>
   </div>
 </div>
+<!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-container">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z" />
+            </svg>
+            <span class="filter-label">Filtrer par statut:</span>
+            
+            <select class="filter-select" [(ngModel)]="selectedStatus" (change)="filterDemandes()">
+                <option value="all">Tous</option>
+                <option value="En cours">En cours</option>
+                <option value="prévu">prévu</option>
+                <option value="Terminé">Terminé</option>
+            </select>
+            <input 
+          type="text" 
+          class="filter-input" 
+          placeholder="Rechercher par projet..." 
+          [(ngModel)]="searchQuery"
+          (input)="filterDemandes()"
+          >
+          
+          <button 
+          type="button"
+          class="reset-button"
+          (click)="resetFilters()"
+          >
+          Réinitialiser
+        </button>
+        </div>
+    </div>
+    
+    <div class="table-container">
+        <table class="data-table">
+            <thead class="table-header">
+                <tr>
+                    <th>Titre</th>
+                    <th>
+                        <div class="header-with-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                            </svg>
+                            Date Debut
+                        </div>
+                    </th>
+                     <th>
+                        <div class="header-with-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                            </svg>
+                            Date Fin
+                        </div>
+                    </th>
+                    <th>Role</th>
+                    <th>
+                        <div class="header-with-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                            </svg>
+                            Date Affectation
+                        </div>
+                    </th>
+                    <th>
+                       Statut
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let demande of (filteredDemandes ?? [])  | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
+                class="table-row" [class.even]="i % 2 === 0" [class.odd]="i % 2 !== 0">
+                
+                <td class="table-cell">
+                   {{ demande.projet.titule }}
+                </td>
+                <td class="table-cell reason-text">
+                   {{ demande.projet.dateD | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="table-cell reason-text">
+                  {{ demande.projet.dateF | date: 'dd/MM/yyyy' }}
+                </td>
+                <td class="table-cell reason-text">{{ demande.roleDansProjet }}</td>
+                <td class="table-cell reason-text">{{ demande.dateAffectation | date: 'dd/MM/yyyy' }}</td>
+                <td class="table-cell">
+                    <span class="status-badge" [ngClass]="{
+            'pending': demande.projet.statut === 'En cours',
+            'approved': demande.projet.statut === 'prévu',
+            'rejected': demande.projet.statut === 'Terminé'
+          }">
+                  {{ getStatusText(demande.projet.statut ?? '') }}
 
-<div class="mat-elevation-z8">
-  
-  <table mat-table [dataSource]="dataSource">
-    
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef>Project</th>
-      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
-    </ng-container>
-    
-    
-    <ng-container matColumnDef="dateDebut">
-      <th mat-header-cell *matHeaderCellDef> Date Debut</th>
-      <td mat-cell *matCellDef="let element"> {{element.dateDebut}} </td>
-    </ng-container>
-    
-    
-    <ng-container matColumnDef="dateFin">
-      <th mat-header-cell *matHeaderCellDef>Date Fin</th>
-      <td mat-cell *matCellDef="let element"> {{element.dateFin}} </td>
-    </ng-container>
-    
-    
-    <ng-container matColumnDef="statut">
-      <th mat-header-cell *matHeaderCellDef>Statut</th>
-      <td mat-cell *matCellDef="let element">
-        <span class="status-badge" 
-        [class.status-en-cours]="element.statut === 'En cours'"
-        [class.status-termine]="element.statut === 'Terminé'"
-        [class.status-en-attente]="element.statut === 'En attente'">
-        {{element.statut}}
-      </span>
-    </td>
-  </ng-container>
-  
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </span>
+            </td>
+        </tr>
+    </tbody>
 </table>
-
-<mat-paginator [pageSizeOptions]="[5, 10, 30]"
-showFirstLastButtons
-aria-label="Select page of periodic elements">
-</mat-paginator>
 </div>
+
+<!-- Empty State -->
+<div *ngIf="filteredDemandes && filteredDemandes.length === 0" class="table-empty-state">
+    <div class="table-empty-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+        </svg>
+    </div>
+    <p class="table-empty-text">Aucun projet </p>
+</div>
+
+<!-- Pagination controls -->
+<div class="pagination-container" *ngIf="filteredDemandes.length > itemsPerPage">
+    <button class="pagination-button" [disabled]="currentPage === 1" (click)="previousPage()">
+        Previous
+    </button>
+    
+    <span class="pagination-info">
+        Page {{ currentPage }} of {{ totalPages }}
+    </span>
+    
+    <button class="pagination-button" [disabled]="currentPage === totalPages" (click)="nextPage()">
+        Next
+    </button>
+    
+</div>
+
+

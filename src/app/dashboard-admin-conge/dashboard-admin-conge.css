@@ -658,6 +658,7 @@ body {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   margin-top: 24px;
   padding: 20px;
+  margin-bottom: 3rem;
 }
 
 .current-leaves-card .card-header {

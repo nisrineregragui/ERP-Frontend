@@ -75,11 +75,15 @@ export class GestionCongeComponent {
   ) {}
   
   ngOnInit() {
-  
+  if (typeof localStorage !== 'undefined') {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.role = user.role?.typeRole;
-    this.name= user.prénom;
+    this.name = user.prénom;
     console.log('Rôle de l’utilisateur:', this.role);
+  } else {
+    this.role = null;
+    this.name = 'Utilisateur';
+  }
     
     this.route.queryParams.subscribe(params => {
     if (params['status']) {
@@ -89,6 +93,9 @@ export class GestionCongeComponent {
     this.loadConges();
      this.filterDemandes();
   });
+  if (this.role === 'RH') {
+    this.tabValue = 'vacances';
+  }
     
     
     
@@ -141,7 +148,9 @@ export class GestionCongeComponent {
     });
   }
   /* Fontend logic  */
-  tabValue: "vacances" | "offdays" = "offdays"
+  tabValue: "vacances" | "offdays" = "offdays";
+
+
   
   selectTab(tab: "vacances" | "offdays") {
     this.tabValue = tab;
@@ -264,10 +273,12 @@ getStatusText(status: string): string {
 
 approveDemande(id: number): void {
   this.openDecisionDialog(id, 'Approuvé');
+  
 }
 
 rejectDemande(id: number): void {
   this.openDecisionDialog(id, 'Refusé');
+
 }
 
 private openDecisionDialog(id: number, defaultStatus: string): void {

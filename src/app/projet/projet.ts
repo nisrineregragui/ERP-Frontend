@@ -2,68 +2,142 @@ import {AfterViewInit, Component, ViewChild,OnInit, ChangeDetectorRef} from '@an
 import { MatIcon } from '@angular/material/icon';
 import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
+import { ProjetsByUserIDService, UserProjet } from '../services/projets-by-user-id';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Inject, PLATFORM_ID } from '@angular/core';
 
-
-
-export interface Project {
-  name:string;
-  dateDebut:string;
-  dateFin:string;
-  statut:string;
-}
-
-const MOCK_PROJECTS: Project[] = [
-  {name:'Projet A',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet B',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet C',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet D',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet E',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet F',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet G',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet H',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet I',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet J',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet K',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet L',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet M',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet N',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet O',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet P',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet Q',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet R',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  {name:'Projet S',dateDebut:'2025-06-01',dateFin:'2025-07-15',statut:'En cours'},
-  {name:'Projet T',dateDebut:'2025-05-10',dateFin:'2025-06-20',statut:'Terminé'},
-  {name:'Projet U',dateDebut:'2025-07-20',dateFin:'2025-08-30',statut:'En attente'},
-  
-];
 @Component({
   selector: 'app-projet',
-  imports: [MatTableModule,MatPaginatorModule],
+  imports: [MatTableModule,MatPaginatorModule,CommonModule,FormsModule],
   templateUrl: './projet.html',
   styleUrl: './projet.css'
 })
-export class ProjetComponent implements OnInit, AfterViewInit {
-  displayedColumns = ['name', 'dateDebut', 'dateFin', 'statut'];
-  dataSource = new MatTableDataSource<Project>(MOCK_PROJECTS);
-  constructor(private cdr: ChangeDetectorRef) {}
+export class ProjetComponent implements OnInit{
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private projetsByUserIDService: ProjetsByUserIDService,
+    @Inject(PLATFORM_ID) private platformId: Object  
+  ) {}
   name:string | null=null;
+  id:  number | null = null;
+  
   
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   
   ngOnInit(): void {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-  this.name= user.prénom;
- 
+    
+    if (isPlatformBrowser(this.platformId)) {
+      const storedUser = localStorage.getItem('user');
+      
+      if (storedUser) {
+        const user = JSON.parse(storedUser);
+        this.name = user.prénom;
+        this.id = user.id ?? null;
+        
+        if (this.id !== null) {
+          this.projetsByUserIDService.getProjetsByUserId(this.id).subscribe({
+            next: (data) => {
+              this.projetsByUserID = data;
+              console.log('Debugg', this.projetsByUserID);
+              this.loadProjetsData();
+              this.sortByDateAffectation();
+            },
+            error: (err) => {
+              console.error('Failed to fetch projects:', err);
+            }
+          });
+        }
+      }
+    } else {
+      this.name = 'Utilisateur';
+      this.id = null;
+      this.projetsByUserID = [];
+    }
+  }
+  
+  /* tableau ses projets*/
+  filteredDemandes: UserProjet[] = [];
+  selectedStatus = 'all';
+  currentPage = 1;
+  itemsPerPage = 10;
+  searchQuery='';
+  projetsByUserID: UserProjet[] = [];
+  
+  loadProjetsData() {
+    this.filteredDemandes = this.projetsByUserID ?? [];
+  }
+  
+  filterDemandes() {
+    if (!this.projetsByUserID || !Array.isArray(this.projetsByUserID)) {
+      this.filteredDemandes = [];
+      this.currentPage = 1;
+      return;
+    }
+    
+    this.filteredDemandes = this.projetsByUserID.filter(demande => {
+      const matchesStatus = this.selectedStatus === 'all' || demande.projet.statut === this.selectedStatus;
+      const matchesSearch = this.searchQuery === '' || (demande.projet.titule ?? '').toLowerCase().includes(this.searchQuery.toLowerCase());
+      return matchesStatus && matchesSearch;
+    });
+    
+    this.currentPage = 1;
+  }
+  
+  
+  
+  
+  getStatusText(status: string): string {
+    switch(status) {
+      case 'pending': return 'En cours';
+      case 'approved': return 'prévu';
+      case 'rejected': return 'Terminé';
+      default: return status;
+    }
+  }
+  
+  get totalPages(): number {
+    return Math.ceil(this.filteredDemandes.length / this.itemsPerPage);
+  }
+  
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+  
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
+  }
+  
+  sortByDateAffectation(): void {
+    if (!this.filteredDemandes || !Array.isArray(this.filteredDemandes)) return;
+    this.filteredDemandes.sort((a, b) => {
+      const dateA = new Date(a.dateAffectation ?? '').getTime();
+      const dateB = new Date(b.dateAffectation ?? '').getTime();
+      return dateB - dateA;
+    });
+    
+    
     
   }
   
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.cdr.detectChanges(); 
+  
+  
+  resetFilters() {
+    this.selectedStatus = 'all';
+    this.searchQuery = '';
+    this.filterDemandes();
   }
-
- 
 }
+
+
+
+
+
+
 
 
 

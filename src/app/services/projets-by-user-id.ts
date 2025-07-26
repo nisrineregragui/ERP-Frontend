@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-export interface projet{
+export interface Projet{
   id : number;
   titule? : string;
   dateD? : string;
@@ -11,7 +11,7 @@ export interface projet{
 
 }
 export interface UserProjet{
-  projet: projet;
+  projet: Projet;
   roleDansProjet?: string;
   dateAffectation? : string;
 }
@@ -19,17 +19,14 @@ export interface UserProjet{
 @Injectable({
   providedIn: 'root'
 })
-export class ProjetsByUserID {
+export class ProjetsByUserIDService {
 
-  BaseURl='http://localhost:8080/user-projects/user-with-roles/'
+  BaseURl='http://localhost:8080/user-projects/user-with-roles'
 
   constructor(private http: HttpClient){}
 
-  getProjetsByUserId(id : number) : Observable<UserProjet[]>{
+  getProjetsByUserId(id : number ) : Observable<UserProjet[]>{
     return this.http.get<UserProjet[]>(`${this.BaseURl}/${id}`)
 
-  }
-
-
-  
+  }  
 }

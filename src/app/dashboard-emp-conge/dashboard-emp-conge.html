@@ -53,76 +53,120 @@
             </div>
         </div>
     </div>
-    <!-- Filter Section -->
-    <div class="filter-section">
-        <div class="filter-container">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z" />
-            </svg>
-            <span class="filter-label">Filtrer par statut:</span>
-            
-            <select class="filter-select" [(ngModel)]="selectedStatus" (change)="filterDemandes()">
-                <option value="all">Tous</option>
-                <option value="En attente">En attente</option>
-                <option value="Approuvé">Approuvé</option>
-                <option value="Refusé">Rejeté</option>
-            </select>
-        </div>
-    </div>
     
-    <div class="table-container">
-        <table class="data-table">
-            <thead class="table-header">
-                <tr>
-                    <th> Date début</th>
-                    <th>
-                        <div class="header-with-icon">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
-                            </svg>
-                            Date fin
-                        </div>
-                    </th>
-                    <th>
-                        <div class="header-with-icon">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
-                            </svg>
-                            Commentaire
-                        </div>
-                    </th>
-                    <th>Motif RH
-                    </th>
-                    <th></th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let demande of filteredDemandes | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
-                class="table-row" [class.even]="i % 2 === 0" [class.odd]="i % 2 !== 0">
+    <!--graphe -->
+    <div class="chart-section">
+        <h2 class="section-title">Consommation mensuelle des congés ({{ selectedYear }})</h2>
+        <div *ngIf="remainingDays === totalDays" class="no-consumption-message">
+            <mat-icon>info</mat-icon>
+            <span *ngIf="currentYear  === selectedYear">Année chargée? Aucun congé repéré</span>
+            <span *ngIf="currentYear  != selectedYear">Aucun congé n'a été enregistré pour l'année sélectionnée</span>
+            
+        </div>
+        <div *ngIf="chartOptions"
+     echarts 
+     [options]="chartOptions" 
+     [initOpts]="chartInitOpts"
+     class="chart-container">
+</div>
+
+</div>
+<!--progressive bar-->
+<div class="leave-balance-section">
+    <h2 class="section-title">Solde de congés</h2>
+    <div class="balance-container">
+        <div class="balance-info">
+            <span class="balance-label">Jours restants :</span>
+            <span class="balance-value" [style.color]="remainingDays <= 5 ? '#f44336' : remainingDays === totalDays ? '#4CAF50' : '#3f51b5'">
+                {{ remainingDays }} / {{ totalDays }}
+            </span>
+        </div>
+        <mat-progress-bar 
+        class="balance-progress"
+        [color]="getRemainingDaysColor()"
+        [value]="getProgressPercentage()"
+        mode="determinate">
+    </mat-progress-bar>
+    <div class="balance-warning" *ngIf="remainingDays <= 5 && remainingDays !== totalDays">
+        <mat-icon>warning</mat-icon>
+        <span>Votre solde de congés est faible !</span>
+    </div>
+    <div class="balance-info-message" *ngIf="remainingDays === totalDays">
+        <mat-icon>check_circle</mat-icon>
+        <span>Tous vos jours de congé sont disponibles</span>
+    </div>
+</div>
+</div>
+<!-- Filter Section -->
+<div class="filter-section">
+    <div class="filter-container">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z" />
+        </svg>
+        <span class="filter-label">Filtrer par statut:</span>
+        
+        <select class="filter-select" [(ngModel)]="selectedStatus" (change)="filterDemandes()">
+            <option value="all">Tous</option>
+            <option value="En attente">En attente</option>
+            <option value="Approuvé">Approuvé</option>
+            <option value="Refusé">Rejeté</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead class="table-header">
+            <tr>
+                <th> Date début</th>
+                <th>
+                    <div class="header-with-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                        </svg>
+                        Date fin
+                    </div>
+                </th>
+                <th>
+                    <div class="header-with-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                        </svg>
+                        Commentaire
+                    </div>
+                </th>
+                <th>Motif RH
+                </th>
+                <th></th>
                 
-                <td class="table-cell">
-                    <span class="date-pill">{{ demande.dateD | date: 'dd/MM/yyyy' }}</span>
-                </td>
-                <td class="table-cell">
-                    <span class="date-pill">{{ demande.dateF | date: 'dd/MM/yyyy' }}</span>
-                </td>
-                <td class="table-cell reason-text">{{ demande.raisonE }}</td>
-                <td class="table-cell reason-text">{{ demande.raisonRH }}</td>
-                <td class="table-cell">
-                    <span class="status-badge" [ngClass]="{
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let demande of filteredDemandes | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
+            class="table-row" [class.even]="i % 2 === 0" [class.odd]="i % 2 !== 0">
+            
+            <td class="table-cell">
+                <span class="date-pill">{{ demande.dateD | date: 'dd/MM/yyyy' }}</span>
+            </td>
+            <td class="table-cell">
+                <span class="date-pill">{{ demande.dateF | date: 'dd/MM/yyyy' }}</span>
+            </td>
+            <td class="table-cell reason-text">{{ demande.raisonE }}</td>
+            <td class="table-cell reason-text">{{ demande.raisonRH }}</td>
+            <td class="table-cell">
+                <span class="status-badge" [ngClass]="{
             'pending': demande.status === 'En attente',
             'approved': demande.status === 'Approuvé',
             'rejected': demande.status === 'Refusé'
           }">
-                    {{ getStatusText(demande.status) }}
-                </span>
-            </td>
-        </tr>
-    </tbody>
+                {{ getStatusText(demande.status) }}
+            </span>
+        </td>
+    </tr>
+</tbody>
 </table>
 </div>
 
@@ -152,7 +196,53 @@
     </button>
     
 </div>
-
-
-
-
+<!--calendar-->
+<div class="mini-calendar-section">
+  <h2 class="section-title">Calendrier - {{ currentMonth | date:'MMMM yyyy' }}</h2>
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <button mat-icon-button (click)="previousMonth()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <span class="month-title">{{ currentMonth | date:'MMMM yyyy' }}</span>
+      <button mat-icon-button (click)="nextMonth()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    
+    <div class="calendar-grid">
+      <!-- day headers -->
+      <div class="day-header" *ngFor="let day of ['L', 'M', 'M', 'J', 'V', 'S', 'D']">
+        {{ day }}
+      </div>
+      
+      <!--calendar days-->
+      <div class="day-cell" 
+           *ngFor="let day of calendarDays"
+           [class.current-month]="day.isCurrentMonth"
+           [class.other-month]="!day.isCurrentMonth"
+           [class.weekend]="day.isWeekend"
+           [class.holiday]="day.isHoliday"
+           [class.on-leave]="day.isOnLeave"
+           [matTooltip]="getDayTooltip(day)">
+        <div class="day-number">{{ day.date.getDate() }}</div>
+        <div class="day-indicators">
+          <mat-icon *ngIf="day.isHoliday === 1" class="holiday-icon">beach_access</mat-icon>
+          <mat-icon *ngIf="day.isHoliday === 2" class="holiday-icon">nightlight</mat-icon>
+          <mat-icon *ngIf="day.isOnLeave" class="leave-icon">flight_takeoff</mat-icon>
+        </div>
+      </div>
+    </div>
+    <!-- legend -->
+    <div class="calendar-legend">
+      <div class="legend-item">
+        <div class="legend-color holiday"></div>
+        <span>Jour férié</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color on-leave"></div>
+        <span>En congé</span>
+      </div>
+    </div>
+  </div>
+</div>

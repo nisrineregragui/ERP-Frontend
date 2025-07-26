@@ -1,25 +1,25 @@
-<h2>Confirm Decision</h2>
+<h2>Décision sur la demande</h2>
     
     <div class="status-display">
-      <strong>Action:</strong> 
+      <strong>Décision :</strong> 
       <span [class.approved]="data.defaultStatus === 'Approuvé'"
             [class.rejected]="data.defaultStatus === 'Refusé'">
-        {{ data.defaultStatus === 'Approuvé' ? 'Approval' : 'Rejection' }}
+        {{ data.defaultStatus === 'Approuvé' ? 'Approbation' : 'Refus' }}
       </span>
     </div>
 
     <mat-form-field appearance="outline">
-      <mat-label>HR Comment</mat-label>
-      <textarea matInput [(ngModel)]="comment" required></textarea>
+      <mat-label>Retour RH sur la demande</mat-label>
+      <textarea matInput [(ngModel)]="comment"></textarea>
     </mat-form-field>
 
     <div class="dialog-actions">
-      <button mat-button (click)="onCancel()">Cancel</button>
+      <button mat-button (click)="onCancel()">Annuler</button>
       <button mat-raised-button 
               [color]="data.defaultStatus === 'Approuvé' ? 'primary' : 'warn'"
               (click)="onSubmit()"
-              [disabled]="!comment">
-        Confirm {{ data.defaultStatus === 'Approuvé' ? 'Approval' : 'Rejection' }}
+              [disabled]="!comment && statut_app_ref=== 'Refusé'">
+        {{ data.defaultStatus === 'Approuvé' ? 'Approuver' : 'Refuser' }}
       </button>
     </div>
 

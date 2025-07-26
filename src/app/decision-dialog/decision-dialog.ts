@@ -32,10 +32,13 @@ export class DecisionDialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: { id: number, defaultStatus: string },
     private congeService: CongeService
   ) {}
+  
+  statut_app_ref : string='';
 
   onSubmit(): void {
-    if (!this.comment) {
-      this.error = 'Please enter a comment';
+    this.statut_app_ref=this.data.defaultStatus;
+    if (!this.comment && this.statut_app_ref==='Refusé' ) {
+      this.error = 'Nous vous prions de préciser le motif de votre refus';
       return;
     }
 
@@ -45,7 +48,7 @@ export class DecisionDialogComponent {
     this.congeService.updateCongeStatus(
       this.data.id, 
       this.data.defaultStatus, 
-      this.comment
+      this.comment,
     ).subscribe({
       next: () => {
         this.isSubmitting = false;
@@ -53,7 +56,7 @@ export class DecisionDialogComponent {
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.error = err.message || 'Failed to update status';
+        this.error = err.message || 'Erreur lors de la mise à jour du statut';
       }
     });
   }

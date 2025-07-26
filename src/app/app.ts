@@ -26,7 +26,7 @@ import { Dashboard } from './dashboard/dashboard';
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent, GestionCongeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatFormField,MatInput,MatSelectModule,MatDatepicker,MatNativeDateModule,EditDateDialogComponent, GConge],
+  imports: [RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatSelectModule,MatNativeDateModule,GConge],
 
 
   templateUrl: './app.html',

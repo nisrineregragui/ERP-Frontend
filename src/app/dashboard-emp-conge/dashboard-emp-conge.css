@@ -219,6 +219,7 @@
 .pagination-info {
   font-size: 0.875rem;
   color: #6b7280;
+  margin-top: 0.3rem;
 }
 .table-row.even {
   background-color: #f9f9f9;
@@ -437,7 +438,7 @@
   height: 1.25rem;
   width: 1.25rem;
   color: #6b7280;
- 
+  
 }
 
 .filter-label {
@@ -568,7 +569,7 @@
 
 .duration-badge {
   padding: 0.25rem 0.75rem;
- 
+  
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -752,7 +753,7 @@ background-color: pink;
 }
 
 ::ng-deep .mat-calendar-header {
- display: none;
+  display: none;
 }
 
 
@@ -1075,16 +1076,287 @@ background-color: pink;
 }
 ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled),
 ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled):hover {
-    background-color: transparent !important;
+  background-color: transparent !important;
 }
 
 
 ::ng-deep .mat-mdc-select-panel{
-    padding:0px 0 !important;
-    background-color:whitesmoke !important;
-
+  padding:0px 0 !important;
+  background-color:whitesmoke !important;
+  
 }
 
 
+/* Chart Section */
+.chart-section {
+  margin: 2rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+}
 
+.section-title {
+  color: #3f51b5;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.chart-container {
+  width: 100%;
+  height: 350px;
+}
+
+.no-consumption-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  color: #555;
+}
+
+.no-consumption-message mat-icon {
+  color: #3f51b5;
+}
+
+/* Leave Balance Section */
+.leave-balance-section {
+  margin: 2rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.balance-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.balance-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-label {
+  font-weight: 500;
+  color: #555;
+}
+
+.balance-value {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.balance-progress {
+  height: 10px;
+  border-radius: 5px;
+  margin: 0.5rem 0;
+}
+
+.balance-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f44336;
+  font-weight: 500;
+}
+
+.balance-warning mat-icon {
+  font-size: 1.2rem;
+  width: auto;
+  height: auto;
+}
+
+.balance-info-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #4CAF50;
+  font-weight: 500;
+}
+
+.balance-info-message mat-icon {
+  font-size: 1.2rem;
+  width: auto;
+  height: auto;
+}
+
+/*calendar*/
+.mini-calendar-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.calendar-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  font-family: 'Roboto', sans-serif;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.calendar-header button {
+  color: #3f51b5;
+}
+
+.month-title {
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: #3f51b5;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day-header {
+  text-align: center;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.day-cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.day-cell.current-month {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.day-cell.other-month {
+  background-color: #f1f3f5;
+  color: #999;
+}
+
+.day-cell.weekend {
+  background-color: #f0f2f5;
+}
+
+.day-cell.holiday {
+  background-color: #fff3e0;
+  border: 1px solid #ffb74d;
+}
+
+.day-cell.on-leave {
+  background-color: #e3f2fd;
+  border: 1px solid #64b5f6;
+}
+
+.day-number {
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.day-indicators {
+  position: absolute;
+  bottom: 4px;
+  display: flex;
+  gap: 3px;
+}
+
+.holiday-icon {
+  color: #fb8c00;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.leave-icon {
+  color: #1976d2;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.legend-color.holiday {
+  background-color: #fff3e0;
+  border-color: #ffb74d;
+}
+
+.legend-color.on-leave {
+  background-color: #e3f2fd;
+  border-color: #64b5f6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .calendar-grid {
+    gap: 4px;
+  }
+  
+  .day-cell {
+    font-size: 0.8rem;
+  }
+  
+  .day-indicators {
+    bottom: 2px;
+  }
+  
+  .holiday-icon,
+  .leave-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
 
