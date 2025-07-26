@@ -2,7 +2,6 @@ import { Component, LOCALE_ID } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { GestionCongeComponent } from './gestion-conge/gestion-conge';
 import { A } from '@angular/cdk/keycodes';
-
 import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon, MatIconModule } from '@angular/material/icon';

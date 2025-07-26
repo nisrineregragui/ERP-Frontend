@@ -17,6 +17,7 @@ import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-
 import { Dashboard } from './dashboard/dashboard';
 
 
+
 export const routes: Routes = [
   { 
     path: '', 
@@ -46,13 +47,15 @@ export const routes: Routes = [
       {path : 'charges', component: ChargeComponent},
       {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent},
       {path: 'dash', component: Dashboard},
-      {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent}
+      {path: 'dashboardFinancier',
+      loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)}
+
 
     ]
   },
   
   { path: 'error404', component: Error404Component },
-  { path: '**', redirectTo: 'error404' }
-
+  { path: '**', redirectTo: 'error404' },
+ 
 
 ];    

@@ -1,0 +1,26 @@
+<!-- dashboard-financier.html -->
+<div class="dashboard-wrapper">
+  <h1>Tableau de bord Financier</h1>
+
+  <div class="stats-container">
+    <mat-card class="card">
+      <h2>Total Charges</h2>
+      <p>{{ totalCharges | number:'1.0-2' }} MAD</p>
+    </mat-card>
+
+    <mat-card class="card">
+      <h2>Total Produits</h2>
+      <p>{{ totalProduits | number:'1.0-2' }} MAD</p>
+    </mat-card>
+  </div>
+
+  <div class="charts-container">
+    <mat-card class="card chart-card">
+      <div echarts [options]="chargeChartOptions" class="chart"></div>
+    </mat-card>
+
+    <mat-card class="card chart-card">
+      <div echarts [options]="produitChartOptions" class="chart"></div>
+    </mat-card>
+  </div>
+</div>

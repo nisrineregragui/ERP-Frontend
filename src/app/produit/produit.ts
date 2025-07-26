@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Produit } from '../models/produit';
-import { ProduitService } from '../services/ProduitService';
+import { ProduitService } from '../services/produit';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';

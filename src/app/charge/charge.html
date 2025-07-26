@@ -20,7 +20,8 @@
         </div>
         <div class="col-md-4">
           <label class="form-label">Pièce Jointe</label>
-          <input type="text" formControlName="piecesJointe" class="form-control" placeholder="Nom du fichier" />
+         <input type="file" (change)="onFileSelected($event)" class="form-control" />
+
         </div>
         <div class="col-md-4">
           <label class="form-label">Type de charge</label>
@@ -56,12 +57,18 @@
       [scrollbarH]="true"
     >
       <ngx-datatable-column name="Montant" prop="montant"></ngx-datatable-column>
-      <ngx-datatable-column name="Pièce Jointe" prop="piecesJointe"></ngx-datatable-column>
-      <ngx-datatable-column name="Type de Charge">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          {{ row.typeCharge?.type }}
-        </ng-template>
-      </ngx-datatable-column>
+<ngx-datatable-column name="Pièce Jointe">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{ row.piecesJointe }}
+  </ng-template>
+</ngx-datatable-column>
+
+<ngx-datatable-column name="Type de Charge">
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    {{ row.typeCharge?.type }}
+  </ng-template>
+</ngx-datatable-column>
+
       <ngx-datatable-column name="Actions" [sortable]="false">
         <ng-template let-row="row" ngx-datatable-cell-template>
           <button class="btn btn-sm btn-outline-primary me-1" (click)="onEdit(row)">

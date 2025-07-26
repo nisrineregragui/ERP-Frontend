@@ -1,0 +1,53 @@
+/* dashboard-financier.css */
+:host {
+  display: block;
+  padding: 32px;
+  background-color: #f9fbfd;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.dashboard-wrapper {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.stats-container {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+
+.card {
+  flex: 1;
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card h2 {
+  color: #1976d2;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.charts-container {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.chart-card {
+  flex: 1;
+  min-width: 500px;
+}
+
+.chart {
+  height: 400px;
+}
