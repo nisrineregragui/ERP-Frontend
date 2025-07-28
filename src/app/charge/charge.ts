@@ -1,28 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ChargeService } from '../services/charge.service';
+import { TypeChargeService } from '../services/typeCharge.service';
 import { Charge, TypeCharge } from '../models/charge';
-import { ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
-import { TypeChargeService } from '../services/typeCharge.service';
-
-
-
+import { ReactiveFormsModule } from '@angular/forms';
 @Component({
   selector: 'app-charge',
   standalone: true,
-  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule],
+  imports: [NgxDatatableModule,ReactiveFormsModule,CommonModule],
   templateUrl: './charge.html',
-  styleUrl: './charge.css'
+  styleUrls: ['./charge.css']
 })
 export class ChargeComponent implements OnInit {
-   formCharge!: FormGroup;
+  formCharge!: FormGroup;
   charges: Charge[] = [];
   typeCharges: TypeCharge[] = [];
   selectedFile: File | null = null;
   isEdit = false;
-  chargeId!: number;
+  chargeIdToUpdate!: number;
 
   constructor(
     private fb: FormBuilder,
@@ -33,82 +30,91 @@ export class ChargeComponent implements OnInit {
   ngOnInit(): void {
     this.formCharge = this.fb.group({
       montant: ['', Validators.required],
-      typeCharge: ['', Validators.required]
+      typeChargeId: ['', Validators.required]
     });
 
     this.loadCharges();
     this.loadTypeCharges();
   }
 
- 
   loadCharges(): void {
     this.chargeService.getAllCharges().subscribe({
-      next: (data) => this.charges = data,
+      next: (data) => (this.charges = data),
       error: (err) => console.error('Erreur chargement charges', err)
     });
   }
 
   loadTypeCharges(): void {
     this.typeChargeService.getAll().subscribe({
-      next: (data: TypeCharge[]) => this.typeCharges = data,
-      error: (err: any) => console.error('Erreur chargement typeCharges', err)
+      next: (data) => (this.typeCharges = data),
+      error: (err) => console.error('Erreur chargement type charges', err)
     });
   }
 
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFile = input.files[0];
+  onFileSelected(event: any): void {
+    const file: File = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
     }
   }
 
-
   onSubmit(): void {
-    const formData = new FormData();
-    formData.append('montant', this.formCharge.value.montant);
-    formData.append('typeCharge', this.formCharge.value.typeCharge);
-    if (this.selectedFile) {
-      formData.append('file', this.selectedFile);
-    }
+    const montant = this.formCharge.value.montant;
+    const typeChargeId = this.formCharge.value.typeChargeId;
 
     if (this.isEdit) {
-      this.chargeService.update(this.chargeId, formData).subscribe({
-        next: () => {
-          this.loadCharges();
-          this.formCharge.reset();
-          this.isEdit = false;
-          this.selectedFile = null;
-        }
-      });
+      this.chargeService
+        .updateCharge(this.chargeIdToUpdate, this.selectedFile, montant, typeChargeId)
+        .subscribe({
+          next: () => {
+            this.resetForm();
+            this.loadCharges();
+          },
+          error: (err) => console.error('Erreur lors de la mise à jour :', err)
+        });
     } else {
-      this.chargeService.create(formData).subscribe({
-        next: () => {
-          this.loadCharges();
-          this.formCharge.reset();
-          this.selectedFile = null;
-        }
-      });
+      if (!this.selectedFile) {
+        alert('Veuillez sélectionner une pièce jointe.');
+        return;
+      }
+
+      this.chargeService
+        .uploadCharge(this.selectedFile, montant, typeChargeId)
+        .subscribe({
+          next: () => {
+            this.resetForm();
+            this.loadCharges();
+          },
+          error: (err) => console.error('Erreur lors de l\'ajout :', err)
+        });
     }
   }
 
   onEdit(charge: Charge): void {
     this.isEdit = true;
-    this.chargeId = charge.id!;
+    this.chargeIdToUpdate = charge.id!;
     this.formCharge.patchValue({
       montant: charge.montant,
-      typeCharge: charge.typeCharge.id
+      typeChargeId: charge.typeCharge.id
     });
+    this.selectedFile = null; // Facultatif : l'utilisateur peut laisser le fichier vide
   }
 
   onDelete(id: number): void {
     this.chargeService.delete(id).subscribe({
-      next: () => this.loadCharges()
+      next: () => this.loadCharges(),
+      error: (err) => console.error('Erreur suppression :', err)
     });
   }
 
   cancelEdit(): void {
-    this.isEdit = false;
+    this.resetForm();
+  }
+
+  resetForm(): void {
     this.formCharge.reset();
     this.selectedFile = null;
+    this.isEdit = false;
+    this.chargeIdToUpdate = 0;
   }
 }

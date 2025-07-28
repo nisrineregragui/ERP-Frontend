@@ -19,12 +19,24 @@ export class ChargeService {
     return this.http.get<Charge>(`${this.apiUrl}/${id}`);
   }
 
-  create(formData: FormData): Observable<Charge> {
-    return this.http.post<Charge>(this.apiUrl, formData);
+ uploadCharge(file: File, montant: number, typeChargeId: number): Observable<any> {
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('montant', montant.toString());
+    formData.append('typeChargeId', typeChargeId.toString());
+
+    return this.http.post(`${this.apiUrl}/upload`, formData);
   }
 
-  update(id: number, formData: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}/${id}`, formData);
+  updateCharge(id: number, file: File | null, montant: number, typeChargeId: number): Observable<Charge> {
+    const formData = new FormData();
+    if (file) {
+      formData.append('image', file);
+    }
+    formData.append('montant', montant.toString());
+    formData.append('typeChargeId', typeChargeId.toString());
+
+    return this.http.put<Charge>(`${this.apiUrl}/${id}`, formData);
   }
   
 
