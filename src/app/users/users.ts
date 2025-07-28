@@ -7,11 +7,12 @@ import { User, Role, Poste } from '../models/user';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms'; 
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule, FormsModule,MatIconModule],
   templateUrl: './users.html',
   styleUrls: ['./users.css']
 })
