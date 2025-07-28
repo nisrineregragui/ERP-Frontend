@@ -22,12 +22,12 @@ interface LoginResponse {
   message: string;
 }
 export interface UserInterface{
-  cin?: String,
-  dateDeNaissance?: String,
-  dateDembauche? : String,
-  email: String,
-  nom? : String,
-  prénom?:String,
+  cin?: string,
+  dateDeNaissance?: string,
+  dateDembauche? : string,
+  email: string,
+  nom? : string,
+  prénom?:string,
   poste? :Poste
 }
 export interface Poste{

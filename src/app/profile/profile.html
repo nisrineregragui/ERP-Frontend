@@ -40,7 +40,7 @@
                 
                 <div class="field-group">
                     <label class="field-label">Date d'embauche</label>
-                    <span class="field-value">{{ user?.dateDembauche }}</span>
+                    <span class="field-value">{{ user?.dateDembauche | date: ' dd MMMM y':'':'fr'}} </span>
                 </div>
                 
             </div>

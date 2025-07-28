@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthentificationService, UserInterface } from '../services/authentification';
 import { Router } from '@angular/router';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
   selector: 'app-profile',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
