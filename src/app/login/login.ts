@@ -51,8 +51,10 @@ export class LoginComponent {
             this.isLoading = false;
             localStorage.setItem('user', JSON.stringify(user));
             const firstLogIn=user.firstLogIn;
-            console.log("ahhzdghsdghghizfezrzzhuzr",firstLogIn);
+            console.log("First login: ",firstLogIn);
+            console.log("Current  User Data: ", user);
             if(firstLogIn == true){
+              console.log("First time logged");
               this.router.navigate(['/changepsw']);
             }
             else{
