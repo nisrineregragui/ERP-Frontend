@@ -6,7 +6,7 @@ import { PosteService } from '../services/poste.service';
 import { User, Role, Poste } from '../models/user';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { FormsModule } from '@angular/forms'; // Ajouté pour ngModel
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
   selector: 'app-users',
@@ -26,7 +26,7 @@ export class Users implements OnInit {
   editUserId: number | null = null;
   isBrowser = false;
 
-  searchTerm: string = ''; // 🔍 Recherche
+  searchTerm: string = ''; 
 
   constructor(
     private userService: UserService,

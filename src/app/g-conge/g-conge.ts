@@ -5,11 +5,11 @@ import { CongeService } from '../services/conge.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-g-conge',
   standalone: true,
-  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule],
+  imports: [NgxDatatableModule, CommonModule, ReactiveFormsModule,FormsModule],
   templateUrl: './g-conge.html',
   styleUrls: ['./g-conge.css']
 })
@@ -18,6 +18,8 @@ export class GConge implements OnInit {
   role: string = '';
   name: string = '';
   formConge!: FormGroup;
+  searchTerm: string = ''; 
+  filteredConge: Conge[] = [];
 
   columns = [
     { name: 'ID', prop: 'id' },
@@ -60,6 +62,7 @@ export class GConge implements OnInit {
           ...conge,
           nomUtilisateur: `${conge.user?.nom || ''} ${conge.user?.prénom || ''}`
         }));
+        this.filteredConge = this.conges;
         console.log('✅ Données récupérées :', this.conges);
       },
       error: (err) => {
@@ -113,5 +116,12 @@ export class GConge implements OnInit {
         console.error('❌ Erreur suppression congé :', err);
       }
     });
+  }
+
+  onSearch(): void {
+    const term = this.searchTerm.toLowerCase();
+    this.filteredConge = this.conges.filter(conge =>
+      conge.raisonE.toLowerCase().includes(term) 
+    );
   }
 }
