@@ -21,6 +21,20 @@ interface LoginResponse {
   role: string;
   message: string;
 }
+export interface UserInterface{
+  cin?: string,
+  dateDeNaissance?: string,
+  dateDembauche? : string,
+  email: string,
+  nom? : string,
+  prénom?:string,
+  poste? :Poste
+}
+export interface Poste{
+  id : number,
+  poste : String,
+}
+
 
 @Injectable({
   providedIn: 'root'
@@ -58,4 +72,9 @@ export class AuthentificationService {
   });
 }
 
+ getProfileUser(): Observable<UserInterface> {
+    return this.http.get<UserInterface>(`${this.apiUrl}/current`, {
+      withCredentials: true
+    });
+  }
 }

@@ -1,0 +1,53 @@
+ <div class="container">
+    <div class="header">
+        <h1>{{ user?.nom }} {{ prenom }}</h1>
+        <p>web developper </p>
+    </div>
+    
+    <div class="profile-content">
+        <div class="profile-grid">
+            <div class="profile-section">
+                <h2 class="section-title">Informations Personnelles</h2>
+                
+                <div class="field-group">
+                    <label class="field-label">Prénom</label>
+                    <span class="field-value">{{ prenom }}</span>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label">Nom</label>
+                    <span class="field-value">{{ user?.nom }}</span>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label">CIN</label>
+                    <span class="field-value">{{ user?.cin }}</span>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <span class="field-value">{{ user?.email }}</span>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h2 class="section-title">Info perso:</h2>
+                
+                <div class="field-group">
+                    <label class="field-label">Poste</label>
+                    <span class="field-value">{{user?.poste?.poste}}</span>
+                </div>
+                
+                <div class="field-group">
+                    <label class="field-label">Date d'embauche</label>
+                    <span class="field-value">{{ user?.dateDembauche | date: ' dd MMMM y':'':'fr'}} </span>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button class="btn-change-password" (click)="Redirect()">Changer le mot de passe</button>
+        </div>
+    </div>
+</div>

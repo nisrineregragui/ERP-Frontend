@@ -15,6 +15,7 @@ import { ProduitComponant } from './produit/produit';
 
 import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-conge';
 import { Dashboard } from './dashboard/dashboard';
+import { ProfileComponent } from './profile/profile';
 
 
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
     path: 'changepsw', 
     component: ChangePasswordComponent
   },
+  {path: 'profile', component: ProfileComponent},
   {
     path: '',
     component: AdminLayoutComponent,
@@ -47,7 +49,8 @@ export const routes: Routes = [
       {path : 'dashboard-emp-conge', component: DashboardEmpCongeComponent},
       {path: 'dash', component: Dashboard},
       {path: 'dashboardFinancier',
-      loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)}
+      loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)},
+      
 
 
     ]

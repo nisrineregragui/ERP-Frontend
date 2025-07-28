@@ -7,7 +7,7 @@
     <div class="user-role-display">
         <span class="role-icon">{{role === 'RH' ? '👔' : '👤'}}</span>
         <div class="role-info">
-            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Employé' }}</span>
+            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Pas connecté' }}</span>
             
             <span class="user-name">{{name}}</span>
         </div>
@@ -15,7 +15,7 @@
     
     <span class="spacer"></span>
     <button mat-button>HOME</button>
-    <button mat-button>Profile</button>
+    <button mat-button routerLink="/profile">Profile</button>
     <button mat-button>Settings</button>
     <button mat-button color="accent" routerLink="/login" (click)="logout()">Logout</button>
 </mat-toolbar>
