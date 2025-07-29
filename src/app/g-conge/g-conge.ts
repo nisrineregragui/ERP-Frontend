@@ -72,6 +72,7 @@ export class GConge implements OnInit {
   }
 
   ajouterConge(): void {
+    this.formConge.markAllAsTouched();
     if (this.formConge.invalid) return;
      this.formConge.markAllAsTouched();
 
