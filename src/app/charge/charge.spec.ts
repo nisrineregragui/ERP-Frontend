@@ -1,22 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Charge } from './charge';
+import { ChargeComponent } from './charge';
 
 describe('Charge', () => {
-  let component: Charge;
-  let fixture: ComponentFixture<Charge>;
+  let component: ChargeComponent;
+  let fixture: ComponentFixture<ChargeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Charge]
+      imports: [ChargeComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Charge);
+    fixture = TestBed.createComponent(ChargeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
-    
+  });
+});

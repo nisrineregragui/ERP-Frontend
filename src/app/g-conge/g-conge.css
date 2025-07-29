@@ -186,3 +186,19 @@ input.form-control.border-primary:focus {
   border-top: 1px solid #dee2e6;
   margin-left: auto;
 }
+
+
+/*errors*/
+    .error-message {
+      color: #dc3545;
+      font-size: 0.875em;
+      margin-top: 0.25rem;
+    }
+    .is-invalid {
+      border-color: #dc3545 !important;
+    }
+    .form-error {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }

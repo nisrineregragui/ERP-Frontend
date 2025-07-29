@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CongeService } from '../services/conge.service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-g-conge',
@@ -45,10 +45,10 @@ export class GConge implements OnInit {
     this.name = user.prénom || '';
 
     this.formConge = this.fb.group({
-      dateD: ['', Validators.required],
-      dateF: ['', Validators.required],
-      raisonE: ['', Validators.required]
-    });
+      dateD: ['', [Validators.required, this.futureDateValidator()]],
+      dateF: ['', [Validators.required, this.futureDateValidator()]],
+      raisonE: ['', [Validators.required]]
+}, { validator: this.dateRangeValidator });  
 
     if (user.id) {
       this.loadCongesByUserId(user.id);
@@ -73,6 +73,7 @@ export class GConge implements OnInit {
 
   ajouterConge(): void {
     if (this.formConge.invalid) return;
+     this.formConge.markAllAsTouched();
 
     const formValue = this.formConge.value;
     const user = JSON.parse(localStorage.getItem('user') || '{}');
@@ -124,4 +125,30 @@ export class GConge implements OnInit {
       conge.raisonE.toLowerCase().includes(term) 
     );
   }
+
+  /*function to validate dateF<dateD)*/
+   private futureDateValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const date = new Date(control.value);
+      if (!date) return null;
+      
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      return date < today ? { pastDate: true } : null;
+    };
+  }
+
+   private dateRangeValidator(group: FormGroup): ValidationErrors | null {
+    const dateD = group.get('dateD')?.value;
+    const dateF = group.get('dateF')?.value;
+
+    if (!dateD || !dateF) return null;
+
+    const startDate = new Date(dateD);
+    const endDate = new Date(dateF);
+
+    return startDate > endDate ? { dateRange: true } : null;
+  }
+
 }
