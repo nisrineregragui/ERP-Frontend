@@ -213,7 +213,22 @@ input:focus {
 /*for mobile respo*/
 @media (max-width: 768px) {
   ::ng-deep .datatable-body-cell:nth-child(3) {
-    max-width: 150px; /
+    max-width: 150px;
   }
 }
+/*error style*/
+ .error-message {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+  }
+  .is-invalid {
+    border-color: #dc3545;
+  }
+  .icon-box {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
 
