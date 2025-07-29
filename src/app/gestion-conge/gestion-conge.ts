@@ -17,6 +17,7 @@ import  { ApiService } from "../services/api"
 import { Conge, CongeService } from "../services/conge"
 import { DecisionDialogComponent } from "../decision-dialog/decision-dialog"
 import { ActivatedRoute } from "@angular/router"
+import { NgxDatatableModule } from "@swimlane/ngx-datatable"
 
 
 
@@ -40,6 +41,7 @@ interface ProcessedDayOff {
     MatInputModule,
     MatNativeDateModule,
     MatIconModule,
+    NgxDatatableModule
   ],
   templateUrl: "./gestion-conge.html",
   styleUrl: "./gestion-conge.css",
@@ -117,7 +119,7 @@ export class GestionCongeComponent {
         this.daysOff = apiData.map((item) => {
           const date = new Date(item.date || `${fetchYear}-${item.mois}-${item.jour}`);
           const dayName = date.toLocaleDateString('fr', { weekday: 'long' });
-          console.log("type+***********************************",item.type);
+          console.log("type du JourOff",item.type);
           
           return {
             Date: date,
@@ -314,6 +316,19 @@ nextPage(): void {
     this.currentPage++;
   }
 }
+onPage(event: any): void {
+  this.currentPage = event.offset + 1;
+}
+
+columns = [
+  { name: 'Employé', prop: 'user.nom' },
+  { name: 'Date début' },
+  { name: 'Date fin' },
+  { name: 'Commentaire', prop: 'raisonE' },
+  { name: 'Justification RH', prop: 'raisonRH' },
+  { name: 'Statut' }
+];
+
 }
 
  

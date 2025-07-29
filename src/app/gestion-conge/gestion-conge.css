@@ -1,17 +1,36 @@
-
-/* Main container */
+/* Main container styles */
 .main-container {
   min-height: 100vh;
-  /* background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #e0e7ff 100%); */
   padding: 1.5rem;
 }
+
+.close {
+  position: absolute;
+  display: flex;
+  padding: 0.8rem 1.5rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  top: -70%;
+  left: 50%;
+  width: 3em;
+  height: 1.7em;
+  font-size: 12px;
+  background-color: rgb(19, 22, 24);
+  color: rgb(187, 229, 236);
+  border: none;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+}
+
 
 .content-wrapper {
   max-width: 112rem;
   margin: 0 auto;
 }
 
-/* Header Section */
+/* Header Section styles */
 .header-section {
   margin-bottom: 2rem;
 }
@@ -52,7 +71,7 @@
   margin: 0;
 }
 
-/* Main Card */
+/* Main Card styles */
 .main-card {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: none;
@@ -62,7 +81,7 @@
   overflow: hidden;
 }
 
-/* Card Header */
+/* Card Header styles */
 .card-header {
   border-bottom: 1px solid #f3f4f6;
   background: linear-gradient(135deg, #ffffff, rgba(249, 250, 251, 0.5));
@@ -90,7 +109,7 @@
   color: #2563eb;
 }
 
-/* Tabs */
+/* Tabs styles */
 .tabs-container {
   padding: 0;
 }
@@ -129,46 +148,13 @@
   width: 1rem;
 }
 
-/* Tab Content */
+/* Tab Content styles */
 .tab-content {
   padding: 1.5rem;
   margin-top: 1.5rem;
 }
 
-/* Vacances Empty State */
-.empty-state {
-  text-align: center;
-  padding: 4rem 0;
-}
-
-.empty-state-icon {
-  padding: 1.5rem;
-  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
-  border-radius: 1rem;
-  display: inline-block;
-  margin-bottom: 1.5rem;
-}
-
-.empty-state-icon svg {
-  height: 5rem;
-  width: 5rem;
-  color: #93c5fd;
-  margin: 0 auto;
-}
-
-.empty-state-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #111827;
-  margin-bottom: 0.75rem;
-}
-
-.empty-state-subtitle {
-  color: #6b7280;
-  font-size: 1.125rem;
-}
-
-/* Filter Section */
+/* Filter Section styles */
 .filter-section {
   display: flex;
   justify-content: space-between;
@@ -181,24 +167,19 @@
   align-items: center;
   gap: 1rem;
   background: white;
-  /* border-radius: 0.75rem; */
   padding: 1rem;
-  /* box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-  border: 1px solid #f3f4f6; */
 }
 
 .filter-container svg {
   height: 1.25rem;
   width: 1.25rem;
   color: #6b7280;
-  
 }
 
 .filter-label {
   font-size: 0.875rem;
   font-weight: 500;
   color: #374151;
-  
 }
 
 .filter-select {
@@ -213,21 +194,35 @@
   border-color: #3b82f6;
 }
 
-.stats-badge {
-  font-size: 0.875rem;
-  color: #6b7280;
-  background: white;
-  padding: 0.5rem 1rem;
+.filter-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
   border-radius: 0.5rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-  border: 1px solid #f3f4f6;
+  outline: none;
+  width: 200px;
 }
 
-.stats-number {
-  font-weight: 500;
+.filter-input:focus {
+  border-color: #3b82f6;
 }
 
-/* Table */
+.reset-button {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  color: #374151;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-button:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* Table styles */
 .table-container {
   background: white;
   border-radius: 1rem;
@@ -274,15 +269,15 @@
 }
 
 .table-row:hover {
-  background: rgba(59, 130, 246, 0.05);
+  background: rgba(246, 59, 109, 0.05);
 }
 
 .table-row.even {
-  background: white;
+  background-color: #f9f9f9;
 }
 
 .table-row.odd {
-  background: rgba(249, 250, 251, 0.3);
+  background-color: #ffffff;
 }
 
 .table-cell {
@@ -322,7 +317,6 @@
 
 .duration-badge {
   padding: 0.25rem 0.75rem;
-  
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -330,6 +324,101 @@
 
 .reason-text {
   color: #374151;
+}
+
+/* Employee Info styles */
+.employee-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.employee-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.employee-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+/* Status Badges styles */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-badge.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.approved {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Action Buttons styles */
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-right: 4.3rem;
+}
+
+.approve-button, .reject-button {
+  height: 2.25rem;
+  width: 2.25rem;
+  padding: 0;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.approve-button {
+  background: #d1fae5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.approve-button:hover {
+  background: #a7f3d0;
+  border-color: #6ee7b7;
+}
+
+.reject-button {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.reject-button:hover {
+  background: #fecaca;
+  border-color: #fca5a5;
+}
+
+.approve-button svg, .reject-button svg {
+  height: 1rem;
+  width: 1rem;
 }
 
 .edit-button {
@@ -359,7 +448,39 @@
   width: 0.75rem;
 }
 
-/* Empty State for Table */
+/* Empty State styles */
+.empty-state {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.empty-state-icon {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  border-radius: 1rem;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state-icon svg {
+  height: 5rem;
+  width: 5rem;
+  color: #93c5fd;
+  margin: 0 auto;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.empty-state-subtitle {
+  color: #6b7280;
+  font-size: 1.125rem;
+}
+
 .table-empty-state {
   text-align: center;
   padding: 3rem 0;
@@ -389,37 +510,49 @@
   font-size: 1.125rem;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .main-container {
-    padding: 1rem;
-  }
+/* Pagination styles */
+.pagination-container {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
   
-  .header-title {
-    font-size: 1.875rem;
-  }
-  
-  .filter-section {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: stretch;
-  }
-  
-  .table-container {
-    overflow-x: auto;
-  }
-  
-  .data-table {
-    min-width: 600px;
-  }
 }
 
-/* mat-form-field styyle
-ng:: -deep .mat-form-field{
-background-color: pink;
-} */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
-/* From Uiverse.io by javierBarroso */ 
+.pagination-button {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not([disabled]) {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.pagination-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.3rem;
+  margin-left: 1rem ;
+  margin-right: 1rem;
+}
+
+/* Clear Year Button styles */
 .clear-year-button {
   position: relative;
   width: 4em;
@@ -490,6 +623,8 @@ background-color: pink;
     opacity: 1;
   }
 }
+
+/* Loading and Error states */
 .loading-state {
   padding: 20px;
   text-align: center;
@@ -505,202 +640,151 @@ background-color: pink;
   margin: 20px;
 }
 
-::ng-deep .mat-calendar-header {
-  display: none;
+.error-message {
+  color: #dc3545;
+  font-size: 0.875em;
+  margin-top: 0.25rem;
 }
 
-
-
-/* Header styling */
-::ng-deep .mat-calendar-header {
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
-  color: white;
-  padding: 16px;
+.is-invalid {
+  border-color: #dc3545;
 }
 
-::ng-deep.mat-calendar-controls .mat-button {
-  color: white;
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-container {
+    padding: 1rem;
+  }
+  
+  .header-title {
+    font-size: 1.875rem;
+  }
+  
+  .filter-section {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  .data-table {
+    min-width: 600px;
+  }
+  
+  .filter-input {
+    width: 100%;
+  }
 }
 
-::ng-deep.mat-calendar-arrow {
-  fill: white;
+/* ngx-datatable styles */
+::ng-deep .datatable-container {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+  margin: 1.5rem 0;
+  overflow: hidden;
 }
 
-.mat-calendar-next-button::after,
-.mat-calendar-previous-button::after {
-  border-color: white !important;
+::ng-deep .datatable-header {
+  background: linear-gradient(135deg, #f9fafb, rgba(249, 250, 251, 0.5)) !important;
+  border-bottom: 1px solid #d1d5db;
+  height: 48px;
+  border-radius: 0.5rem 0.5rem 0 0;
 }
 
-/* Month/year label */
-::ng-deep.mat-calendar-period-button {
-  color: white;
-  font-weight: 500;
-  font-size: 1.1em;
+::ng-deep .datatable-header-cell {
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
 }
 
-::ng-deep.mat-calendar-period-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+::ng-deep .datatable-header-cell-template-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Table styling */
-::ng-deep.mat-calendar-table {
-  padding: 8px;
+::ng-deep .datatable-header-cell svg {
+  height: 0.875rem;
+  width: 0.875rem;
 }
 
-/* Header row (days of week) */
-::ng-deep.mat-calendar-table-header th {
-  color: #6e8efb;
-  font-weight: 500;
-  padding: 8px 0;
+::ng-deep .datatable-body {
+  overflow: visible !important;
 }
 
-/* Cell styling */
-::ng-deep.mat-calendar-body-cell {
-  padding: 2px;
+::ng-deep .datatable-row-wrapper {
+  padding: 1rem;
+  border-bottom: 1px solid #f9fafb;
+  transition: background-color 0.2s;
 }
 
-::ng-deep.mat-calendar-body-cell-content {
-  border: 2px solid transparent;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  line-height: 36px;
-  margin: 0 auto;
-  transition: all 0.2s ease;
+::ng-deep .datatable-row-wrapper:nth-child(odd) {
+  background-color: white;
 }
 
-/* Hover effect */
-::ng-deep.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content {
-  background-color: rgba(110, 142, 251, 0.1);
-  border-color: rgba(110, 142, 251, 0.3);
+::ng-deep .datatable-row-wrapper:nth-child(even) {
+  background-color: #f9f9f9;
 }
 
-
-::ng-deep.mat-calendar-body-selected {
-  background-color: #0b2062 !important;
-  color: white !important;
-  font-weight: 500 !important;
+::ng-deep .datatable-row-wrapper:nth-child(odd):hover {
+  background: none !important;
 }
 
-
-::ng-deep.mat-calendar-body-today:not(.mat-calendar-body-selected) {
-  border-color: #060b37 !important;
-  color: #0a0236 !important;
-}
-
-
-::ng-deep.mat-calendar-body-disabled > .mat-calendar-body-cell-content {
-  color: rgba(0, 0, 0, 0.38) !important;
-}
-::ng-deep.mat-calendar-body-label {
-  color: #060f46 !important;
-  font-size: 0.9em !important;
-  padding-bottom: 8px !important;
-}
-
-
-::ng-deep .mat-calendar-body-cell-content.mat-calendar-body-label {
-  color: #060f46 !important;
-  font-weight: 500 !important;
-}
-
-:ng-deep .mat-calendar {
-  height: fit-content !important;
-}
-:ng-deep .mat-calendar-table.mat-calendar-body-table {
-  margin-bottom: 0 !important;
-}
-
-:ng-deep .mat-calendar-content.mat-calendar-body-content {
-  padding-bottom: 0 !important;
-}
-
-:ng-deep .mat-calendar-body-viewport {
-  min-height: auto !important;
-  overflow: hidden !important;
-}
-
-:ng-deep .mat-calendar-body {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-:ng-deep .mat-calendar-content {
-  padding-bottom: 0 !important;
-}
-
-:ng-deep .mat-calendar-body-cell {
-  margin-bottom: 0 !important;
-}
-
-::ng-deep .mat-calendar-body-row:last-child {
-  margin-bottom: 0 !important;
-}
-::ng-deep .mat-datepicker-content .mat-calendar{
-  height: 250px !important;
+::ng-deep .datatable-body-cell {
+  padding: 0.5rem 1rem;
+  white-space: normal !important;
+  word-break: break-word;
+  vertical-align: middle;
+  line-height: 1.3;
+  color: #111827;
   
 }
 
-/* conge CSS */
-
-/* Employee Info */
-.employee-info {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+::ng-deep .datatable-footer {
+  display: none !important;
 }
 
-.employee-avatar {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.875rem;
-}
-
-.employee-name {
-  font-weight: 500;
-  color: #111827;
-}
-
-/* Status Badges */
-.status-badge {
-  padding: 0.25rem 0.75rem;
+::ng-deep .status-badge {
+  padding: 0.15rem 0.5rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 500;
+  display: inline-block;
 }
 
-.status-badge.pending {
+::ng-deep .status-badge.pending {
   background-color: #fef3c7;
   color: #92400e;
 }
 
-.status-badge.approved {
+::ng-deep .status-badge.approved {
   background-color: #d1fae5;
   color: #065f46;
 }
 
-.status-badge.rejected {
+::ng-deep .status-badge.rejected {
   background-color: #fee2e2;
   color: #991b1b;
 }
 
-/* Action Buttons */
-.action-buttons {
+::ng-deep .action-buttons {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
   justify-content: center;
 }
 
-.approve-button, .reject-button {
-  height: 2.25rem;
-  width: 2.25rem;
+::ng-deep .approve-button,
+::ng-deep .reject-button {
+  height: 1.75rem;
+  width: 1.75rem;
   padding: 0;
   border-radius: 0.5rem;
   display: flex;
@@ -710,77 +794,51 @@ background-color: pink;
   transition: all 0.2s;
 }
 
-.approve-button {
+::ng-deep .approve-button {
   background: #d1fae5;
   border: 1px solid #a7f3d0;
   color: #065f46;
 }
 
-.approve-button:hover {
+::ng-deep .approve-button:hover {
   background: #a7f3d0;
   border-color: #6ee7b7;
 }
 
-.reject-button {
+::ng-deep .reject-button {
   background: #fee2e2;
   border: 1px solid #fecaca;
   color: #991b1b;
 }
 
-.reject-button:hover {
+::ng-deep .reject-button:hover {
   background: #fecaca;
   border-color: #fca5a5;
 }
 
-.approve-button svg, .reject-button svg {
-  height: 1rem;
-  width: 1rem;
+::ng-deep .cell-icon {
+  padding: 0.25rem;
 }
 
-/* Filter Input */
-.filter-input {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  outline: none;
-  width: 200px;
+::ng-deep .cell-icon svg {
+  height: 0.875rem;
+  width: 0.875rem;
 }
 
-.filter-input:focus {
-  border-color: #3b82f6;
+
+::ng-deep .pager {
+  display: none !important;
 }
 
-/* Reset Button */
-.reset-button {
-  padding: 0.5rem 1rem;
-  background: white;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  color: #374151;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.reset-button:hover {
-  background: #f3f4f6;
-  border-color: #9ca3af;
-}
-
-/* Pagination */
-.pagination-container {
-  margin-top: 1.5rem;
+::ng-deep .custom-pagination {
   display: flex;
   justify-content: center;
-}
-
-.pagination-controls {
-  display: flex;
   align-items: center;
   gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-.pagination-button {
+::ng-deep .custom-pagination button {
   padding: 0.5rem 1rem;
   background: white;
   border: 1px solid #d1d5db;
@@ -790,47 +848,72 @@ background-color: pink;
   transition: all 0.2s;
 }
 
-.pagination-button:hover:not([disabled]) {
+::ng-deep .custom-pagination button:hover:not([disabled]) {
   background: #f3f4f6;
   border-color: #9ca3af;
 }
 
-.pagination-button[disabled] {
+::ng-deep .custom-pagination button[disabled] {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.pagination-info {
+::ng-deep .custom-pagination span {
   font-size: 0.875rem;
   color: #6b7280;
-  margin-top: 0.3rem;
-}
-.table-row.even {
-  background-color: #f9f9f9;
 }
 
-.table-row.odd {
-  background-color: #ffffff;
-}
-
-.pagination-container {
-  display: flex;
+::ng-deep .icon-box {
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.pagination-button {
-  margin: 0 10px;
-  padding: 5px 15px;
+::ng-deep .icon-box mat-icon {
+  font-size: 20px;
+  color: #05142c;
 }
 
-.pagination-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+::ng-deep .icon-box:hover {
+  background-color: #e9f2ff;
+  box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
 }
 
+::ng-deep input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
 
-
-
-
-
+/* responsive adjust */
+@media (max-width: 768px) {
+  ::ng-deep .datatable-container {
+    margin: 1rem 0;
+  }
+  
+  ::ng-deep .datatable-body-cell {
+    padding: 0.4rem 0.75rem;
+  }
+  
+  ::ng-deep .datatable-header-cell {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  ::ng-deep .datatable-body-cell:nth-child(3) {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+::ng-deep .sortable[_nghost-ng-c1322900355] .datatable-header-cell-wrapper[_ngcontent-ng-c1322900355] {
+  cursor: none;
+  margin-left: 1rem;
+  margin-top: 1rem;
+}
