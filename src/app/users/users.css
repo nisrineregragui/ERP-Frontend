@@ -20,10 +20,7 @@
   margin-top: 1.3rem;
   margin-left: 1rem;
 }
-::ng-deep .datatable-body {
-  overflow: visible !important;
-  display: table-row-group;
-}
+
 ::ng-deep .datatable-row-wrapper {
   min-height: 64px;
   display: table-row;
