@@ -14,15 +14,15 @@ export interface Poste {
 export interface User {
   id: number;
   nom: string;
-  prénom: string;
+  prénom?: string;
   email: string;
-  cin: string;
+  cin?: string;
   motDePass: string;
-  dateDembauche: string;      
-  dateDeNaissance: string;    
-  firstLogIn: boolean;
-  poste: Poste;
-  role: Role;
+  dateDembauche?: string;      
+  dateDeNaissance?: string;    
+  firstLogIn?: boolean;
+  poste?: Poste;
+  role?: Role;
 }
 export interface DemandeSupport {
   id: number;
