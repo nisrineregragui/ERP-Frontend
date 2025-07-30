@@ -5,7 +5,7 @@ import { Charge } from './charge';
 describe('Charge', () => {
   let component: Charge;
   let fixture: ComponentFixture<Charge>;
-
+})
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Charge]
@@ -19,4 +19,4 @@ describe('Charge', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
-    
+  })

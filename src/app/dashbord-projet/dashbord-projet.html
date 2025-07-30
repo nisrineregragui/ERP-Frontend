@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard des Projets</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Optional: TailwindCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+  <!-- ngx-datatable styles -->
+  <link rel="stylesheet" href="https://unpkg.com/@swimlane/ngx-datatable@20.0.0/release/index.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@swimlane/ngx-datatable@20.0.0/themes/bootstrap.css" />
+
+  <style>
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .status-badge.pending {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-badge.approved {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-badge.rejected {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-badge.in-progress {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container mt-4">
+  <h2 class="text-2xl font-bold mb-4 text-gray-800">Tableau de bord des projets</h2>
+
+  <!-- Filtres -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <button class="btn btn-outline-dark rounded-pill px-4" (click)="changerFiltre('Tous')">Tous</button>
+    <button class="btn btn-outline-warning rounded-pill px-4" (click)="changerFiltre('En attente')">En attente</button>
+    <button class="btn btn-outline-info rounded-pill px-4" (click)="changerFiltre('En cours')">En cours</button>
+    <button class="btn btn-outline-success rounded-pill px-4" (click)="changerFiltre('Terminé')">Terminé</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4" (click)="changerFiltre('Annulé')">Annulé</button>
+  </div>
+
+  <!-- Tableau des projets -->
+  <ngx-datatable
+    class="bootstrap shadow-sm rounded"
+    [rows]="projetsFiltres"
+    [columnMode]="'force'"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="'auto'"
+    [limit]="10"
+    [scrollbarH]="true"
+  >
+    <ngx-datatable-column name="Titre" prop="titule"></ngx-datatable-column>
+    <ngx-datatable-column name="Date Début" prop="dateD"></ngx-datatable-column>
+    <ngx-datatable-column name="Date Fin" prop="dateF"></ngx-datatable-column>
+    <ngx-datatable-column name="Statut">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span class="status-badge"
+              [ngClass]="{
+                'pending': row.statut === 'En attente',
+                'in-progress': row.statut === 'En cours',
+                'approved': row.statut === 'Terminé',
+                'rejected': row.statut === 'Annulé'
+              }">
+          {{ row.statut }}
+        </span>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+
+  <!-- Message si vide -->
+  <div *ngIf="projetsFiltres.length === 0" class="text-muted mt-3">
+    Aucun projet trouvé pour ce filtre.
+  </div>
+
+  <!-- Graphique burndown -->
+  <div class="mt-5">
+    <h4 class="mb-3 text-gray-700">Burndown chart des projets</h4>
+    <canvas baseChart
+      [data]="barChartData"
+      [options]="barChartOptions"
+      [type]="barChartType">
+    </canvas>
+  </div>
+</div>
+
+</body>
+</html>

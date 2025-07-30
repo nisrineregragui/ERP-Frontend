@@ -26,4 +26,9 @@ export class ProjetService {
   deleteProjet(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+  getProjetsParStatut(statut: string): Observable<Projet[]> {
+  return this.getProjets().pipe(
+  //Map(projets => projets.filter(p => p.statut?.toLowerCase() === statut.toLowerCase()))
+  );
+}
 }
