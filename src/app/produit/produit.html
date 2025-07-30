@@ -68,39 +68,33 @@
 
     <hr class="my-5" />
 
-    <h4 class="text-primary mb-3">Liste des produits</h4>
-    <div class="table-responsive">
-      <table class="table table-bordered table-hover align-middle text-center">
-        <thead class="table-light">
-          <tr>
-            <th>Titule</th>
-            <th>Description</th>
-            <th>Prix</th>
-            <th>Date ajout</th>
-            <th>Date début</th>
-            <th>Date fin</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let p of produits">
-            <td>{{ p.titule }}</td>
-            <td>{{ p.description }}</td>
-            <td>{{ p.prix }}</td>
-            <td>{{ p.date_ajout }}</td>
-            <td>{{ p.dated }}</td>
-            <td>{{ p.datef }}</td>
-            <td>
-              <button class="btn btn-sm btn-outline-primary" (click)="editProduit(p)">
-                <i class="bi bi-pencil-fill"></i>
-              </button>
-              <button class="btn btn-sm btn-outline-danger" (click)="deleteProduit(p.id!)">
-                <i class="bi bi-trash-fill"></i>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <h4 class="text-primary mb-3 mt-5">Liste des produits</h4>
+<ngx-datatable
+  class="bootstrap"
+  [rows]="produits"
+  [columnMode]="'force'"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="'auto'"
+  [limit]="10"
+>
+  <ngx-datatable-column name="Titule" prop="titule"></ngx-datatable-column>
+  <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
+  <ngx-datatable-column name="Prix" prop="prix"></ngx-datatable-column>
+  <ngx-datatable-column name="Date ajout" prop="date_ajout"></ngx-datatable-column>
+  <ngx-datatable-column name="Date début" prop="dated"></ngx-datatable-column>
+  <ngx-datatable-column name="Date fin" prop="datef"></ngx-datatable-column>
+  <ngx-datatable-column name="Actions">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <button class="" (click)="editProduit(row)">
+        <i class="bi bi-pencil-fill"></i>
+      </button>
+      <button class="" (click)="deleteProduit(row.id)">
+        <i class="bi bi-trash-fill"></i>
+      </button>
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable>
+
   </div>
 </body>

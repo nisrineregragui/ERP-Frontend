@@ -4,10 +4,10 @@ import { ProduitService } from '../services/produit';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 @Component({
   selector: 'app-produit',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, NgxDatatableModule],
   templateUrl: './produit.html',
   styleUrl: './produit.css'
 })
