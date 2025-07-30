@@ -1,58 +1,32 @@
-:host {
-  display: block;
-  padding: 32px;
-  background-color: #f5f7fa;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.dashboard-wrapper {
-  max-width: 1400px;
-  margin: auto;
+.dashboard-container {
+  padding: 20px;
 }
 
 .dashboard-header {
+  margin-bottom: 20px;
+}
+
+.dashboard-stats {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-}
-
-.dashboard-header h1 {
-  font-size: 32px;
-  font-weight: 600;
-  color: #1a237e;
-}
-
-.role-filter {
-  width: 250px;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .dashboard-card {
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-  background-color: white;
-}
-
-.stats-card h2 {
-  font-size: 48px;
-  color: #1976d2;
-  text-align: center;
-  margin-top: 16px;
+  flex: 1;
+  min-width: 250px;
 }
 
 .chart {
+  height: 300px;
   width: 100%;
-  height: 360px;
 }
 
-.mat-card-title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #0d47a1;
+.employee-list {
+  margin-top: 20px;
+}
+
+mat-icon {
+  vertical-align: middle;
 }

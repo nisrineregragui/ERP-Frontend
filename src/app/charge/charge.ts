@@ -88,6 +88,7 @@ export class ChargeComponent implements OnInit {
           error: (err) => console.error('Erreur lors de l\'ajout :', err)
         });
     }
+    this.loadCharges();
   }
 
   onEdit(charge: Charge): void {
@@ -97,7 +98,8 @@ export class ChargeComponent implements OnInit {
       montant: charge.montant,
       typeChargeId: charge.typeCharge.id
     });
-    this.selectedFile = null; // Facultatif : l'utilisateur peut laisser le fichier vide
+    this.selectedFile = null; 
+    this.loadCharges();
   }
 
   onDelete(id: number): void {
@@ -105,6 +107,7 @@ export class ChargeComponent implements OnInit {
       next: () => this.loadCharges(),
       error: (err) => console.error('Erreur suppression :', err)
     });
+    this.loadCharges();
   }
 
   cancelEdit(): void {

@@ -1,18 +1,17 @@
+<head>
+<link href="https://cdn.jsdelivr.net/npm/@angular/material@15.2.0/prebuilt-themes/indigo-pink.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
 <div class="dashboard-container">
   <div class="dashboard-header">
-    <h1>Dashboard Utilisateurs</h1>
+    <h1>Dashboard Employés</h1>
   </div>
-
-  <div class="dashboard-stats">
-    <mat-card class="dashboard-card">
-      <mat-card-header>
-        <mat-card-title>Nombre de personnel</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
+        <mat-card-header>
+        <mat-card-title>Nombre Total d'Employés: </mat-card-title>
         <h2>{{ nombrePersonnel }}</h2>
-      </mat-card-content>
-    </mat-card>
-
+      </mat-card-header>
+  <div class="dashboard-stats">
     <mat-card class="dashboard-card">
       <mat-card-header>
         <mat-card-title>Répartition des postes</mat-card-title>
@@ -22,4 +21,8 @@
       </mat-card-content>
     </mat-card>
   </div>
+      <mat-card-header>
+        <mat-card-title>Les employés qui n'ont pas encore Connectés: </mat-card-title>
+        <h2>{{ usersFirstLogin }}</h2>
+      </mat-card-header>
 </div>

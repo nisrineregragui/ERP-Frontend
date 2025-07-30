@@ -98,77 +98,67 @@
     </div>
     
     <div class="table-container" *ngIf="!loadingVacances">
-      <table class="data-table">
-        <thead class="table-header">
-          <tr>
-            <th>Employé</th>
-            <th>
-              <div class="header-with-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
-                </svg>
-                Date début
-              </div>
-            </th>
-            <th>
-              <div class="header-with-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
-                </svg>
-                Date fin
-              </div>
-            </th>
-            <th>Commentaire</th>
-            <th>Justification RH</th>
-            <th>Statut</th>
-            <th *ngIf="role === 'RH'">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let demande of filteredDemandes | slice:(currentPage-1)*itemsPerPage:currentPage*itemsPerPage; let i = index"
-          class="table-row"
-          [class.even]="i % 2 === 0"
-          [class.odd]="i % 2 !== 0">
-          
-          <td class="table-cell">
-            <div class="employee-info">
-              <span class="employee-name">{{ demande.user.nom }}</span>
-            </div>
-          </td>
-          <td class="table-cell">
-            <span class="date-pill">{{ demande.dateD | date: 'dd/MM/yyyy' }}</span>
-          </td>
-          <td class="table-cell">
-            <span class="date-pill">{{ demande.dateF | date: 'dd/MM/yyyy' }}</span>
-          </td>
-          <td class="table-cell reason-text">{{ demande.raisonE }}</td>
-          <td class="table-cell reason-text">{{ demande.raisonRH }}</td>
-          <td class="table-cell">
-            <span class="status-badge" [ngClass]="{
-              'pending': demande.status === 'En attente',
-              'approved': demande.status === 'Approuvé',
-              'rejected': demande.status === 'Refusé'
+      <ngx-datatable
+      class="bootstrap"
+      [rows]="filteredDemandes"
+      [columns]="columns"
+      [columnMode]="'force'"
+      [headerHeight]="60"
+      [footerHeight]="50"
+      [rowHeight]="'auto'"
+      [limit]="itemsPerPage"
+      [count]="filteredDemandes.length"
+      [offset]="currentPage - 1"
+      (page)="onPage($event)"
+      >
+      <ngx-datatable-column name="Employé" prop="user.nom">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span class="employee-name">{{ row.user.nom }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Date début">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span class="date-pill">{{ row.dateD | date: 'dd/MM/yyyy' }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Date fin">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span class="date-pill">{{ row.dateF | date: 'dd/MM/yyyy' }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Commentaire" prop="raisonE"></ngx-datatable-column>
+      <ngx-datatable-column name="Justification RH" prop="raisonRH"></ngx-datatable-column>
+      
+      <ngx-datatable-column name="Statut">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span class="status-badge"
+          [ngClass]="{
+              'pending': row.status === 'En attente',
+              'approved': row.status === 'Approuvé',
+              'rejected': row.status === 'Refusé'
             }">
-            {{ getStatusText(demande.status) }}
-          </span>
-        </td>
-        <td class="table-cell center" *ngIf="role === 'RH'">
-          <div class="action-buttons" *ngIf="demande.status === 'En attente'">
-            <button type="button" class="approve-button" (click)="approveDemande(demande.id)">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-            </button>
-            <button type="button" class="reject-button" (click)="rejectDemande(demande.id)">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
-            </button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          {{ getStatusText(row.status) }}
+        </span>
+      </ng-template>
+    </ngx-datatable-column>
+    
+    <ngx-datatable-column *ngIf="role === 'RH'" name="Actions">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <div class="action-buttons" *ngIf="row.status === 'En attente'">
+          <button type="button" class="approve-button" (click)="approveDemande(row.id)">
+            <mat-icon>check</mat-icon>
+          </button>
+          <button type="button" class="reject-button" (click)="rejectDemande(row.id)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+  
 </div>
 
 <!-- Empty State -->
@@ -316,6 +306,77 @@ Next
     </tr>
   </tbody>
 </table>
+<!-- JourOFF with ngx but no need but in case-->
+<!--<ngx-datatable   
+  class="material striped ngx-datatable"
+  [rows]="daysOff"
+  [columns]="[]"
+  [headerHeight]="56"
+  [rowHeight]="'auto'"
+  [columnMode]="'force'"
+  [loadingIndicator]="loading"
+  [reorderable]="false"
+  [limit]="10"
+>
+  <ngx-datatable-column name="Date">
+    <ng-template ngx-datatable-header-template>
+      <div class="header-with-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+        </svg>
+        Date
+      </div>
+    </ng-template>
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <div class="cell-with-icon">
+        <div class="cell-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div class="date-container">
+          <span class="day-name">{{ row.dayName }}</span>
+          <span class="cell-text date-pill">{{ row.Date | date: ' dd MMMM y':'':'fr' }}</span>
+        </div>
+      </div>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Durée">
+    <ng-template ngx-datatable-header-template>
+      <div class="header-with-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Durée
+      </div>
+    </ng-template>
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <span class="duration-badge" *ngIf="row.type === 'W'">{{ row.Duration }}</span>
+      <span class="duration-badge" *ngIf="row.type === 'D'">3</span>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Libelle">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <span class="reason-text">{{ row.Reason }}</span>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column *ngIf="role === 'RH'" name="Actions" [canAutoResize]="false" [sortable]="false">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <ng-container *ngIf="row.type === 'D'">
+        <button type="button" class="edit-button" (click)="openEditDialog(row)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+        </button>
+      </ng-container>
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable> -->
+
 </div>
 
 <!-- Empty State -->

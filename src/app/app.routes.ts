@@ -17,8 +17,9 @@ import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-
 import { Dashboard } from './dashboard/dashboard';
 import { DashbordProjet } from './dashbord-projet/dashbord-projet';
 import { ProfileComponent } from './profile/profile';
-
-
+import { DemandeSupportEmpComponent } from './demande-support-emp/demande-support-emp';
+import { DemandeSupportTech } from './demande-support-tech/demande-support-tech';
+import { DemandeSupportRh } from './demande-support-rh/demande-support-rh';
 
 export const routes: Routes = [
   { 
@@ -52,9 +53,9 @@ export const routes: Routes = [
       {path: 'dashproject', component: DashbordProjet},
       {path: 'dashboardFinancier',
       loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)},
-      
-
-
+      {path: 'demande-support', component: DemandeSupportEmpComponent},
+      {path: 'demandes', component: DemandeSupportTech},
+      {path: 'demandeHistorique', component: DemandeSupportRh}
     ]
   },
   

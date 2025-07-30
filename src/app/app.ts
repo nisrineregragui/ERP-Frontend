@@ -22,11 +22,12 @@ import { GConge } from './g-conge/g-conge';
 import { ChargeComponent } from './charge/charge';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { Dashboard } from './dashboard/dashboard';
-
+import { DemandeSupportTech } from './demande-support-tech/demande-support-tech';
+import { DemandeSupportRh } from './demande-support-rh/demande-support-rh';
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatSelectModule,MatNativeDateModule,GConge],
+  imports: [DemandeSupportRh,DemandeSupportTech, RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatSelectModule,MatNativeDateModule,GConge],
 
 
   templateUrl: './app.html',
