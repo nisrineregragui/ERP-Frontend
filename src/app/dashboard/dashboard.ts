@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../services/user.service';
-import { NgxEchartsModule, provideEchartsCore  } from 'ngx-echarts';
+import { NgxEchartsModule, provideEchartsCore } from 'ngx-echarts';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,62 +12,74 @@ import { MatTableModule } from '@angular/material/table';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, NgxEchartsModule,NgxEchartsModule,MatButtonModule, MatCardModule, MatIconModule, MatSelectModule, 
-    MatFormFieldModule, MatTableModule, CommonModule],
+  imports: [
+    CommonModule,
+    NgxEchartsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatTableModule,
+  ],
   providers: [
-    provideEchartsCore ({
-      echarts: () => import('echarts') 
-    })
+    provideEchartsCore({
+      echarts: () => import('echarts'),
+    }),
   ],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css'
+  styleUrls: ['./dashboard.css'],
 })
 export class Dashboard implements OnInit {
   users: any[] = [];
   filteredUsers: any[] = [];
 
-  selectedRole: string = 'ALL';
-
   nombrePersonnel: number = 0;
   posteCounts: { [poste: string]: number } = {};
   echartsOptions: any = {};
+  newUsersThisMonth: number = 0;
+  usersFirstLogin: number = 0;
+  displayedColumns: string[] = ['nom', 'poste', 'email'];
 
   constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    this.userService.getUsers().subscribe(users => {
-      this.users = users;
-      this.filteredUsers = users;
+    this.userService.getUsers().subscribe((users) => {
+      this.users = users.map((u: any) => ({
+        ...u,
+        prenom: u['prénom'],
+      }));
+      this.filteredUsers = [...this.users];
       this.updateStats();
     });
-  }
-
-  onRoleFilterChange(role: string): void {
-    this.selectedRole = role;
-    this.filteredUsers = this.selectedRole === 'ALL'
-      ? this.users
-      : this.users.filter(u => u.role?.typeRole === role);
-    this.updateStats();
   }
 
   updateStats(): void {
     this.nombrePersonnel = this.filteredUsers.length;
 
-    // calcul par poste
     this.posteCounts = {};
-    this.filteredUsers.forEach(user => {
+    this.filteredUsers.forEach((user) => {
       const poste = user.poste?.poste || 'Inconnu';
       this.posteCounts[poste] = (this.posteCounts[poste] || 0) + 1;
     });
 
-    // configuration graphique
+    const today = new Date();
+    this.newUsersThisMonth = this.filteredUsers.filter((user) => {
+      const hireDate = new Date(user.dateDembauche);
+      return hireDate.getMonth() === today.getMonth() && hireDate.getFullYear() === today.getFullYear();
+    }).length;
+
+    this.usersFirstLogin = this.filteredUsers.filter(
+      (user) => user.firstLogIn === false
+    ).length;
+
     this.echartsOptions = {
       title: {
         text: 'Utilisateurs par poste',
         left: 'center',
       },
       tooltip: {
-        trigger: 'item'
+        trigger: 'item',
       },
       legend: {
         bottom: 'bottom',
@@ -77,7 +89,7 @@ export class Dashboard implements OnInit {
           name: 'Postes',
           type: 'pie',
           radius: '50%',
-          data: Object.keys(this.posteCounts).map(key => ({
+          data: Object.keys(this.posteCounts).map((key) => ({
             name: key,
             value: this.posteCounts[key],
           })),
@@ -86,15 +98,10 @@ export class Dashboard implements OnInit {
               shadowBlur: 10,
               shadowOffsetX: 0,
               shadowColor: 'rgba(0, 0, 0, 0.5)',
-            }
-          }
-        }
-      ]
+            },
+          },
+        },
+      ],
     };
   }
-  handleRoleChange(event: Event): void {
-  const select = event.target as HTMLSelectElement;
-  this.onRoleFilterChange(select.value);
-  }
-
 }

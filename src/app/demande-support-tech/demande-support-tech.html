@@ -1,0 +1,29 @@
+<ngx-datatable
+  class="bootstrap"
+  [rows]="demandes"
+  [columns]="[]"
+  [columnMode]="'force'"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="'auto'">
+  
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+  <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
+  <ngx-datatable-column name="Statut" prop="statut"></ngx-datatable-column>
+  <ngx-datatable-column name="Technicien">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{ row.technicien?.nom ?? 'Non affectée' }}
+    </ng-template>
+  </ngx-datatable-column>
+  <ngx-datatable-column name="Action">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <button
+        class="btn btn-success btn-sm"
+        [disabled]="isAccepterDisabled(row)"
+        (click)="accepter(row)">
+        Accepter
+      </button>
+    </ng-template>
+  </ngx-datatable-column>
+
+</ngx-datatable>
