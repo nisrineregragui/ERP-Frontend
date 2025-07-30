@@ -26,7 +26,7 @@ export interface User {
 }
 export interface DemandeSupport {
   id: number;
-  numDemande: string;
+  refDemandeInitiale: number;
   description: string;
   dateDemande: string;           
   dateAffectation: string | null;
@@ -75,5 +75,9 @@ createDemande(demande: Partial<DemandeSupport>): Observable<DemandeSupport> {
   accepterDemande(id: number, technicienId: number): Observable<string> {
     return this.http.put(`${this.baseURL}/${id}/accepter?technicienId=${technicienId}`, {}, { responseType: 'text' });
   }
+
+  setSatisfaction(satisfaction: number, id: number): Observable<DemandeSupport> {
+  return this.http.put<DemandeSupport>(`${this.baseURL}/${id}/satisfaction`, satisfaction);
+}
 
 }
