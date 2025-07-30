@@ -64,4 +64,16 @@ createDemande(demande: Partial<DemandeSupport>): Observable<DemandeSupport> {
     return this.http.post<DemandeSupport>(`${this.baseURL}/relancer/${id}`, null);
   }
 
+  getAll(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseURL}`);
+  }
+
+  getAllRh(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseURL}/all`);
+  }
+
+  accepterDemande(id: number, technicienId: number): Observable<string> {
+    return this.http.put(`${this.baseURL}/${id}/accepter?technicienId=${technicienId}`, {}, { responseType: 'text' });
+  }
+
 }

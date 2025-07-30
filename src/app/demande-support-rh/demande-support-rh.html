@@ -1,0 +1,24 @@
+<ngx-datatable
+  class="material"
+  [rows]="demandes"
+  [columnMode]="'force'"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="'auto'"
+  [groupRowsBy]="'groupBy'"
+  [groupExpansionDefault]="true"
+>
+  <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
+  <ngx-datatable-column name="Statut" prop="statut"></ngx-datatable-column>
+  <ngx-datatable-column name="Date Demande">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{ row.dateDemande | date:'short' }}
+    </ng-template>
+  </ngx-datatable-column>
+  <ngx-datatable-column name="Feedback" prop="feedback"></ngx-datatable-column>
+  <ngx-datatable-column name="Technicien">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      {{ row.technicien?.nom || '—' }}
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable>
