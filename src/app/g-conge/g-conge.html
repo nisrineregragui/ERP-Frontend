@@ -6,31 +6,49 @@
 </head>
 
 <body>
-  <div class="container mt-4">
+   <div class="container mt-4">
     <h3 class="mb-3">Gestion des Congés</h3>
     <form [formGroup]="formConge" (ngSubmit)="ajouterConge()" class="mb-4 border p-3 rounded bg-light">
       <div class="row g-3">
         <div class="col-md-4">
           <label for="dateD">Date Début</label>
-          <input type="date" class="form-control" formControlName="dateD" />
+          <input type="date" class="form-control" formControlName="dateD"
+                 [class.is-invalid]="formConge.get('dateD')?.invalid && formConge.get('dateD')?.touched" />
+          <div *ngIf="formConge.get('dateD')?.invalid && formConge.get('dateD')?.touched" class="error-message">
+            <div *ngIf="formConge.get('dateD')?.errors?.['required']">La date de début est requise</div>
+            <div *ngIf="formConge.get('dateD')?.errors?.['pastDate']">La date ne peut pas être dans le passé</div>
+          </div>
         </div>
         <div class="col-md-4">
           <label for="dateF">Date Fin</label>
-          <input type="date" class="form-control" formControlName="dateF" />
+          <input type="date" class="form-control" formControlName="dateF"
+                 [class.is-invalid]="formConge.get('dateF')?.invalid && formConge.get('dateF')?.touched" />
+          <div *ngIf="formConge.get('dateF')?.invalid && formConge.get('dateF')?.touched" class="error-message">
+            <div *ngIf="formConge.get('dateF')?.errors?.['required']">La date de fin est requise</div>
+            <div *ngIf="formConge.get('dateF')?.errors?.['pastDate']">La date ne peut pas être dans le passé</div>
+          </div>
         </div>
         <div class="col-md-8">
           <label for="raisonE">Raison</label>
-          <textarea class="form-control" formControlName="raisonE" rows="2"></textarea>
+          <textarea class="form-control" formControlName="raisonE" rows="2"
+                    [class.is-invalid]="formConge.get('raisonE')?.invalid && formConge.get('raisonE')?.touched"></textarea>
+          <div *ngIf="formConge.get('raisonE')?.invalid && formConge.get('raisonE')?.touched" class="error-message">
+            <div *ngIf="formConge.get('raisonE')?.errors?.['required']">La raison est requise</div>
+            
+          </div>
         </div>
+      </div>
+      <div *ngIf="formConge.errors?.['dateRange'] && (formConge.get('dateD')?.touched || formConge.get('dateF')?.touched)" 
+           class="alert alert-danger mt-3">
+        La date de fin doit être après la date de début
       </div>
 
       <div class="mt-3">
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary" >
           Ajouter Congé
         </button>
       </div>
     </form>
-
     <div class="mb-3 row align-items-center">
   <label class="col-sm-2 col-form-label fw-bold">🔍 Rechercher :</label>
   <div class="col-sm-10">

@@ -7,7 +7,7 @@
     <div class="user-role-display">
         <span class="role-icon">{{role === 'RH' ? '👔' : '👤'}}</span>
         <div class="role-info">
-            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Pas connecté' }}</span>
+            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Employé' }}</span>
             
             <span class="user-name">{{name}}</span>
         </div>
@@ -35,6 +35,12 @@
                 <button mat-button disableRipple class="sidebar-btn" routerLink="dashboard-emp-conge">
                     <mat-icon>bar_chart</mat-icon>
                     Analyses de mes congés
+                </button>
+            </mat-list-item>
+             <mat-list-item *ngIf="role === 'RH'">
+                <button mat-button disableRipple routerLink="/dashboardFinancier" class="sidebar-btn">
+                    <mat-icon>show_chart</mat-icon>
+                    Finance
                 </button>
             </mat-list-item>
             <mat-list-item *ngIf="role === 'RH'">
@@ -87,12 +93,13 @@
                     Projets
                 </button>
             </mat-list-item>
-            <mat-list-item *ngIf="role === 'EMP'">
-                <button mat-button disableRipple routerLink="/projets" class="sidebar-btn">
-                    <mat-icon>folder</mat-icon>
-                    Projets
+             <mat-list-item *ngIf="role === 'EMP'">
+                <button mat-button disableRipple routerLink="/demande-support" class="sidebar-btn">
+                    <mat-icon>support_agent</mat-icon>
+                    Demande support
                 </button>
             </mat-list-item>
+           
             
         </mat-nav-list>
     </mat-drawer>

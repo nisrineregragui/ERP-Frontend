@@ -32,7 +32,7 @@ export class ProjetRH implements OnInit {
       titule: ['', Validators.required],
       dateD: ['', Validators.required],
       dateF: ['', Validators.required],
-      satut: ['', Validators.required]
+      statut: ['', Validators.required]
     });
   }
 

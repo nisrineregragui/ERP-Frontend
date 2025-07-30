@@ -7,61 +7,105 @@
   
 </head>
 <body>
-  <div class="container mt-4">
-    <h3 class="mb-3">Gestion des employés</h3>
+  
+<div class="container mt-4">
+  <h3 class="mb-3">Gestion des employés</h3>
+  
+  <form [formGroup]="formUser" (ngSubmit)="onSubmit()" class="mb-4 border p-3 rounded bg-light">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label>Nom</label>
+        <input type="text" class="form-control" formControlName="nom" 
+               [class.is-invalid]="formUser.get('nom')?.invalid && formUser.get('nom')?.touched" />
+        <div *ngIf="formUser.get('nom')?.invalid && formUser.get('nom')?.touched" class="error-message">
+          <div *ngIf="formUser.get('nom')?.errors?.['required']">Le nom est requis</div>
+          <div *ngIf="formUser.get('nom')?.errors?.['pattern']">Le nom ne doit contenir que des lettres</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Prénom</label>
+        <input type="text" class="form-control" formControlName="prénom" 
+               [class.is-invalid]="formUser.get('prénom')?.invalid && formUser.get('prénom')?.touched" />
+        <div *ngIf="formUser.get('prénom')?.invalid && formUser.get('prénom')?.touched" class="error-message">
+          <div *ngIf="formUser.get('prénom')?.errors?.['required']">Le prénom est requis</div>
+          <div *ngIf="formUser.get('prénom')?.errors?.['pattern']">Le prénom ne doit contenir que des lettres</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Email</label>
+        <input type="email" class="form-control" formControlName="email" 
+               [class.is-invalid]="formUser.get('email')?.invalid && formUser.get('email')?.touched" />
+        <div *ngIf="formUser.get('email')?.invalid && formUser.get('email')?.touched" class="error-message">
+          <div *ngIf="formUser.get('email')?.errors?.['required']">L'email est requis</div>
+          <div *ngIf="formUser.get('email')?.errors?.['email']">Veuillez entrer un email valide</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Mot de passe</label>
+        <input type="password" class="form-control" formControlName="motDePass" 
+               [class.is-invalid]="formUser.get('motDePass')?.invalid && formUser.get('motDePass')?.touched" />
+        <div *ngIf="formUser.get('motDePass')?.invalid && formUser.get('motDePass')?.touched" class="error-message">
+          <div *ngIf="formUser.get('motDePass')?.errors?.['required']">Le mot de passe est requis</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Date d'embauche</label>
+        <input type="date" class="form-control" formControlName="dateDembauche" 
+               [class.is-invalid]="formUser.get('dateDembauche')?.invalid && formUser.get('dateDembauche')?.touched" />
+        <div *ngIf="formUser.get('dateDembauche')?.invalid && formUser.get('dateDembauche')?.touched" class="error-message">
+          <div *ngIf="formUser.get('dateDembauche')?.errors?.['required']">La date d'embauche est requise</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Date de naissance</label>
+        <input type="date" class="form-control" formControlName="dateDeNaissance" 
+               [class.is-invalid]="formUser.get('dateDeNaissance')?.invalid && formUser.get('dateDeNaissance')?.touched" />
+        <div *ngIf="formUser.get('dateDeNaissance')?.invalid && formUser.get('dateDeNaissance')?.touched" class="error-message">
+          <div *ngIf="formUser.get('dateDeNaissance')?.errors?.['required']">La date de naissance est requise</div>
+          <div *ngIf="formUser.get('dateDeNaissance')?.errors?.['underAge']">L'employé doit avoir au moins 18 ans</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Rôle</label>
+        <select class="form-control" formControlName="role" 
+                [class.is-invalid]="formUser.get('role')?.invalid && formUser.get('role')?.touched">
+          <option value="">Sélectionner un rôle</option>
+          <option *ngFor="let r of roles" [value]="r.id">{{ r.typeRole }}</option>
+        </select>
+        <div *ngIf="formUser.get('role')?.invalid && formUser.get('role')?.touched" class="error-message">
+          <div *ngIf="formUser.get('role')?.errors?.['required']">Le rôle est requis</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>Poste</label>
+        <select class="form-control" formControlName="poste" 
+                [class.is-invalid]="formUser.get('poste')?.invalid && formUser.get('poste')?.touched">
+          <option value="">Sélectionner un poste</option>
+          <option *ngFor="let p of postes" [value]="p.id">{{ p.poste }}</option>
+        </select>
+        <div *ngIf="formUser.get('poste')?.invalid && formUser.get('poste')?.touched" class="error-message">
+          <div *ngIf="formUser.get('poste')?.errors?.['required']">Le poste est requis</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label>CIN</label>
+        <input type="text" class="form-control" formControlName="cin" 
+               [class.is-invalid]="formUser.get('cin')?.invalid && formUser.get('cin')?.touched" />
+        <div *ngIf="formUser.get('cin')?.invalid && formUser.get('cin')?.touched" class="error-message">
+          <div *ngIf="formUser.get('cin')?.errors?.['required']">Le CIN est requis</div>
+          <div *ngIf="formUser.get('cin')?.errors?.['pattern']">Le CIN doit contenir uniquement des lettres et chiffres</div>
+        </div>
+      </div>
+    </div>
     
-    <form [formGroup]="formUser" (ngSubmit)="onSubmit()" class="mb-4 border p-3 rounded bg-light">
-      <div class="row g-3">
-        <div class="col-md-4">
-          <label>Nom</label>
-          <input type="text" class="form-control" formControlName="nom" />
-        </div>
-        <div class="col-md-4">
-          <label>Prénom</label>
-          <input type="text" class="form-control" formControlName="prénom" />
-        </div>
-        <div class="col-md-4">
-          <label>Email</label>
-          <input type="email" class="form-control" formControlName="email" />
-        </div>
-        <div class="col-md-4">
-          <label>Mot de passe</label>
-          <input type="password" class="form-control" formControlName="motDePass" />
-        </div>
-        <div class="col-md-4">
-          <label>Date d'embauche</label>
-          <input type="date" class="form-control" formControlName="dateDembauche" />
-        </div>
-        <div class="col-md-4">
-          <label>Date de naissance</label>
-          <input type="date" class="form-control" formControlName="dateDeNaissance" />
-        </div>
-        <div class="col-md-4">
-          <label>Rôle</label>
-          <select class="form-control" formControlName="role">
-            <option *ngFor="let r of roles" [value]="r.id">{{ r.typeRole }}</option>
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label>Poste</label>
-          <select class="form-control" formControlName="poste">
-            <option *ngFor="let p of postes" [value]="p.id">{{ p.poste }}</option>
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label>CIN</label>
-          <input type="text" class="form-control" formControlName="cin" />
-        </div>
-      </div>
+    <div class="mt-3">
+      <button type="submit" class="btn btn-primary me-2">
+        {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
       
-      <div class="mt-3">
-        <button type="submit" class="btn btn-primary me-2">
-          {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
-        </button>
-        
-        <button *ngIf="isEdit" type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
-      </div>
-    </form>
+      <button *ngIf="isEdit" type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+    </div>
+  </form>
     <div class="row align-items-center mb-3">
       <label class="col-auto fw-bold">Rechercher :</label>
       <div class="col">
