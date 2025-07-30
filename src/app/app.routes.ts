@@ -16,6 +16,7 @@ import { ProduitComponant } from './produit/produit';
 import { DashboardEmpCongeComponent } from './dashboard-emp-conge/dashboard-emp-conge';
 import { Dashboard } from './dashboard/dashboard';
 import { ProfileComponent } from './profile/profile';
+import { DemandeSupportEmpComponent } from './demande-support-emp/demande-support-emp';
 
 
 
@@ -50,7 +51,7 @@ export const routes: Routes = [
       {path: 'dash', component: Dashboard},
       {path: 'dashboardFinancier',
       loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)},
-      
+      {path: 'demande-support', component: DemandeSupportEmpComponent},
 
 
     ]

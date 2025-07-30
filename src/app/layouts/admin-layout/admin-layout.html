@@ -7,7 +7,7 @@
     <div class="user-role-display">
         <span class="role-icon">{{role === 'RH' ? '👔' : '👤'}}</span>
         <div class="role-info">
-            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Pas connecté' }}</span>
+            <span class="role-title">{{ role === 'RH' ? 'Responsable RH' : 'Employé' }}</span>
             
             <span class="user-name">{{name}}</span>
         </div>
@@ -91,6 +91,12 @@
                 <button mat-button disableRipple routerLink="/projectsR" class="sidebar-btn">
                     <mat-icon>archive</mat-icon>
                     Projets
+                </button>
+            </mat-list-item>
+             <mat-list-item *ngIf="role === 'EMP'">
+                <button mat-button disableRipple routerLink="/demande-support" class="sidebar-btn">
+                    <mat-icon>support_agent</mat-icon>
+                    Demande support
                 </button>
             </mat-list-item>
            
