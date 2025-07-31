@@ -14,6 +14,12 @@
     </div>
   </div>
 </div>
+<div class="create-button-container">
+  <button class="btn-create" (click)="openCreateForm()">
+    <mat-icon>add_circle</mat-icon>
+    Nouvelle Demande
+  </button>
+</div>
 <!-- Filter & Search Section -->
 <div class="filter-section">
   <div class="filter-container">
@@ -21,25 +27,22 @@
     <select id="status-select" [(ngModel)]="selectedStatus" (change)="filterDemandes()" class="filter-select">
       <option value="all">Tous</option>
       <option value="En attente">En attente</option>
-      <option value="En cours">En cours</option>
+      <option value="AFFECTEE">En cours</option>
       <option value="Terminée">Terminée</option>
+      <option value="Relancée">Relancée</option>
     </select>
     <input
-      type="text"
-      class="filter-input"
-      placeholder="Rechercher par numéro ou description..."
-      [(ngModel)]="searchQuery"
-      (input)="filterDemandes()"
+    type="text"
+    class="filter-input"
+    placeholder="Rechercher par description..."
+    [(ngModel)]="searchQuery"
+    (input)="filterDemandes()"
     />
     <button type="button" class="reset-button" (click)="resetFilters()">
       Réinitialiser
     </button>
   </div>
 </div>
-
-
-
-
 
 
 <div class="main-container">
@@ -56,128 +59,132 @@
     [offset]="currentPage - 1"
     (page)="onPage($event)"
     [count]="demandeSupport?.length || 0"
->
-      
-      <ngx-datatable-column name="Numéro" prop="refDemandeInitiale">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span class="num-demande">DEM-{{ row.refDemandeInitiale }}</span>
-        </ng-template>
-      </ngx-datatable-column>
-      
-      <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
-      
-      <ngx-datatable-column name="Date Demande">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span class="date-pill">{{ row.dateDemande | date: 'dd/MM/yyyy' }}</span>
-        </ng-template>
-      </ngx-datatable-column>
-
-      <ngx-datatable-column name="Heure">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span class="date-pill">{{ row.dateDemande | date: 'HH:mm' }}</span>
-        </ng-template>
-      </ngx-datatable-column>
-      <ngx-datatable-column name="Technicien">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span *ngIf="row.technicien; else notAssigned">
-            {{ row.technicien.nom }} 
-          </span>
-          <ng-template #notAssigned>
-            <em>Non assigné</em>
-          </ng-template>
-        </ng-template>
-      </ngx-datatable-column>
-      <ngx-datatable-column name="Date Affectation">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span *ngIf="row.dateAffectation; else noDate">
-            {{ row.dateAffectation | date: 'dd/MM/yyyy HH:mm' }}
-          </span>
-          <ng-template #noDate>
-            <em>—</em>
-          </ng-template>
-        </ng-template>
-      </ngx-datatable-column>
-      <ngx-datatable-column name="Date Confirmation">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span *ngIf="row.dateConfirmation; else notConfirmed">
-            {{ row.dateConfirmation | date: 'dd/MM/yyyy HH:mm' }}
-          </span>
-          <ng-template #notConfirmed>
-            <em>—</em>
-          </ng-template>
-        </ng-template>
-      </ngx-datatable-column>
-      
-      
-      <ngx-datatable-column name="Statut" prop="statut">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <span class="status-badge"
-          [ngClass]="{
-                'pending': row.statut === 'En attente',
-                'inprogress': row.statut === 'En cours',
-                'done': row.statut === 'Terminée'
-              }">
-          {{ row.statut }}
-        </span>
+    >
+    
+    <ngx-datatable-column name="Numéro" prop="refDemandeInitiale">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span class="num-demande">DEM-{{ row.refDemandeInitiale }}</span>
       </ng-template>
     </ngx-datatable-column>
     
-    <ngx-datatable-column name="Feedback">
-  <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
-    <ng-container *ngIf="editingFeedbackIndex === rowIndex; else displayFeedback">
-      <input
+    <ngx-datatable-column name="Description" prop="description"></ngx-datatable-column>
+    
+    <ngx-datatable-column name="Date Demande">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span class="date-pill">{{ row.dateDemande | date: 'dd/MM/yyyy' }}</span>
+      </ng-template>
+    </ngx-datatable-column>
+    
+    <ngx-datatable-column name="Heure">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span class="date-pill">{{ row.dateDemande | date: 'HH:mm' }}</span>
+      </ng-template>
+    </ngx-datatable-column>
+    <ngx-datatable-column name="Date Affectation">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span *ngIf="row.dateAffectation; else noDate">
+          {{ row.dateAffectation | date: 'dd/MM/yyyy HH:mm' }}
+        </span>
+        <ng-template #noDate>
+          <em>—</em>
+        </ng-template>
+      </ng-template>
+    </ngx-datatable-column>
+    <ngx-datatable-column name="Heure">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span *ngIf="row.dateAffectation; else noDate">
+          {{ row.dateAffectation | date: 'HH:mm' }}
+        </span>
+        <ng-template #noDate>
+          <em>—</em>
+        </ng-template>
+      </ng-template>
+    </ngx-datatable-column>
+    
+    
+    
+    <ngx-datatable-column name="Statut" prop="statut">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span class="status-badge"
+        [ngClass]="{
+                'pending': row.statut === 'En attente',
+                'inprogress': row.statut === 'AFFECTEE',
+                'done': row.statut === 'Terminée',
+                'relance': row.statut === 'Relancée'
+              }">
+        {{ row.statut }}
+      </span>
+    </ng-template>
+  </ngx-datatable-column>
+  
+  <ngx-datatable-column name="Technicien">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <span *ngIf="row.technicien; else notAssigned">
+        {{ row.technicien.nom }} 
+      </span>
+      <ng-template #notAssigned>
+        <em>Non assigné</em>
+      </ng-template>
+    </ng-template>
+  </ngx-datatable-column>
+  
+  <ngx-datatable-column name="Feedback">
+    <ng-template let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+      <ng-container *ngIf="editingFeedbackIndex === rowIndex; else displayFeedback">
+        <input
         type="text"
         [(ngModel)]="feedbackInput"
         (blur)="saveFeedback(row.id)"
         (keydown.enter)="saveFeedback(row.id)"
-        placeholder="Entrer votre retour"
+        placeholder="Feedback"
         class="inline-feedback-input"
         autofocus
-      />
-    </ng-container>
-
-    <ng-template #displayFeedback>
-      <span class="editable-feedback" *ngIf="row.statut === 'Terminée'" (click)="editFeedback(row.feedback, rowIndex)">
-        {{ row.feedback || 'Ajouter un feedback' }}
-      </span>
+        />
+      </ng-container>
+      
+      <ng-template #displayFeedback>
+        <span class="editable-feedback" *ngIf="row.statut === 'Terminée'" (click)="editFeedback(row.feedback, rowIndex)">
+          {{ row.feedback || 'Ajouter un feedback' }}
+        </span>
+      </ng-template>
+      
     </ng-template>
-
-  </ng-template>
-</ngx-datatable-column>
-<ngx-datatable-column name="Satisfaction">
-  <ng-template let-row="row" ngx-datatable-cell-template>
-    <button
-      *ngIf="row.satisfaction === null"
-      class="icon-button"
-      (click)="setSatisfaction(1, row.id)"
-      title="Satisfait"
-    >
-      <mat-icon color="primary">thumb_up</mat-icon>
-    </button>
-
-    <button
-      *ngIf="row.satisfaction === null"
-      class="icon-button"
-      (click)="setSatisfaction(0, row.id)"
-      title="Non satisfait"
-    >
-      <mat-icon color="warn">thumb_down</mat-icon>
-    </button>
-
-    <mat-icon *ngIf="row.satisfaction === 1" color="primary">thumb_up</mat-icon>
-    <mat-icon *ngIf="row.satisfaction === 0" color="warn">thumb_down</mat-icon>
-  </ng-template>
-</ngx-datatable-column>
-
+  </ngx-datatable-column>
+  <ngx-datatable-column name="Satisfaction">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <div class="satisfaction-wrapper">
+        
+        <div class="satisfaction-options"> <!--*ngIf="row.satisfaction === null" to think abt it-->
+          <button
+          class="satisfaction-btn satisfied"
+          (click)="setSatisfaction(1, row.id)"
+          title="Satisfait"
+          >
+          <mat-icon>thumb_up</mat-icon>
+        </button>
+        
+        <button
+        class="satisfaction-btn not-satisfied"
+        (click)="setSatisfaction(0, row.id)"
+        title="Non satisfait"
+        >
+        <mat-icon>thumb_down</mat-icon> 
+      </button>
+    </div>
     
-    <ngx-datatable-column name="Actions">
-      <ng-template let-row="row" ngx-datatable-cell-template>
-      <button *ngIf="row.statut !== 'Terminée'" 
-      class="btn-relancer" 
-      (click)="relancerDemande(row.id)">
+  </div>
+</ng-template>
+</ngx-datatable-column>
+
+
+<ngx-datatable-column name="Relancer" >
+  <ng-template let-row="row" ngx-datatable-cell-template>
+    <button *ngIf="row.statut === 'Terminée'" 
+    class="btn-relancer" 
+    (click)="relancerDemande(row.id)">
     <mat-icon>refresh</mat-icon>
-    </button>
-  </ng-template>
+  </button>
+</ng-template>
 </ngx-datatable-column>
 
 </ngx-datatable>

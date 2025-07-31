@@ -5,6 +5,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
+import { DemandeSupportDialogComponent } from '../demande-support-dialog-component/demande-support-dialog-component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-demande-support-emp',
@@ -13,7 +15,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './demande-support-emp.css'
 })
 export class DemandeSupportEmpComponent implements OnInit {
-  constructor(private demandeSupportService : DemandeSupportService){}
+  constructor(private demandeSupportService : DemandeSupportService, private dialog: MatDialog){}
 ngOnInit(): void {
   if (typeof window !== 'undefined') {
        const employee = JSON.parse(localStorage.getItem('user') || '{}');
@@ -110,12 +112,20 @@ setSatisfaction(satisfaction :number,idDemande: number){
     console.warn('Aucun ID de demande spécifié');
     return;
   }
+  
   this.demandeSupportService.setSatisfaction(satisfaction,idDemande).subscribe({
     next:(data)=>{
+      if(data.statut=== 'Terminée'){
       console.log("Updated data after Satisfaction",data);
       this.message_succes="Merci pour votre retour, l'opération a été complétée avec succès. ";
        this.loadDemandeSupport();
        this.filterDemandes();
+      }
+      else{
+        console.log("Votre demande n'est pas encore terminée");
+        this.message_error="Votre demande n'est pas encore terminée";
+
+      }
     },
     error:(err)=>{
       console.log("Update Satisfaction has failed !! ===>  ",err);
@@ -225,11 +235,29 @@ resetFilters() {
 getStatusText(status: string): string {
   switch(status) {
     case 'pending': return 'En attente';
-    case 'approved': return 'Approuvé';
+    case 'approved': return 'Terminée';
     case 'rejected': return 'Rejeté';
     default: return status;
   }
 }
+
+openCreateForm(): void {
+  const dialogRef = this.dialog.open(DemandeSupportDialogComponent, {
+    width: '800px',
+    disableClose: true
+  });
+
+   dialogRef.afterClosed().subscribe((result) => {
+    if (result && this.id) {
+      const demandeWithId = {
+        ...result,
+        employe: { id: this.id } 
+      };
+      this.createDemande(demandeWithId);
+    }
+  });
+}
+
 
 
 

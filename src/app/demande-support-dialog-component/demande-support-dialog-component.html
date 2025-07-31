@@ -1,0 +1,15 @@
+<h2 class="dialog-title">Nouvelle Demande de Support</h2>
+<div class="dialog-content">
+  <label for="description">Description:</label>
+  <textarea
+    id="description"
+    [(ngModel)]="demande.description"
+    rows="5"
+    placeholder="Décrivez votre problème..."
+  ></textarea>
+</div>
+
+<div class="dialog-actions">
+  <button class="btn-cancel" (click)="cancel()">Annuler</button>
+  <button class="btn-submit" (click)="submit()">Envoyer</button>
+</div>
