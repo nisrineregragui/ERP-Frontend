@@ -4,10 +4,11 @@ import { DemandeSupport, DemandeSupportService, User } from '../services/demande
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-demande-support-emp',
-  imports: [NgxDatatableModule,CommonModule,MatIcon],
+  imports: [NgxDatatableModule,CommonModule,MatIcon,FormsModule],
   templateUrl: './demande-support-emp.html',
   styleUrl: './demande-support-emp.css'
 })
@@ -20,6 +21,7 @@ ngOnInit(): void {
        this.id=employee.id;}
   
        this.loadDemandeSupport();
+       this.filterDemandes();
     
 }
 
@@ -37,7 +39,9 @@ ngOnInit(): void {
     this.demandeSupportService.getDemandeSupportById(this.id).subscribe({
       next:(data)=>{
         this.demandeSupport=data;
+        this.filterDemandes();
         console.log("Demande Support : ",this.demandeSupport);
+        console.log("Filter : ",this.filterDemandes());
       },
       error:(err)=>{
           console.log("Erreur ", err);
@@ -45,6 +49,7 @@ ngOnInit(): void {
       }
 })
 }
+
 }
 
 setFeedback(feedback :string,idDemande: number){
@@ -57,6 +62,7 @@ setFeedback(feedback :string,idDemande: number){
       console.log("Updated data after feedback",data);
       this.message_succes="Merci pour votre retour, l'opération a été complétée avec succès. ";
        this.loadDemandeSupport();
+       this.filterDemandes();
     },
     error:(err)=>{
       console.log("Update feedback has failed !! ===>  ",err);
@@ -71,6 +77,7 @@ createDemande(demande : DemandeSupport){
       console.log("Demande created sucessfully : ",data );
       this.message_succes ='Demande de support créee avec succès.';
        this.loadDemandeSupport();
+       this.filterDemandes();
     },
     error:(err)=>{
       console.log("Demande Creation has failed : ===> ",err);
@@ -88,6 +95,7 @@ relancerDemande(idDemande : number){
       console.log("relancerDemande : Success : ",data );
       this.message_succes ='Votre Demande a été relancée avec succès';
        this.loadDemandeSupport();
+       this.filterDemandes();
     },
     error:(err)=>{
       console.log("relancerDemande : Fail : ===> ",err);
@@ -107,6 +115,7 @@ setSatisfaction(satisfaction :number,idDemande: number){
       console.log("Updated data after Satisfaction",data);
       this.message_succes="Merci pour votre retour, l'opération a été complétée avec succès. ";
        this.loadDemandeSupport();
+       this.filterDemandes();
     },
     error:(err)=>{
       console.log("Update Satisfaction has failed !! ===>  ",err);
@@ -115,6 +124,113 @@ setSatisfaction(satisfaction :number,idDemande: number){
 }})
 }
   
+
+feedbackInput: string = '';
+editingFeedbackIndex: number | null = null;
+
+editFeedback(currentFeedback: string, index: number) {
+  this.feedbackInput = currentFeedback || '';
+  this.editingFeedbackIndex = index;
+}
+
+saveFeedback(demandeId: number) {
+  if (!this.feedbackInput.trim()) {
+    this.editingFeedbackIndex = null;
+    return;
+  }
+
+  this.demandeSupportService.setFeedBack(this.feedbackInput, demandeId).subscribe({
+    next: (updated) => {
+      console.log('Feedback saved:', updated);
+      this.message_succes = 'Feedback bien enregistré.';
+      this.loadDemandeSupport(); 
+      this.editingFeedbackIndex = null;
+    },
+    error: (err) => {
+      console.log('Erreur en sauvegardant le feedback : ', err);
+      this.message_error = 'Échec de l\'enregistrement du feedback.';
+      this.editingFeedbackIndex = null;
+    }
+  });
+}
+
+/*pagination*/
+currentPage = 1;
+itemsPerPage = 10;
+// Calculate total pages
+get totalPages(): number {
+  if(this.demandeSupport){
+  return Math.ceil(this.demandeSupport.length / this.itemsPerPage);
+  }
+  return 0;
+}
+
+
+previousPage(): void {
+  if (this.currentPage > 1) {
+    this.currentPage--;
+  }
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages) {
+    this.currentPage++;
+  }
+}
+onPage(event: any): void {
+  this.currentPage = event.offset + 1;
+}
+
+/*filter*/
+filteredDemandes: any[] = [];
+selectedStatus = 'all';
+searchQuery = '';
+
+
+filterDemandes() {
+  if (this.demandeSupport) {
+    console.log("Inside");
+    const normalizedSearch = (this.searchQuery ?? '').toString().trim().toLowerCase();
+
+    this.filteredDemandes = this.demandeSupport.filter(demande => {
+      const matchesStatus =
+        this.selectedStatus === 'all' || demande.statut === this.selectedStatus;
+
+      const ref = String(demande.refDemandeInitiale ?? '').toLowerCase();
+      const idAsString = demande.id?.toString() ?? '';
+      const description = (demande.description ?? '').toLowerCase();
+
+      const matchesSearch =
+        normalizedSearch === '' ||
+        ref.includes(normalizedSearch) ||
+        idAsString.includes(normalizedSearch) ||
+        description.includes(normalizedSearch); 
+
+      return matchesStatus && matchesSearch;
+    });
+
+    this.currentPage = 1;
+  }
+}
+
+
+
+resetFilters() {
+  this.selectedStatus = 'all';
+  this.searchQuery = '';
+  this.filterDemandes();
+  console.log("Reset working");
+}
+
+getStatusText(status: string): string {
+  switch(status) {
+    case 'pending': return 'En attente';
+    case 'approved': return 'Approuvé';
+    case 'rejected': return 'Rejeté';
+    default: return status;
+  }
+}
+
 
 
 }
