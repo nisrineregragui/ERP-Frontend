@@ -20,7 +20,7 @@ import { ProfileComponent } from './profile/profile';
 import { DemandeSupportEmpComponent } from './demande-support-emp/demande-support-emp';
 import { DemandeSupportTech } from './demande-support-tech/demande-support-tech';
 import { DemandeSupportRh } from './demande-support-rh/demande-support-rh';
-
+import { ClientCompenenat } from './client/client';
 export const routes: Routes = [
   { 
     path: '', 
@@ -55,7 +55,8 @@ export const routes: Routes = [
       loadComponent: () => import('./dashboard-financier/dashboard-financier').then(m => m.DashboardFinancierComponent)},
       {path: 'demande-support', component: DemandeSupportEmpComponent},
       {path: 'demandes', component: DemandeSupportTech},
-      {path: 'demandeHistorique', component: DemandeSupportRh}
+      {path: 'demandeHistorique', component: DemandeSupportRh},
+      {path: 'clients', component:ClientCompenenat}
     ]
   },
   

@@ -5,13 +5,15 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ChartOptions, ChartType } from 'chart.js';
+// import { NgChartsModule } from 'ng2-charts';
 import { NgChartsModule } from 'ng2-charts';
+import { ChartDataset } from 'chart.js';
 
 
 @Component({
   selector: 'app-dashbord-projet',
   standalone: true,
-  imports: [NgxDatatableModule, ReactiveFormsModule, CommonModule, NgChartsModule],
+  imports: [NgxDatatableModule, ReactiveFormsModule, CommonModule,NgChartsModule,],
   templateUrl: './dashbord-projet.html',
   styleUrls: ['./dashbord-projet.css']
 })
