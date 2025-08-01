@@ -1,29 +1,45 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { init } from 'echarts';
 import { DemandeSupport, DemandeSupportService, User } from '../services/demande-support-service';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { DemandeSupportDialogComponent } from '../demande-support-dialog-component/demande-support-dialog-component';
 import { MatDialog } from '@angular/material/dialog';
+import { trigger, transition, style, animate } from '@angular/animations';
+
 
 @Component({
   selector: 'app-demande-support-emp',
   imports: [NgxDatatableModule,CommonModule,MatIcon,FormsModule],
   templateUrl: './demande-support-emp.html',
+  animations: [
+  trigger('slideInOut', [
+    transition(':enter', [
+      style({ transform: 'translateX(100%)', opacity: 0 }),
+      animate('300ms ease-out', style({ transform: 'translateX(0)', opacity: 1 })),
+    ]),
+    transition(':leave', [
+      animate('300ms ease-in', style({ transform: 'translateX(100%)', opacity: 0 })),
+    ]),
+  ]),
+],
+
   styleUrl: './demande-support-emp.css'
 })
 export class DemandeSupportEmpComponent implements OnInit {
-  constructor(private demandeSupportService : DemandeSupportService, private dialog: MatDialog){}
+  isBrowser = false;
+  constructor(private demandeSupportService : DemandeSupportService, private dialog: MatDialog, @Inject(PLATFORM_ID) private platformId: Object){this.isBrowser = isPlatformBrowser(platformId);}
 ngOnInit(): void {
+  console.log('ng oniit called')
   if (typeof window !== 'undefined') {
        const employee = JSON.parse(localStorage.getItem('user') || '{}');
        console.log("Employee connected data :  ", employee);
        this.id=employee.id;}
   
        this.loadDemandeSupport();
-       this.filterDemandes();
+      //  this.filterDemandes();
     
 }
 
@@ -37,13 +53,16 @@ ngOnInit(): void {
   /* end of variables*/
   
   loadDemandeSupport(){
+    console.log("Debug : loadDemandeSupport()")
     if(this.id){
     this.demandeSupportService.getDemandeSupportById(this.id).subscribe({
-      next:(data)=>{
-        this.demandeSupport=data;
+      next: (data) => {
+        this.demandeSupport = data.sort((a, b) => {
+          return new Date(b.dateDemande).getTime() - new Date(a.dateDemande).getTime();
+        });
         this.filterDemandes();
         console.log("Demande Support : ",this.demandeSupport);
-        console.log("Filter : ",this.filterDemandes());
+        // console.log("Filter : ",this.filterDemandes());
       },
       error:(err)=>{
           console.log("Erreur ", err);
@@ -55,6 +74,7 @@ ngOnInit(): void {
 }
 
 setFeedback(feedback :string,idDemande: number){
+  console.log("Debug : setFeedback")
   if (!this.id) {
     console.warn('Aucun ID de demande spécifié');
     return;
@@ -62,28 +82,29 @@ setFeedback(feedback :string,idDemande: number){
   this.demandeSupportService.setFeedBack(feedback,idDemande).subscribe({
     next:(data)=>{
       console.log("Updated data after feedback",data);
-      this.message_succes="Merci pour votre retour, l'opération a été complétée avec succès. ";
+      this.showSuccess("Votre retour a été pris en compte avec succès, merci !  ");
        this.loadDemandeSupport();
-       this.filterDemandes();
+       
     },
     error:(err)=>{
       console.log("Update feedback has failed !! ===>  ",err);
-      this.message_error="Une erreur est survenue lors de l'envoi de votre Feedback. "
+      this.showError("Une erreur est survenue lors de l'envoi de votre Feedback. ");
 
 }})
 }
 
 createDemande(demande : DemandeSupport){
+  console.log("Debug : createDemande")
   this.demandeSupportService.createDemande(demande).subscribe({
     next:(data)=>{
       console.log("Demande created sucessfully : ",data );
-      this.message_succes ='Demande de support créee avec succès.';
+      this.showSuccess(' Demande de support enregistrée, un technicien prendra en charge votre dossier sous peu.');
        this.loadDemandeSupport();
-       this.filterDemandes();
+       
     },
     error:(err)=>{
       console.log("Demande Creation has failed : ===> ",err);
-      this.message_error ='Demande de support a échoué.';
+      this.showError('Demande de support a échoué.');
 
     }
   })
@@ -92,22 +113,24 @@ createDemande(demande : DemandeSupport){
 
 
 relancerDemande(idDemande : number){
+    console.log("Debug : relancerDemande")
   this.demandeSupportService.relancerDemande(idDemande).subscribe({
     next:(data)=>{
       console.log("relancerDemande : Success : ",data );
-      this.message_succes ='Votre Demande a été relancée avec succès';
+     this.showSuccess('Relance effectuée avec succès. Votre demande sera traitée par un technicien dans les plus brefs délais.');
        this.loadDemandeSupport();
-       this.filterDemandes();
+      
     },
     error:(err)=>{
       console.log("relancerDemande : Fail : ===> ",err);
-      this.message_error ='Votre demande de relance a échoué ! ';
+      this.showError('Votre demande de relance a échoué ! ');
 
     }
   })
 
 }
 setSatisfaction(satisfaction :number,idDemande: number){
+    console.log("Debug : setsatisfaction")
   if (!this.id) {
     console.warn('Aucun ID de demande spécifié');
     return;
@@ -117,19 +140,19 @@ setSatisfaction(satisfaction :number,idDemande: number){
     next:(data)=>{
       if(data.statut=== 'Terminée'){
       console.log("Updated data after Satisfaction",data);
-      this.message_succes="Merci pour votre retour, l'opération a été complétée avec succès. ";
+      this.showSuccess("Merci pour votre retour, votre avis a bien été pris en compte");
        this.loadDemandeSupport();
-       this.filterDemandes();
+       
       }
       else{
-        console.log("Votre demande n'est pas encore terminée");
-        this.message_error="Votre demande n'est pas encore terminée";
+        console.log("statut demande pas encore terminée");
+        this.showError("Votre demande n’est pas encore terminée, vous ne pouvez pas encore donner votre satisfaction. Merci de patienter");
 
       }
     },
     error:(err)=>{
       console.log("Update Satisfaction has failed !! ===>  ",err);
-      this.message_error="Une erreur est survenue lors de l'envoi de votre Avis. "
+      this.showError("Une erreur est survenue lors de l'envoi de votre Avis. ");
 
 }})
 }
@@ -139,11 +162,13 @@ feedbackInput: string = '';
 editingFeedbackIndex: number | null = null;
 
 editFeedback(currentFeedback: string, index: number) {
+    console.log("Debug : editFeedback")
   this.feedbackInput = currentFeedback || '';
   this.editingFeedbackIndex = index;
 }
 
 saveFeedback(demandeId: number) {
+    console.log("Debug : saveFeedback")
   if (!this.feedbackInput.trim()) {
     this.editingFeedbackIndex = null;
     return;
@@ -152,13 +177,13 @@ saveFeedback(demandeId: number) {
   this.demandeSupportService.setFeedBack(this.feedbackInput, demandeId).subscribe({
     next: (updated) => {
       console.log('Feedback saved:', updated);
-      this.message_succes = 'Feedback bien enregistré.';
+      this.showSuccess('Votre Feedback a été pris en compte avec succès, merci ! ');
       this.loadDemandeSupport(); 
       this.editingFeedbackIndex = null;
     },
     error: (err) => {
       console.log('Erreur en sauvegardant le feedback : ', err);
-      this.message_error = 'Échec de l\'enregistrement du feedback.';
+      this.showError('Échec de l\'enregistrement du feedback.');
       this.editingFeedbackIndex = null;
     }
   });
@@ -198,6 +223,7 @@ searchQuery = '';
 
 
 filterDemandes() {
+    console.log("Debug : filterDemandes()")
   if (this.demandeSupport) {
     console.log("Inside");
     const normalizedSearch = (this.searchQuery ?? '').toString().trim().toLowerCase();
@@ -258,7 +284,33 @@ openCreateForm(): void {
   });
 }
 
+/*fct des notifs*/
+showError(message: string) {
+  console.log("Debug : showError");
+  console.trace();
+  this.message_error = message;
+  setTimeout(() => {
+    this.message_error = '';
+  }, 5000);
+}
+
+showSuccess(message: string) {
+  console.log("Debug : showSuccess")
+  this.message_succes = message;
+  setTimeout(() => {
+    this.message_succes = '';
+  }, 5000);
+}
 
 
+clearError() {
+  console.log("Debug : clearError")
+  this.message_error = '';
+}
+
+clearSuccess() {
+  console.log("Debug : clearSuccess")
+  this.message_succes = '';
+}
 
 }

@@ -1,7 +1,12 @@
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { config } from "./app/app.config";
 import { App } from './app/app';
-import { HttpClientModule } from '@angular/common/http';
 
-bootstrapApplication(App, config)
-  .catch((err) => console.error(err));
+bootstrapApplication(App, {
+  ...config,
+  providers: [
+    ...(config.providers || []),
+    provideAnimations()
+  ]
+}).catch((err) => console.error(err));

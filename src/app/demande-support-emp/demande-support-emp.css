@@ -639,3 +639,27 @@
 .btn-create:hover {
   background-color: #125aa6;
 }
+/*notif*/
+ .notification {
+  position: fixed;
+  right: 20px;
+  top:20rem;
+  padding: 12px 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  font-weight: 600;
+  z-index: 1000;
+  cursor: pointer;
+  max-width: 300px;
+  color: white;
+} 
+
+
+.notification.error {
+  background-color: #f44336;
+}
+
+
+.notification.success {
+  background-color: #4caf50;
+}

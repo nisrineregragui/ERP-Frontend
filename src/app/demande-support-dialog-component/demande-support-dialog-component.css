@@ -42,3 +42,6 @@
   background-color: #1976d2;
   color: white;
 }
+::ng-deep .mat-mdc-dialog-surface{
+  padding: 1.5rem !important;
+}

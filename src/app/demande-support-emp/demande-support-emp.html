@@ -14,12 +14,15 @@
     </div>
   </div>
 </div>
+
 <div class="create-button-container">
   <button class="btn-create" (click)="openCreateForm()">
     <mat-icon>add_circle</mat-icon>
     Nouvelle Demande
   </button>
 </div>
+
+
 <!-- Filter & Search Section -->
 <div class="filter-section">
   <div class="filter-container">
@@ -46,9 +49,18 @@
 
 
 <div class="main-container">
+  <!-- Notification erreur -->
+<div class="notification error" *ngIf="message_error" [@slideInOut] (click)="clearError()">
+  {{ message_error }}
+</div>
+
+<!-- Notification succès -->
+<div class="notification success" *ngIf="message_succes" [@slideInOut] (click)="clearSuccess()">
+  {{ message_succes }}
+</div>
   
   <div class="table-container" >
-    <ngx-datatable
+    <ngx-datatable  *ngIf="isBrowser && filteredDemandes.length"
     class="bootstrap"
     [rows]="filteredDemandes"
     [columnMode]="'force'"
