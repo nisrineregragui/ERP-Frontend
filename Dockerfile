@@ -10,6 +10,6 @@ FROM nginx:alpine
 
 COPY ./nginx.conf /etc/nginx/conf.d/default.conf
 
-COPY --from=node /app/dist/MiniERP-server /usr/share/nginx/html
+COPY --from=node /app/dist/MiniERP/browser /usr/share/nginx/html
 
 EXPOSE 4200

@@ -26,10 +26,11 @@ import { DemandeSupportTech } from './demande-support-tech/demande-support-tech'
 import { DemandeSupportRh } from './demande-support-rh/demande-support-rh';
 import { ClientCompenenat } from './client/client';
 import { NgChartsModule } from 'ng2-charts';
+import { DemandeSupportEmpComponent } from './demande-support-emp/demande-support-emp';
 registerLocaleData(localeFr);
 @Component({
   selector: 'app-root',
-  imports: [NgChartsModule,ClientCompenenat,DemandeSupportRh,DemandeSupportTech, RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatSelectModule,MatNativeDateModule,GConge],
+  imports: [DemandeSupportEmpComponent,NgChartsModule,ClientCompenenat,DemandeSupportRh,DemandeSupportTech, RouterOutlet,Dashboard,NgxEchartsModule,ChargeComponent,MatToolbarModule,MatButtonModule,MatIconModule,MatSidenavModule,MatListModule,RouterModule,MatCardModule,MatSelectModule,MatNativeDateModule,GConge],
 
 
   templateUrl: './app.html',
