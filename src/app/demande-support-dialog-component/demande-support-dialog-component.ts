@@ -15,8 +15,13 @@ export class DemandeSupportDialogComponent {
   };
 
   constructor(public dialogRef: MatDialogRef<DemandeSupportDialogComponent>) {}
+  error_message :string |null=null;
 
   submit(): void {
+    if(!this.demande.description){
+      this.error_message='Veuillez Entrer une description de votre demande de support !';
+    }
+  
     if (this.demande.description.trim()) {
       this.dialogRef.close(this.demande);
     }
