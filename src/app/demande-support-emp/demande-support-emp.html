@@ -155,7 +155,7 @@
       </ng-container>
       
       <ng-template #displayFeedback>
-        <span class="editable-feedback" *ngIf="row.statut === 'AFFECTEE'" (click)="editFeedback(row.feedback, rowIndex)">
+        <span class="editable-feedback"  (click)="editFeedback(row.feedback, rowIndex)">
           {{ row.feedback || 'Ajouter un feedback' }}
         </span>
       </ng-template>

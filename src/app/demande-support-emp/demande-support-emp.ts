@@ -171,6 +171,7 @@ export class DemandeSupportEmpComponent implements OnInit {
         editingFeedbackIndex: number | null = null;
         
         editFeedback(currentFeedback: string, index: number) {
+          
           console.log("Debug : editFeedback")
           this.feedbackInput = currentFeedback || '';
           this.editingFeedbackIndex = index;
