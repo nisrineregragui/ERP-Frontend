@@ -50,14 +50,14 @@
 
 <div class="main-container">
   <!-- Notification erreur -->
-<div class="notification error" *ngIf="message_error" [@slideInOut] (click)="clearError()">
-  {{ message_error }}
-</div>
-
-<!-- Notification succès -->
-<div class="notification success" *ngIf="message_succes" [@slideInOut] (click)="clearSuccess()">
-  {{ message_succes }}
-</div>
+  <div class="notification error" *ngIf="message_error" [@slideInOut] (click)="clearError()">
+    {{ message_error }}
+  </div>
+  
+  <!-- Notification succès -->
+  <div class="notification success" *ngIf="message_succes" [@slideInOut] (click)="clearSuccess()">
+    {{ message_succes }}
+  </div>
   
   <div class="table-container" >
     <ngx-datatable  *ngIf="isBrowser && filteredDemandes.length"
@@ -189,17 +189,17 @@
 </ngx-datatable-column>
 
 
-<ngx-datatable-column name="Relancer" >
+<ngx-datatable-column name="Actions" >
   <ng-template let-row="row" ngx-datatable-cell-template>
-    <button *ngIf="row.statut !== 'Terminée'" 
+    <button *ngIf="row.statut === 'AFFECTEE'" 
     class="btn-relancer" 
     (click)="relancerDemande(row.id)">
     <mat-icon>refresh</mat-icon>
   </button>
-  <button *ngIf="row.statut !== 'Terminée'"
+  <button *ngIf="row.statut === 'AFFECTEE'"
   (click)="terminerDemande(row.id)"  class="btn-terminer"
   >
- <mat-icon>check</mat-icon>
+  <mat-icon>check</mat-icon>
 </button>
 </ng-template>
 </ngx-datatable-column>

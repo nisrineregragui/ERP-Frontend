@@ -512,10 +512,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-bottom:1rem;
 }
 
 ::ng-deep .btn-relancer mat-icon {
   font-size: 20px;
+
 }
 
 ::ng-deep .btn-relancer:hover {
