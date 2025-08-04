@@ -95,7 +95,7 @@
     <ngx-datatable-column name="Date Affectation">
       <ng-template let-row="row" ngx-datatable-cell-template>
         <span *ngIf="row.dateAffectation; else noDate">
-          {{ row.dateAffectation | date: 'dd/MM/yyyy HH:mm' }}
+          {{ row.dateAffectation | date: 'dd/MM/yyyy' }}
         </span>
         <ng-template #noDate>
           <em>—</em>
