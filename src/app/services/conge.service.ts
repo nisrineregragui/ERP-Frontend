@@ -29,6 +29,10 @@ export class CongeService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
+  getSolde(userId: number): Observable<{ soldeActuel: number, soldeAttenduFinAnnee: number }> {
+  return this.http.get<{ soldeActuel: number, soldeAttenduFinAnnee: number }>(`${this.apiUrl}/solde/${userId}`);
+}
+
 
   
 }
