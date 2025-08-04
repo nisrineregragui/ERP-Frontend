@@ -147,7 +147,7 @@ export class DemandeSupportEmpComponent implements OnInit {
         
         this.demandeSupportService.setSatisfaction(satisfaction,idDemande).subscribe({
           next:(data)=>{
-            if(data.statut=== 'Terminée'){
+            if (data.statut === 'Terminée' || data.statut === 'Relancée'){
               console.log("Updated data after Satisfaction",data);
               this.showSuccess("Merci pour votre retour, votre avis a bien été pris en compte");
               this.loadDemandeSupport();
