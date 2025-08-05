@@ -48,41 +48,45 @@
   </form>
 
 
-  <table class="table table-bordered table-striped shadow-sm">
-    <thead class="table-dark">
-      <tr>
-        <th>Titre</th>
-        <th>Date Début</th>
-        <th>Date Fin</th>
-        <th>Statut</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let projet of projets">
-        <td>{{ projet.titule }}</td>
-        <td>{{ projet.dateD  }}</td>
-        <td>{{ projet.dateF }}</td>
-        <td>
-  <span class="status-badge"
-        [ngClass]="{
-          'pending': projet.statut === 'En attente',
-          'approved': projet.statut === 'En cours',
-          'rejected': projet.statut === 'Terminé' || projet.statut === 'Annulé'
-        }">
-    {{ projet.statut }}
-  </span>
-</td>
+  <ngx-datatable
+  class="bootstrap"
+  [rows]="projets"
+  [columnMode]="'force'"
+  [headerHeight]="50"
+  [footerHeight]="50"
+  [rowHeight]="'auto'"
+  [limit]="5"
+   [scrollbarH]="true"
+    [externalPaging]="false"
+  [reorderable]="true"
+>
+  <ngx-datatable-column name="Titre" prop="titule"></ngx-datatable-column>
+  <ngx-datatable-column name="Date Début" prop="dateD"></ngx-datatable-column>
+  <ngx-datatable-column name="Date Fin" prop="dateF"></ngx-datatable-column>
 
-        <td>
-          <button class="btn btn-sm btn-warning me-2" (click)="modifier(projet)">
-            Modifier
-          </button>
-          <button class="btn btn-sm btn-danger" (click)="supprimer(projet.id!)">
-            Supprimer
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <ngx-datatable-column name="Statut">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <span class="status-badge"
+            [ngClass]="{
+              'pending': row.statut === 'En attente',
+              'approved': row.statut === 'En cours',
+              'rejected': row.statut === 'Terminé' || row.statut === 'Annulé'
+            }">
+        {{ row.statut }}
+      </span>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Actions">
+    <ng-template let-row="row" ngx-datatable-cell-template>
+      <button class="btn btn-sm btn-warning me-2" (click)="modifier(row)">
+        Modifier
+      </button>
+      <button class="btn btn-sm btn-danger" (click)="supprimer(row.id)">
+        Supprimer
+      </button>
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable>
+
 </div>

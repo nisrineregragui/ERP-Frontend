@@ -1,6 +1,4 @@
 export interface Produit {
-  getAllProduits(): unknown;
-  deleteProduit(id: number): unknown;
   id?: number;
   date_ajout?: string; 
   description?: string;

@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Conge } from '../models/conge';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
@@ -29,6 +29,11 @@ export class CongeService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
+  getSolde(userId: number): Observable<{ soldeActuel: number, soldeAttenduFinAnnee: number }> {
+  return this.http.get<{ soldeActuel: number, soldeAttenduFinAnnee: number }>(`${this.apiUrl}/solde/${userId}`);
+}
+
 
   
 }
+

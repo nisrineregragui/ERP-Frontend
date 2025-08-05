@@ -209,7 +209,7 @@
   box-shadow: none !important;
 }
 
-/* responsive adjust */
+
 @media (max-width: 768px) {
   ::ng-deep .datatable-container {
     margin: 1rem 0;
@@ -235,3 +235,35 @@
   margin-left: 1rem;
   margin-top: 1rem;
 }
+
+label[for="statut"] {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+select.form-select {
+  border: 2px solid #007bff;
+  border-radius: 6px;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  color: #333;
+  font-weight: 500;
+  transition: box-shadow 0.3s ease;
+}
+
+select.form-select:focus {
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  outline: none;
+}
+.badge {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.bg-success { background-color: #28a745 !important; }
+.bg-secondary { background-color: #6c757d !important; }
+.bg-warning { background-color: #ffc107 !important; color: #212529; }

@@ -74,7 +74,7 @@ export class DashboardFinancierComponent implements OnInit {
 
   generateProduitChart(): void {
     const grouped = this.produits.reduce((acc, produit) => {
-      const titre = produit.titre || 'Inconnu';
+      const titre = produit.titule || 'Inconnu';
       acc[titre] = (acc[titre] || 0) + (produit.prix || 0);
       return acc;
     }, {} as Record<string, number>);
