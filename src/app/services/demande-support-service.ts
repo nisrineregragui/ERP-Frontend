@@ -80,4 +80,9 @@ createDemande(demande: Partial<DemandeSupport>): Observable<DemandeSupport> {
   return this.http.put<DemandeSupport>(`${this.baseURL}/${id}/satisfaction`, satisfaction);
 }
 
+terminerDemande(id: number): Observable<DemandeSupport> {
+  return this.http.post<DemandeSupport>(`${this.baseURL}/terminer/${id}`, null);
+}
+
+
 }

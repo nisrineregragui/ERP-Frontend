@@ -512,10 +512,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-bottom:1rem;
 }
 
 ::ng-deep .btn-relancer mat-icon {
   font-size: 20px;
+
 }
 
 ::ng-deep .btn-relancer:hover {
@@ -662,4 +664,25 @@
 
 .notification.success {
   background-color: #4caf50;
+}
+/* btn terminer styles*/
+::ng-deep .btn-terminer {
+  background-color: #e8f5e9;
+  color: #388e3c; 
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+::ng-deep .btn-terminer:hover {
+  background-color: #c8e6c9;
+  transform: scale(1.05);
+}
+
+::ng-deep .btn-terminer:active {
+  transform: scale(0.95);
 }

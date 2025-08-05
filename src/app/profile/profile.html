@@ -1,6 +1,6 @@
  <div class="container">
     <div class="header">
-        <h1>{{ user?.nom }} {{ prenom }}</h1>
+        <h1>{{ user.nom }} {{ prenom }}</h1>
         <p>web developper </p>
     </div>
     
@@ -16,17 +16,17 @@
                 
                 <div class="field-group">
                     <label class="field-label">Nom</label>
-                    <span class="field-value">{{ user?.nom }}</span>
+                    <span class="field-value">{{ user.nom }}</span>
                 </div>
                 
                 <div class="field-group">
                     <label class="field-label">CIN</label>
-                    <span class="field-value">{{ user?.cin }}</span>
+                    <span class="field-value">{{ user.cin }}</span>
                 </div>
                 
                 <div class="field-group">
                     <label class="field-label">Email</label>
-                    <span class="field-value">{{ user?.email }}</span>
+                    <span class="field-value">{{ user.email }}</span>
                 </div>
             </div>
             
@@ -35,12 +35,12 @@
                 
                 <div class="field-group">
                     <label class="field-label">Poste</label>
-                    <span class="field-value">{{user?.poste?.poste}}</span>
+                    <span class="field-value">{{user.poste?.poste}}</span>
                 </div>
                 
                 <div class="field-group">
                     <label class="field-label">Date d'embauche</label>
-                    <span class="field-value">{{ user?.dateDembauche | date: ' dd MMMM y':'':'fr'}} </span>
+                    <span class="field-value">{{ user.dateDembauche | date: ' dd MMMM y':'':'fr'}} </span>
                 </div>
                 
             </div>

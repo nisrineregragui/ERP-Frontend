@@ -72,6 +72,9 @@ export class DashboardEmpCongeComponent implements OnInit {
   currentMonth: Date = new Date();
   holidays: JourOff[] = []; 
   calendarDays: any[] = [];
+  soldeActuel: number = 0;
+  soldeAttenduFinAnnee: number = 0;
+  
   
   
   // echharts options
@@ -85,13 +88,13 @@ export class DashboardEmpCongeComponent implements OnInit {
     this.generateYearOptions();
     
     if (typeof localStorage !== 'undefined') {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    this.id = user.id;
-    this.employeeName = user.name || 'Employé';
-  } else {
-    this.id = null;
-    this.employeeName = 'Employé';
-  }
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      this.id = user.id;
+      this.employeeName = user.name || 'Employé';
+    } else {
+      this.id = null;
+      this.employeeName = 'Employé';
+    }
     
     const today = new Date();
     this.selectedYear = this.currentYear;
@@ -138,6 +141,24 @@ export class DashboardEmpCongeComponent implements OnInit {
       });
     } else {
       this.loadHolidays();
+    }
+    
+    this.loadCongebyID();
+    
+  }
+  
+  loadCongebyID(){
+    if (this.id !== null) {
+      this.congeService.getSolde(this.id).subscribe({
+        next: (data) => {
+          this.soldeActuel = data.soldeActuel;
+          this.soldeAttenduFinAnnee = data.soldeAttenduFinAnnee;
+          console.log("Conge Solde Data", data)
+        },
+        error: (err) => {
+          console.error("Erreur lors de la récupération du solde", err);
+        }
+      });
     }
   }
   

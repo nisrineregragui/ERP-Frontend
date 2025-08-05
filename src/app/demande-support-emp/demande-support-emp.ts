@@ -148,7 +148,7 @@ export class DemandeSupportEmpComponent implements OnInit {
         
         this.demandeSupportService.setSatisfaction(satisfaction,idDemande).subscribe({
           next:(data)=>{
-            if(data.statut=== 'Terminée'){
+            if (data.statut === 'Terminée' || data.statut === 'Relancée'){
               console.log("Updated data after Satisfaction",data);
               this.showSuccess("Merci pour votre retour, votre avis a bien été pris en compte");
               this.loadDemandeSupport();
@@ -172,6 +172,7 @@ export class DemandeSupportEmpComponent implements OnInit {
         editingFeedbackIndex: number | null = null;
         
         editFeedback(currentFeedback: string, index: number) {
+          
           console.log("Debug : editFeedback")
           this.feedbackInput = currentFeedback || '';
           this.editingFeedbackIndex = index;
@@ -322,6 +323,24 @@ export class DemandeSupportEmpComponent implements OnInit {
           console.log("Debug : clearSuccess")
           this.message_succes = '';
         }
+        
+        
+        
+        terminerDemande(idDemande: number): void {
+          console.log("Debug : terminerDemande");
+          this.demandeSupportService.terminerDemande(idDemande).subscribe({
+            next: (data) => {
+              console.log("Demande terminée avec succès", data);
+              this.showSuccess("La demande a été terminée avec succès.");
+              this.loadDemandeSupport(); 
+            },
+            error: (err) => {
+              console.error("Erreur lors de la terminaison de la demande", err);
+              this.showError("Une erreur est survenue lors de la terminaison de la demande.");
+            }
+          });
+        }
+        
         
       }
       
