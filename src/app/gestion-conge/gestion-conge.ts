@@ -16,9 +16,8 @@ import { EditDateDialogComponent } from "../edit-date-dialog/edit-date-dialog"
 import  { ApiService } from "../services/api"
 import { Conge, CongeService } from "../services/conge"
 import { DecisionDialogComponent } from "../decision-dialog/decision-dialog"
-import { ReactiveFormsModule } from '@angular/forms';
-
-import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { ActivatedRoute } from "@angular/router"
+import { NgxDatatableModule } from "@swimlane/ngx-datatable"
 
 
 
@@ -42,9 +41,7 @@ interface ProcessedDayOff {
     MatInputModule,
     MatNativeDateModule,
     MatIconModule,
-    NgxDatatableModule,
-    ReactiveFormsModule,
-    
+    NgxDatatableModule
   ],
   templateUrl: "./gestion-conge.html",
   styleUrl: "./gestion-conge.css",
@@ -75,18 +72,32 @@ export class GestionCongeComponent {
   constructor(
     private dialog: MatDialog,
     private apiService: ApiService,
-    private congeService :CongeService
+    private congeService :CongeService,  private route: ActivatedRoute
+
   ) {}
   
   ngOnInit() {
-  
+  if (typeof localStorage !== 'undefined') {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.role = user.role?.typeRole;
-    this.name= user.prénom;
+    this.name = user.prénom;
     console.log('Rôle de l’utilisateur:', this.role);
+  } else {
+    this.role = null;
+    this.name = 'Utilisateur';
+  }
+    
+    this.route.queryParams.subscribe(params => {
+    if (params['status']) {
+      this.selectedStatus = params['status'];
+      this.tabValue = 'vacances'; 
+    }
     this.loadConges();
-    this.resetFilters();
-   
+     this.filterDemandes();
+  });
+  if (this.role === 'RH') {
+    this.tabValue = 'vacances';
+  }
     
     
     
@@ -108,7 +119,7 @@ export class GestionCongeComponent {
         this.daysOff = apiData.map((item) => {
           const date = new Date(item.date || `${fetchYear}-${item.mois}-${item.jour}`);
           const dayName = date.toLocaleDateString('fr', { weekday: 'long' });
-          console.log("type+***********************************",item.type);
+          console.log("type du JourOff",item.type);
           
           return {
             Date: date,
@@ -139,7 +150,9 @@ export class GestionCongeComponent {
     });
   }
   /* Fontend logic  */
-  tabValue: "vacances" | "offdays" = "offdays"
+  tabValue: "vacances" | "offdays" = "offdays";
+
+
   
   selectTab(tab: "vacances" | "offdays") {
     this.tabValue = tab;
@@ -220,6 +233,7 @@ conges: Conge[] = [];
          console.log("nisrne",data);
         this.conges = data;
         this.filteredDemandes = [...this.conges];
+        this.filterDemandes();
         if (data.length > 0) {
         this.name_emp = data[0].user.nom;
       }
@@ -261,10 +275,12 @@ getStatusText(status: string): string {
 
 approveDemande(id: number): void {
   this.openDecisionDialog(id, 'Approuvé');
+  
 }
 
 rejectDemande(id: number): void {
   this.openDecisionDialog(id, 'Refusé');
+
 }
 
 private openDecisionDialog(id: number, defaultStatus: string): void {
@@ -300,6 +316,19 @@ nextPage(): void {
     this.currentPage++;
   }
 }
+onPage(event: any): void {
+  this.currentPage = event.offset + 1;
+}
+
+columns = [
+  { name: 'Employé', prop: 'user.nom' },
+  { name: 'Date début' },
+  { name: 'Date fin' },
+  { name: 'Commentaire', prop: 'raisonE' },
+  { name: 'Justification RH', prop: 'raisonRH' },
+  { name: 'Statut' }
+];
+
 }
 
  
