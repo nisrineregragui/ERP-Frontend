@@ -158,10 +158,7 @@
       </ng-template>
     </ngx-datatable-column>
   </ngx-datatable>
-  
-</div>
-
-<!-- Empty State -->
+  <!-- Empty State -->
 <div *ngIf="filteredDemandes.length === 0 && !loadingVacances" class="table-empty-state">
   <div class="table-empty-icon">
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -170,6 +167,9 @@
   </div>
   <p class="table-empty-text">Aucune demande de congé trouvée</p>
 </div>
+</div>
+
+
 
 <!-- Pagination controls -->
 <div class="pagination-container" *ngIf="filteredDemandes.length > itemsPerPage">
